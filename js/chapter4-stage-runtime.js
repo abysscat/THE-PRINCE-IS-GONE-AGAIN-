@@ -2317,12 +2317,12 @@
     if(hit)updateHud();return hit;
   }
   function sideHitbox(reach = 118, height = 82) { return { x: hero.face > 0 ? hero.x + hero.w - 8 : hero.x - reach + 8, y: hero.y + (hero.h - height) / 2, w: reach, h: height }; }
-  // X 盾擊是近身橫掃：左右兩側都能命中；Z 槍刺仍使用有方向性的 sideHitbox。
+  // X 盾擊與 Z 槍刺一樣，只能命中角色面向的一側；空中盾擊亦沿用當前 face。
   function shieldBashHitbox(reach = 145, height = 94) {
     const geometry = window.PrinceCombatHitboxes;
-    if (geometry?.makeSymmetricBashHitbox) return geometry.makeSymmetricBashHitbox(hero, reach, height);
-    const center = hero.x + hero.w / 2;
-    return { x: center - reach, y: hero.y + (hero.h - height) / 2, w: reach * 2, h: height };
+    if (geometry?.makeDirectionalBashHitbox) return geometry.makeDirectionalBashHitbox(hero, hero.face, reach, height);
+    return { x: hero.face > 0 ? hero.x + hero.w - 8 : hero.x - reach + 8,
+      y: hero.y + (hero.h - height) / 2, w: reach, h: height };
   }
   function takeEnemyDamage(damage,source='敵人攻擊',attackerX=null){
     if(gameOver)return false;
@@ -2380,8 +2380,18 @@
   }
   function commitHeroCombo(plan,now){if(!plan?.track)return;heroComboStep=plan.step;heroComboMask=plan.mask;heroComboLastAt=now;}
   function showHeroComboFinisher(plan,now){if(plan?.finisher)addFloatingText('連招終結！',hero.x+hero.w/2,hero.y-28*WORLD_SCALE,900);}
+  // Resolve the direction from currently-held input before attack recovery clears
+  // the keys. This makes a simultaneous Left/Right + X/Z press face and hit that side.
+  function captureHeroAttackFacing() {
+    const left=keys.has('ArrowLeft')||keys.has('KeyA');
+    const right=keys.has('ArrowRight')||keys.has('KeyD');
+    const resolve=window.PrinceCombatHitboxes?.resolveFacing;
+    hero.face=resolve?resolve(hero.face,left,right):(left!==right?(left?-1:1):(hero.face<0?-1:1));
+    return hero.face;
+  }
   function thrustAttack() {
     if (gameOver || paused || ultimateActive || transitionElapsed > 0 || performance.now()<hero.inputLockUntil || attackCooldown > 0 || hero.dash > 0) return;
+    captureHeroAttackFacing();
     const now = performance.now(),comboPlan=previewHeroCombo('thrust',now);
     unlockAudio(); playAudio(sfx.thrust); hero.attack = 190; attackCooldown = 260;
     beginHeroAttackRecovery(now, 190);
@@ -2398,6 +2408,7 @@
   }
   function shieldBash() {
     if (gameOver || paused || ultimateActive || transitionElapsed > 0 || performance.now()<hero.inputLockUntil || attackCooldown > 0 || hero.dash > 0) return;
+    captureHeroAttackFacing();
     const now=performance.now(),comboPlan=previewHeroCombo('bash',now);
     unlockAudio(); playAudio(sfx.bash);
     if (!hero.ground) { startAirShieldDash(comboPlan); return; }

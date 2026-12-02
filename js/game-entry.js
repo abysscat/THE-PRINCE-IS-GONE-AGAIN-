@@ -5,9 +5,9 @@
   if (testMode) window.GAME_START_LEVEL = Number(window.GAME_START_LEVEL) || 1;
   await window.BOSS_SKILL_CONFIG_READY;
   const scripts = [
-    'js/combat-hitbox-utils.js?v=20261201-x-bash-both-sides-v1',
+    'js/combat-hitbox-utils.js?v=20261202-x-bash-directional-centerfix-v4',
     'js/boss-skill-system.js?v=20261201-skeleton-cleanup-v1',
-    'js/game.js?v=20261201-x-bash-both-sides-v1',
+    'js/game.js?v=20261202-x-bash-directional-centerfix-v4',
     'js/mobile-compat.js?v=20261021-mobile-zoom-enemy-flash',
     'js/enemy-visual-config.js?v=20261104-enemy-visual-v18',
     'js/enemy-visual-controller.js?v=20261104-enemy-visual-v18'

@@ -2128,7 +2128,10 @@
             ? (xp > x ? 'left' : 'right')
             : (behind ? (xp < x ? 'left' : 'right') : (xp > x ? 'right' : 'left'));
         e.dataset.facing=initialFacing;
-        e.dataset.facingLocked=usesChapter3Facing?'0':(behind?'1':'0');
+        // 所有普通敵人都會持續比較自己與玩家的左右位置；玩家跳過敵人後，
+        // 敵人便能在下一個 AI 更新週期反向。玩家只在原地轉身則不會觸發反向。
+        // Boss 招式需要鎖方向時，仍由各自的戰鬥流程明確設定 facingLocked='1'。
+        e.dataset.facingLocked='0';
         e.classList.toggle('enemy-facing-left', initialFacing==='left');
         e.style.left=xp+'px';
         e.dataset.x=xp;
@@ -3640,9 +3643,18 @@
         if(!plan?.track)return;
         attackComboStep=plan.step;attackComboMask=plan.mask;attackComboLastAt=now;
     }
+    // 攻擊輸入可能在下一個 animation frame 前到達；先讀取本次按鍵方向，
+    // 避免玩家同時按方向鍵 + X/Z 時仍沿用上一個 frame 的舊面向。
+    function captureAttackFacing() {
+        const resolve=window.PrinceCombatHitboxes?.resolveFacing;
+        faceDir=resolve?resolve(faceDir,keys.left,keys.right):((!!keys.left!==!!keys.right)?(keys.left?-1:1):(faceDir<0?-1:1));
+        hero.classList.toggle('face-left',faceDir<0);
+        return faceDir;
+    }
     // ===== 普通戰鬥：槍刺、盾擊、特殊技能的傷害判定 =====
     function attack(kind) {
         if(!running||paused||chapter3BossPlayerLocked()||document.body.classList.contains('spider-apocalypse')||attackCd>0||knockbackUntilLanding)return;
+        const attackFacing=captureAttackFacing();
         const bossSkillContext=kind==='special'?pendingBossSkillContext:null;
         const attackStartedAt=performance.now();
         const attackComboPlan=previewAttackCombo(kind,attackStartedAt);
@@ -3716,23 +3728,21 @@
             if(isSpiderBoss(e)&&spiderBossSkill.invulnerable)return;
             let ex=+e.dataset.x;
             const enemyCenter=ex+(e.offsetWidth||80)*.5;
-            const heroCenter=x+(hero.offsetWidth||116)*.5;
+            // x is already the heroine's CENTER anchor: .hero uses translateX(-50%).
+            // Do not add half the sprite width again, or close targets in front can
+            // be misclassified as behind the heroine and fail X shield-bash checks.
+            const heroCenter=x;
             const dx=enemyCenter-heroCenter;
             const baseRange=stageW*(bossSkillContext?(bossSkillContext.rangeRatio||.32):(kind==='thrust'?.14:kind==='bash'?.09:.24));
             const protectedUnit=e.dataset.boss==='1'||e.dataset.spiderMinion==='1'||e.dataset.chapter3Tentacle==='1';
             // 小螢幕上也要讓玩家能從安全距離命中普通敵人，避免防重疊後槍刺／盾擊反而打不到。
             const range=Math.max(baseRange,protectedUnit?0:getHeroEnemyKeepOutGap(e)+12);
-            const bashHit = kind==='bash' && window.PrinceCombatHitboxes
-                ? window.PrinceCombatHitboxes.withinSymmetricBashRange(
-                    hero.getBoundingClientRect(), e.getBoundingClientRect(), range, 24)
-                : false;
-            // X shield-bash is a bounded close-range sweep on BOTH sides of the
-            // player. It ignores enemy facing/turning; Z thrust remains directional.
+            // X 盾擊與 Z 槍刺共用完全相同的方向判定：只命中角色面向的一側。
+            // 兩者只保留各自原有的距離（槍刺 14%、盾擊 9%），不把盾擊改成雙向。
+            // C／Boss 專屬技能沿用各自的範圍設定。
             const attackHitsTarget = bossSkillContext
                 ? Math.abs(dx)<range
-                : kind==='bash'
-                    ? bashHit
-                    : (kind==='special'||(dx*faceDir>=0&&Math.abs(dx)<range));
+                : (kind==='special'||(dx*attackFacing>=0&&Math.abs(dx)<range));
             if(attackHitsTarget) {
                 const damage=tuneCombat.damage||{thrust:1,bash:2,special:3,shieldThrust:0.5};
                 let type=e.dataset.type,dmg=bossSkillContext?bossSkillContext.damage:(damage[kind]??3);
@@ -3765,7 +3775,9 @@
                 }
                 if(!bossIsRushing&&!spiderSkillLocked&&!isChapter3Boss(e)&&!isChapter1Boss(e) && !(chapter1FinalSkill.active && e===chapter1FinalSkill.boss)) {
                     flashEnemy(e,tuneEffects.enemyHitFlashMs??180);
-                    const knockbackDirection = kind==='bash' ? (Math.sign(dx)||faceDir) : faceDir;
+                    // 盾擊命中玩家前方或後方時，都要把敵人往遠離玩家的一側擊退；
+                    // 槍刺及其他方向性攻擊仍依施放時鎖定的面向擊退。
+                    const knockbackDirection = kind==='bash' ? (Math.sign(dx)||attackFacing) : attackFacing;
                     const knockbackX=ex+knockbackDirection*stageW*(kind==='thrust'?.05:kind==='bash'?.08:.11);
                     if(e.dataset.boss==='1') {
                         const bossHalf=(e.offsetWidth||80)*.5;
