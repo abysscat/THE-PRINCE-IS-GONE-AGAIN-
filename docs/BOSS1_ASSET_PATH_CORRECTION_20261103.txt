@@ -1,0 +1,17 @@
+Chapter 1 Boss 1 素材路徑修正
+日期：2026-11-03
+
+本次只修正 Boss 1 指定素材的載入基準，不移動、不重新命名、不複製素材。
+
+素材實際位置（相對於 prince_game_organized/index.html）：
+images/chapter1/boss/chapter1_boss_1_hit.webp
+images/chapter1/boss/chapter1_boss_1_attack_skin2.webp
+images/chapter1/boss/chapter1_boss_1_attack_skin 1.webp（原衝刺素材）
+
+js/game.js 改用 document.baseURI + new URL() 組成素材網址，
+確保由 prince_game_organized/index.html 開啟時，會載入上述資料夾內的原始圖片。
+
+保留既有規則：連續命中每兩下播放一次 chapter1_boss_1_hit；
+Boss Rush 集氣及 10% HP 最後集氣使用 chapter1_boss_1_attack_skin2。
+
+index.html 的 game.js 查詢版本亦已更新，避免瀏覽器沿用舊快取。

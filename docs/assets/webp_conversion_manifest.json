@@ -1,0 +1,2814 @@
+{
+  "format": "WebP lossless",
+  "image_count": 351,
+  "records": [
+    {
+      "webp": "images/chapter1/bg/chapter1_BG1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 901179,
+      "webp_bytes": 721302,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter1/bg/chapter1_BG2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 1044916,
+      "webp_bytes": 835388,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter1/bg/chapter1_BG3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 1074117,
+      "webp_bytes": 896618,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter1/bg/chapter1_BG4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 996480,
+      "webp_bytes": 813932,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter1/boss/boss1_final_impact.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 1298445,
+      "webp_bytes": 910422,
+      "width": 1484,
+      "height": 802
+    },
+    {
+      "webp": "images/chapter1/boss/boss1_final_sword.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 418773,
+      "webp_bytes": 293066,
+      "width": 344,
+      "height": 1083
+    },
+    {
+      "webp": "images/chapter1/boss/chapter1_boss_1_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 61431,
+      "webp_bytes": 54480,
+      "width": 251,
+      "height": 191
+    },
+    {
+      "webp": "images/chapter1/boss/chapter1_boss_1_attack_skin 1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 83498,
+      "webp_bytes": 68190,
+      "width": 251,
+      "height": 191
+    },
+    {
+      "webp": "images/chapter1/boss/chapter1_boss_1_attack_skin2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 56639,
+      "webp_bytes": 44934,
+      "width": 251,
+      "height": 191
+    },
+    {
+      "webp": "images/chapter1/boss/chapter1_boss_1_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 68612,
+      "webp_bytes": 57422,
+      "width": 251,
+      "height": 215
+    },
+    {
+      "webp": "images/chapter1/boss/chapter1_boss_1_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 45647,
+      "webp_bytes": 46322,
+      "width": 251,
+      "height": 191
+    },
+    {
+      "webp": "images/chapter1/boss/chapter1_boss_1_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 65197,
+      "webp_bytes": 50038,
+      "width": 251,
+      "height": 191
+    },
+    {
+      "webp": "images/chapter1/boss/chapter1_boss_1_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 55968,
+      "webp_bytes": 46130,
+      "width": 251,
+      "height": 191
+    },
+    {
+      "webp": "images/chapter1/boss/chapter1_boss_1_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 54473,
+      "webp_bytes": 44682,
+      "width": 251,
+      "height": 191
+    },
+    {
+      "webp": "images/chapter1/boss/chapter1_boss_1_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 56658,
+      "webp_bytes": 47150,
+      "width": 251,
+      "height": 191
+    },
+    {
+      "webp": "images/chapter1/boss/chapter1_boss_1_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 52789,
+      "webp_bytes": 43296,
+      "width": 251,
+      "height": 191
+    },
+    {
+      "webp": "images/chapter1/clues/king_layer1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 333549,
+      "webp_bytes": 294868,
+      "width": 614,
+      "height": 347
+    },
+    {
+      "webp": "images/chapter1/clues/king_layer2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 253505,
+      "webp_bytes": 243186,
+      "width": 394,
+      "height": 346
+    },
+    {
+      "webp": "images/chapter1/clues/king_layer3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 234714,
+      "webp_bytes": 232700,
+      "width": 531,
+      "height": 313
+    },
+    {
+      "webp": "images/chapter1/clues/letter_layer1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 281623,
+      "webp_bytes": 254020,
+      "width": 620,
+      "height": 321
+    },
+    {
+      "webp": "images/chapter1/clues/letter_layer2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 235534,
+      "webp_bytes": 205792,
+      "width": 385,
+      "height": 332
+    },
+    {
+      "webp": "images/chapter1/clues/letter_layer3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 245259,
+      "webp_bytes": 262548,
+      "width": 537,
+      "height": 312
+    },
+    {
+      "webp": "images/chapter1/clues/piece_layer1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 316906,
+      "webp_bytes": 266704,
+      "width": 612,
+      "height": 355
+    },
+    {
+      "webp": "images/chapter1/clues/piece_layer2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 266630,
+      "webp_bytes": 239934,
+      "width": 420,
+      "height": 374
+    },
+    {
+      "webp": "images/chapter1/clues/piece_layer3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 249109,
+      "webp_bytes": 258636,
+      "width": 500,
+      "height": 363
+    },
+    {
+      "webp": "images/chapter1/enemies/1/chapter1_enemy_1_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 63515,
+      "webp_bytes": 47420,
+      "width": 294,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/1/chapter1_enemy_1_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 60266,
+      "webp_bytes": 46390,
+      "width": 294,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/1/chapter1_enemy_1_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 41125,
+      "webp_bytes": 39720,
+      "width": 294,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/1/chapter1_enemy_1_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 71583,
+      "webp_bytes": 58162,
+      "width": 294,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/1/chapter1_enemy_1_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 51268,
+      "webp_bytes": 36840,
+      "width": 294,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/1/chapter1_enemy_1_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 56931,
+      "webp_bytes": 40280,
+      "width": 294,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/1/chapter1_enemy_1_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 50919,
+      "webp_bytes": 36578,
+      "width": 294,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/1/chapter1_enemy_1_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 48909,
+      "webp_bytes": 34802,
+      "width": 294,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/2/chapter1_enemy_2_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 90393,
+      "webp_bytes": 68050,
+      "width": 294,
+      "height": 193
+    },
+    {
+      "webp": "images/chapter1/enemies/2/chapter1_enemy_2_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 67144,
+      "webp_bytes": 50638,
+      "width": 183,
+      "height": 245
+    },
+    {
+      "webp": "images/chapter1/enemies/2/chapter1_enemy_2_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 94746,
+      "webp_bytes": 72212,
+      "width": 362,
+      "height": 195
+    },
+    {
+      "webp": "images/chapter1/enemies/2/chapter1_enemy_2_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 60751,
+      "webp_bytes": 44238,
+      "width": 251,
+      "height": 195
+    },
+    {
+      "webp": "images/chapter1/enemies/2/chapter1_enemy_2_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 54224,
+      "webp_bytes": 40386,
+      "width": 201,
+      "height": 193
+    },
+    {
+      "webp": "images/chapter1/enemies/2/chapter1_enemy_2_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 55038,
+      "webp_bytes": 39024,
+      "width": 201,
+      "height": 193
+    },
+    {
+      "webp": "images/chapter1/enemies/2/chapter1_enemy_2_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 54118,
+      "webp_bytes": 40512,
+      "width": 201,
+      "height": 193
+    },
+    {
+      "webp": "images/chapter1/enemies/2/chapter1_enemy_2_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 54395,
+      "webp_bytes": 40620,
+      "width": 201,
+      "height": 193
+    },
+    {
+      "webp": "images/chapter1/enemies/3/chapter1_enemy_3_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 61164,
+      "webp_bytes": 48906,
+      "width": 182,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/3/chapter1_enemy_3_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 50957,
+      "webp_bytes": 40192,
+      "width": 179,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/3/chapter1_enemy_3_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 35410,
+      "webp_bytes": 26654,
+      "width": 222,
+      "height": 109
+    },
+    {
+      "webp": "images/chapter1/enemies/3/chapter1_enemy_3_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 62430,
+      "webp_bytes": 45628,
+      "width": 192,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/3/chapter1_enemy_3_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 54277,
+      "webp_bytes": 44144,
+      "width": 192,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/3/chapter1_enemy_3_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 55775,
+      "webp_bytes": 40658,
+      "width": 192,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/3/chapter1_enemy_3_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 53673,
+      "webp_bytes": 42240,
+      "width": 192,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/3/chapter1_enemy_3_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 52038,
+      "webp_bytes": 40918,
+      "width": 192,
+      "height": 199
+    },
+    {
+      "webp": "images/chapter1/enemies/4/chapter1_enemy_4_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 91835,
+      "webp_bytes": 79722,
+      "width": 260,
+      "height": 232
+    },
+    {
+      "webp": "images/chapter1/enemies/4/chapter1_enemy_4_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 50196,
+      "webp_bytes": 40048,
+      "width": 151,
+      "height": 232
+    },
+    {
+      "webp": "images/chapter1/enemies/4/chapter1_enemy_4_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 37114,
+      "webp_bytes": 40030,
+      "width": 265,
+      "height": 232
+    },
+    {
+      "webp": "images/chapter1/enemies/4/chapter1_enemy_4_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 49271,
+      "webp_bytes": 40252,
+      "width": 142,
+      "height": 232
+    },
+    {
+      "webp": "images/chapter1/enemies/4/chapter1_enemy_4_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 53878,
+      "webp_bytes": 42972,
+      "width": 202,
+      "height": 232
+    },
+    {
+      "webp": "images/chapter1/enemies/4/chapter1_enemy_4_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 55545,
+      "webp_bytes": 40532,
+      "width": 155,
+      "height": 230
+    },
+    {
+      "webp": "images/chapter1/enemies/4/chapter1_enemy_4_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 60007,
+      "webp_bytes": 45526,
+      "width": 202,
+      "height": 232
+    },
+    {
+      "webp": "images/chapter1/enemies/4/chapter1_enemy_4_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 63074,
+      "webp_bytes": 48444,
+      "width": 202,
+      "height": 232
+    },
+    {
+      "webp": "images/chapter1/enemies/5/chapter1_enemy_5_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 209064,
+      "webp_bytes": 181318,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter1/enemies/5/chapter1_enemy_5_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 112139,
+      "webp_bytes": 81916,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter1/enemies/5/chapter1_enemy_5_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 72756,
+      "webp_bytes": 80212,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter1/enemies/5/chapter1_enemy_5_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 96367,
+      "webp_bytes": 69406,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter1/enemies/5/chapter1_enemy_5_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 104698,
+      "webp_bytes": 75206,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter1/enemies/5/chapter1_enemy_5_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 103280,
+      "webp_bytes": 76782,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter1/enemies/5/chapter1_enemy_5_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 95096,
+      "webp_bytes": 69520,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter1/enemies/5/chapter1_enemy_5_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 97477,
+      "webp_bytes": 71850,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter2/bg/chapter2_stage_1_BG.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 1067245,
+      "webp_bytes": 911432,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter2/bg/chapter2_stage_2_BG.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 989224,
+      "webp_bytes": 830608,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter2/bg/chapter2_stage_3_BG.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 1175622,
+      "webp_bytes": 963554,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter2/bg/chapter2_stage_4_BG.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 758805,
+      "webp_bytes": 673884,
+      "width": 1962,
+      "height": 187
+    },
+    {
+      "webp": "images/chapter2/clues/clock_layer1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 340447,
+      "webp_bytes": 243592,
+      "width": 619,
+      "height": 332
+    },
+    {
+      "webp": "images/chapter2/clues/clock_layer2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 253871,
+      "webp_bytes": 173908,
+      "width": 342,
+      "height": 372
+    },
+    {
+      "webp": "images/chapter2/clues/clock_layer3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 234714,
+      "webp_bytes": 232700,
+      "width": 531,
+      "height": 313
+    },
+    {
+      "webp": "images/chapter2/clues/jelwellery_layer1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 324273,
+      "webp_bytes": 245398,
+      "width": 603,
+      "height": 324
+    },
+    {
+      "webp": "images/chapter2/clues/jelwellery_layer2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 182930,
+      "webp_bytes": 108682,
+      "width": 360,
+      "height": 279
+    },
+    {
+      "webp": "images/chapter2/clues/jelwellery_layer3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 249109,
+      "webp_bytes": 258636,
+      "width": 500,
+      "height": 363
+    },
+    {
+      "webp": "images/chapter2/clues/sword_layer1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 307769,
+      "webp_bytes": 217038,
+      "width": 621,
+      "height": 308
+    },
+    {
+      "webp": "images/chapter2/clues/sword_layer2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 204095,
+      "webp_bytes": 89910,
+      "width": 405,
+      "height": 341
+    },
+    {
+      "webp": "images/chapter2/clues/sword_layer3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 245259,
+      "webp_bytes": 262548,
+      "width": 537,
+      "height": 312
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 231389,
+      "webp_bytes": 224114,
+      "width": 549,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 190779,
+      "webp_bytes": 174102,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 131897,
+      "webp_bytes": 131348,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 184078,
+      "webp_bytes": 166384,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 153866,
+      "webp_bytes": 140230,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 149239,
+      "webp_bytes": 131062,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 138317,
+      "webp_bytes": 131446,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 147560,
+      "webp_bytes": 138160,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk5.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 139377,
+      "webp_bytes": 131942,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk6.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 144644,
+      "webp_bytes": 135110,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk7.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 143196,
+      "webp_bytes": 132504,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk8.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 155284,
+      "webp_bytes": 142242,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 214340,
+      "webp_bytes": 186794,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 114515,
+      "webp_bytes": 110142,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_hit2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 1192092,
+      "webp_bytes": 1025264,
+      "width": 1619,
+      "height": 971
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 167492,
+      "webp_bytes": 152952,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 103504,
+      "webp_bytes": 105684,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_poison.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 178544,
+      "webp_bytes": 173008,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_poison_big_area.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 280700,
+      "webp_bytes": 250670,
+      "width": 743,
+      "height": 355
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_runway1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 314167,
+      "webp_bytes": 180354,
+      "width": 414,
+      "height": 964
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_runway2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 267865,
+      "webp_bytes": 153002,
+      "width": 251,
+      "height": 839
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_runway3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 271446,
+      "webp_bytes": 148888,
+      "width": 270,
+      "height": 848
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_runway4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 166425,
+      "webp_bytes": 103960,
+      "width": 234,
+      "height": 456
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_skin1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 158957,
+      "webp_bytes": 135082,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_skin1_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 483693,
+      "webp_bytes": 488610,
+      "width": 637,
+      "height": 637
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_skin1_last1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 174927,
+      "webp_bytes": 155852,
+      "width": 414,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_skin1_last2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 183947,
+      "webp_bytes": 162858,
+      "width": 414,
+      "height": 234
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_skin1_last3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 188425,
+      "webp_bytes": 165050,
+      "width": 422,
+      "height": 223
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_skin1_last4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 193254,
+      "webp_bytes": 170712,
+      "width": 440,
+      "height": 235
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_skin1_last5.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 2196012,
+      "webp_bytes": 1839350,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_skin2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 207030,
+      "webp_bytes": 178964,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 105154,
+      "webp_bytes": 91902,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 104919,
+      "webp_bytes": 91498,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 105557,
+      "webp_bytes": 91110,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 105142,
+      "webp_bytes": 91872,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 96192,
+      "webp_bytes": 63994,
+      "width": 314,
+      "height": 149
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 62780,
+      "webp_bytes": 38554,
+      "width": 217,
+      "height": 143
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 52224,
+      "webp_bytes": 35834,
+      "width": 214,
+      "height": 122
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 58443,
+      "webp_bytes": 38654,
+      "width": 207,
+      "height": 143
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 47289,
+      "webp_bytes": 35324,
+      "width": 207,
+      "height": 143
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 45046,
+      "webp_bytes": 33650,
+      "width": 207,
+      "height": 143
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 43197,
+      "webp_bytes": 32128,
+      "width": 207,
+      "height": 143
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 45659,
+      "webp_bytes": 33600,
+      "width": 207,
+      "height": 143
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 101207,
+      "webp_bytes": 65336,
+      "width": 309,
+      "height": 155
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 87666,
+      "webp_bytes": 52238,
+      "width": 271,
+      "height": 156
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 91586,
+      "webp_bytes": 55922,
+      "width": 320,
+      "height": 141
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 69733,
+      "webp_bytes": 47680,
+      "width": 201,
+      "height": 153
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 52571,
+      "webp_bytes": 37890,
+      "width": 201,
+      "height": 153
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 45091,
+      "webp_bytes": 32386,
+      "width": 201,
+      "height": 153
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 50696,
+      "webp_bytes": 36740,
+      "width": 201,
+      "height": 153
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 47748,
+      "webp_bytes": 34704,
+      "width": 201,
+      "height": 153
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 65382,
+      "webp_bytes": 40006,
+      "width": 259,
+      "height": 129
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 54563,
+      "webp_bytes": 33870,
+      "width": 196,
+      "height": 138
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 38843,
+      "webp_bytes": 28024,
+      "width": 221,
+      "height": 106
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 44531,
+      "webp_bytes": 31252,
+      "width": 159,
+      "height": 130
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 32897,
+      "webp_bytes": 27550,
+      "width": 159,
+      "height": 130
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 31340,
+      "webp_bytes": 26448,
+      "width": 159,
+      "height": 130
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 32168,
+      "webp_bytes": 25126,
+      "width": 159,
+      "height": 130
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 30905,
+      "webp_bytes": 26178,
+      "width": 159,
+      "height": 130
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 92069,
+      "webp_bytes": 64166,
+      "width": 302,
+      "height": 146
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 56714,
+      "webp_bytes": 36684,
+      "width": 190,
+      "height": 160
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 68637,
+      "webp_bytes": 48278,
+      "width": 273,
+      "height": 132
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 54203,
+      "webp_bytes": 40386,
+      "width": 184,
+      "height": 138
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 47200,
+      "webp_bytes": 38876,
+      "width": 184,
+      "height": 138
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 45019,
+      "webp_bytes": 36808,
+      "width": 184,
+      "height": 138
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 41154,
+      "webp_bytes": 33160,
+      "width": 184,
+      "height": 138
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 46327,
+      "webp_bytes": 37994,
+      "width": 184,
+      "height": 138
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 87598,
+      "webp_bytes": 57490,
+      "width": 282,
+      "height": 158
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 61741,
+      "webp_bytes": 37292,
+      "width": 211,
+      "height": 140
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 72536,
+      "webp_bytes": 43948,
+      "width": 302,
+      "height": 124
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 62877,
+      "webp_bytes": 41832,
+      "width": 195,
+      "height": 157
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 44788,
+      "webp_bytes": 35008,
+      "width": 195,
+      "height": 157
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 39133,
+      "webp_bytes": 32952,
+      "width": 195,
+      "height": 157
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 50094,
+      "webp_bytes": 38768,
+      "width": 195,
+      "height": 157
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 44013,
+      "webp_bytes": 34982,
+      "width": 195,
+      "height": 157
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 80953,
+      "webp_bytes": 44438,
+      "width": 295,
+      "height": 137
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 40987,
+      "webp_bytes": 24600,
+      "width": 149,
+      "height": 127
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 42047,
+      "webp_bytes": 22934,
+      "width": 240,
+      "height": 92
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 42474,
+      "webp_bytes": 25242,
+      "width": 151,
+      "height": 137
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 29569,
+      "webp_bytes": 30758,
+      "width": 190,
+      "height": 213
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 29618,
+      "webp_bytes": 31650,
+      "width": 190,
+      "height": 213
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 33503,
+      "webp_bytes": 31666,
+      "width": 190,
+      "height": 213
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 40816,
+      "webp_bytes": 41912,
+      "width": 190,
+      "height": 213
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 109883,
+      "webp_bytes": 64158,
+      "width": 304,
+      "height": 154
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 56613,
+      "webp_bytes": 47134,
+      "width": 192,
+      "height": 169
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 80841,
+      "webp_bytes": 52544,
+      "width": 283,
+      "height": 142
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 62644,
+      "webp_bytes": 48800,
+      "width": 184,
+      "height": 163
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 55393,
+      "webp_bytes": 41954,
+      "width": 184,
+      "height": 163
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 57016,
+      "webp_bytes": 42496,
+      "width": 184,
+      "height": 163
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 55127,
+      "webp_bytes": 41362,
+      "width": 184,
+      "height": 163
+    },
+    {
+      "webp": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 62199,
+      "webp_bytes": 46056,
+      "width": 184,
+      "height": 163
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_bg22.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 1010272,
+      "webp_bytes": 855362,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_1_BG_layer1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 441049,
+      "webp_bytes": 386222,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_1_BG_layer2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 3877934,
+      "webp_bytes": 3079788,
+      "width": 1774,
+      "height": 1158
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_1_BG_layer2_loop.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 3669387,
+      "webp_bytes": 3143196,
+      "width": 1774,
+      "height": 1158
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_3_BG.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 849656,
+      "webp_bytes": 700936,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_4_BG.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 947300,
+      "webp_bytes": 789884,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_5_BG.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 914510,
+      "webp_bytes": 750056,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_6_BG.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 1011691,
+      "webp_bytes": 819428,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_7_layer1_bg.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 703971,
+      "webp_bytes": 589014,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_7_layer2_bg1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 2843287,
+      "webp_bytes": 2563892,
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_7_layer2_bg2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 2843287,
+      "webp_bytes": 2563892,
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_7_layer2_bg3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 2698859,
+      "webp_bytes": 2466976,
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "webp": "images/chapter3/bg3/chapter3_stage_7_layer2_bg4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 2801616,
+      "webp_bytes": 2670766,
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "webp": "images/chapter3/bg3/crystal_cave_harbor_exit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 847612,
+      "webp_bytes": 779124,
+      "width": 1774,
+      "height": 248
+    },
+    {
+      "webp": "images/chapter3/effects/rain_far.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 6916,
+      "webp_bytes": 2232,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "webp": "images/chapter3/effects/rain_mid.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 8425,
+      "webp_bytes": 2702,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "webp": "images/chapter3/effects/rain_near.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 10848,
+      "webp_bytes": 2876,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00000.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 191896,
+      "webp_bytes": 371654,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00001.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 388525,
+      "webp_bytes": 319620,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00002.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 259820,
+      "webp_bytes": 398082,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00003.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 336217,
+      "webp_bytes": 430728,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00004.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 407743,
+      "webp_bytes": 466234,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00005.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 476228,
+      "webp_bytes": 484310,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00006.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 564574,
+      "webp_bytes": 529604,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00007.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 546923,
+      "webp_bytes": 490152,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00008.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 529350,
+      "webp_bytes": 449930,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00009.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 465335,
+      "webp_bytes": 392158,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00010.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 410425,
+      "webp_bytes": 333722,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/Energy 016 Impact Explosion Radial/Energy 016 Impact Explosion Radial_00011.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 297147,
+      "webp_bytes": 239690,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 228661,
+      "webp_bytes": 212766,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 191711,
+      "webp_bytes": 169742,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 232929,
+      "webp_bytes": 161042,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_jump1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 155748,
+      "webp_bytes": 163660,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_jump2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 238361,
+      "webp_bytes": 223786,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_jump3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 247788,
+      "webp_bytes": 220010,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 130027,
+      "webp_bytes": 120390,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_other_1png.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 150530,
+      "webp_bytes": 156134,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_other_2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 173088,
+      "webp_bytes": 165244,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_other_3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 187309,
+      "webp_bytes": 166550,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_other_4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 180099,
+      "webp_bytes": 159358,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skill1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 174054,
+      "webp_bytes": 177240,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skill2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 174682,
+      "webp_bytes": 186684,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skill3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 284036,
+      "webp_bytes": 265426,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skill4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 356687,
+      "webp_bytes": 323778,
+      "width": 500,
+      "height": 392
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skin1_attack1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 88384,
+      "webp_bytes": 307870,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skin1_attack2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 170107,
+      "webp_bytes": 171448,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skin1_attack3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 452532,
+      "webp_bytes": 456948,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skin1_attack5.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 229154,
+      "webp_bytes": 254566,
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 121320,
+      "webp_bytes": 96542,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 119303,
+      "webp_bytes": 96496,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 124265,
+      "webp_bytes": 97828,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 118950,
+      "webp_bytes": 99426,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk5.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 124759,
+      "webp_bytes": 99904,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk6.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 120005,
+      "webp_bytes": 95850,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk7.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 117894,
+      "webp_bytes": 98624,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk8.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 126310,
+      "webp_bytes": 100600,
+      "width": 500,
+      "height": 300
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_1/chapter3_2_skin1_enemy_1_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 504270,
+      "webp_bytes": 496752,
+      "width": 637,
+      "height": 637
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 235561,
+      "webp_bytes": 232668,
+      "width": 400,
+      "height": 400
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 164663,
+      "webp_bytes": 166892,
+      "width": 400,
+      "height": 400
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 219500,
+      "webp_bytes": 214028,
+      "width": 400,
+      "height": 400
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 187196,
+      "webp_bytes": 180988,
+      "width": 400,
+      "height": 400
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 151896,
+      "webp_bytes": 156618,
+      "width": 400,
+      "height": 400
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 159234,
+      "webp_bytes": 168760,
+      "width": 400,
+      "height": 400
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 151353,
+      "webp_bytes": 156334,
+      "width": 400,
+      "height": 400
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 148715,
+      "webp_bytes": 154658,
+      "width": 400,
+      "height": 400
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 137780,
+      "webp_bytes": 97674,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 98700,
+      "webp_bytes": 77022,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 60141,
+      "webp_bytes": 61520,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 107745,
+      "webp_bytes": 76124,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 86942,
+      "webp_bytes": 75640,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 87581,
+      "webp_bytes": 76790,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 91757,
+      "webp_bytes": 74852,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 87422,
+      "webp_bytes": 72978,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 89761,
+      "webp_bytes": 86206,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 78123,
+      "webp_bytes": 70018,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 71762,
+      "webp_bytes": 80116,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_normal (2).webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 68227,
+      "webp_bytes": 58722,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 68227,
+      "webp_bytes": 58722,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 70688,
+      "webp_bytes": 60496,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 70105,
+      "webp_bytes": 59050,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 71308,
+      "webp_bytes": 64974,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 70224,
+      "webp_bytes": 59806,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 136459,
+      "webp_bytes": 95250,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 94736,
+      "webp_bytes": 74864,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 58162,
+      "webp_bytes": 82316,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 107745,
+      "webp_bytes": 76124,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 83908,
+      "webp_bytes": 73520,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 87042,
+      "webp_bytes": 74318,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 87218,
+      "webp_bytes": 71952,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 87337,
+      "webp_bytes": 73190,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 79435,
+      "webp_bytes": 65526,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_attack2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 100386,
+      "webp_bytes": 84998,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 76869,
+      "webp_bytes": 76602,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 58056,
+      "webp_bytes": 64272,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 83812,
+      "webp_bytes": 80128,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 73530,
+      "webp_bytes": 70382,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 64017,
+      "webp_bytes": 63722,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 64017,
+      "webp_bytes": 63722,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 66410,
+      "webp_bytes": 73732,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 75708,
+      "webp_bytes": 74062,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 80339,
+      "webp_bytes": 71458,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 59587,
+      "webp_bytes": 65724,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 64555,
+      "webp_bytes": 61020,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 62372,
+      "webp_bytes": 63246,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 61335,
+      "webp_bytes": 57224,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 61227,
+      "webp_bytes": 57018,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 63139,
+      "webp_bytes": 62560,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 89209,
+      "webp_bytes": 89450,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 85551,
+      "webp_bytes": 76228,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 57170,
+      "webp_bytes": 79138,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 82445,
+      "webp_bytes": 78456,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 72677,
+      "webp_bytes": 72828,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 66448,
+      "webp_bytes": 68278,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 69181,
+      "webp_bytes": 67104,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 68321,
+      "webp_bytes": 66658,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 69785,
+      "webp_bytes": 81252,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_hit.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 57007,
+      "webp_bytes": 67692,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_idle.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 40843,
+      "webp_bytes": 49240,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 61804,
+      "webp_bytes": 69538,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_walk1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 56816,
+      "webp_bytes": 70958,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_walk2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 56939,
+      "webp_bytes": 70668,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_walk3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 58832,
+      "webp_bytes": 69020,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_walk4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 56877,
+      "webp_bytes": 69342,
+      "width": 515,
+      "height": 284
+    },
+    {
+      "webp": "images/effects/chapter3_electricity_1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 60574,
+      "webp_bytes": 300734,
+      "width": 900,
+      "height": 900
+    },
+    {
+      "webp": "images/effects/chapter3_electricity_2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 110047,
+      "webp_bytes": 305138,
+      "width": 900,
+      "height": 900
+    },
+    {
+      "webp": "images/effects/chapter3_electricity_3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 182478,
+      "webp_bytes": 329358,
+      "width": 900,
+      "height": 900
+    },
+    {
+      "webp": "images/effects/chapter3_electricity_4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 330805,
+      "webp_bytes": 383740,
+      "width": 900,
+      "height": 900
+    },
+    {
+      "webp": "images/hero/hero_bash.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 213916,
+      "webp_bytes": 192756,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_big_skill/skin/1.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 199756,
+      "webp_bytes": 181460,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_big_skill/skin/2.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 174308,
+      "webp_bytes": 199202,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_big_skill/skin/3.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 98772,
+      "webp_bytes": 125026,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_big_skill/skin/4.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 121898,
+      "webp_bytes": 149940,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_big_skill/skin/5.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 136654,
+      "webp_bytes": 165828,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_big_skill/skin/6.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 182831,
+      "webp_bytes": 205176,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_big_skill/skin/7.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 199541,
+      "webp_bytes": 223008,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_jump.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 222766,
+      "webp_bytes": 196182,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_stand.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 199756,
+      "webp_bytes": 181460,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_thrust.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 189226,
+      "webp_bytes": 179220,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_walk_1_left.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 150130,
+      "webp_bytes": 155842,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_walk_1_right.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 148005,
+      "webp_bytes": 154296,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_walk_2_left.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 162543,
+      "webp_bytes": 161078,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_walk_2_right.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 159643,
+      "webp_bytes": 158964,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_walk_3_left.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 150755,
+      "webp_bytes": 156332,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_walk_3_right.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 148915,
+      "webp_bytes": 154496,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_walk_4_left.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 157845,
+      "webp_bytes": 160044,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/hero/hero_walk_4_right.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 156133,
+      "webp_bytes": 158394,
+      "width": 512,
+      "height": 460
+    },
+    {
+      "webp": "images/title_layers/background.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 2617045,
+      "webp_bytes": 2344924,
+      "width": 1670,
+      "height": 941
+    },
+    {
+      "webp": "images/title_layers/logo.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 317721,
+      "webp_bytes": 274724,
+      "width": 652,
+      "height": 349
+    },
+    {
+      "webp": "images/title_layers/ranking.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 34573,
+      "webp_bytes": 30140,
+      "width": 146,
+      "height": 149
+    },
+    {
+      "webp": "images/title_layers/settings.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 34812,
+      "webp_bytes": 29976,
+      "width": 147,
+      "height": 149
+    },
+    {
+      "webp": "images/title_layers/spear.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 19387,
+      "webp_bytes": 20528,
+      "width": 440,
+      "height": 154
+    },
+    {
+      "webp": "images/title_layers/start.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 164144,
+      "webp_bytes": 142666,
+      "width": 634,
+      "height": 169
+    },
+    {
+      "webp": "images/title_layers/tutorial.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 32776,
+      "webp_bytes": 27874,
+      "width": 148,
+      "height": 143
+    },
+    {
+      "webp": "images/ui/buttons/btn_attack.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 100079,
+      "webp_bytes": 80584,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_attack_disabled.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 83580,
+      "webp_bytes": 63498,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_attack_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 101447,
+      "webp_bytes": 92698,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_attack_pressed.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 107674,
+      "webp_bytes": 99622,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_defend.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 99812,
+      "webp_bytes": 78114,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_defend_disabled.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 90864,
+      "webp_bytes": 68904,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_defend_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 99812,
+      "webp_bytes": 78114,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_defend_pressed.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 107865,
+      "webp_bytes": 95912,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_forward.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 86986,
+      "webp_bytes": 69248,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_forward_disabled.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 70894,
+      "webp_bytes": 55360,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_forward_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 70894,
+      "webp_bytes": 55360,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_forward_pressed.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 89992,
+      "webp_bytes": 74458,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_left.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 83000,
+      "webp_bytes": 67398,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_left_disabled.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 63968,
+      "webp_bytes": 51676,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_left_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 63968,
+      "webp_bytes": 51676,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_left_pressed.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 86588,
+      "webp_bytes": 73798,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_right.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 86052,
+      "webp_bytes": 68426,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_right_disabled.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 71694,
+      "webp_bytes": 56944,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_right_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 71694,
+      "webp_bytes": 56944,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_move_right_pressed.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 88948,
+      "webp_bytes": 75620,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_pause.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 50992,
+      "webp_bytes": 35724,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_pause_disabled.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 25782,
+      "webp_bytes": 20870,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_pause_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 50992,
+      "webp_bytes": 35724,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_pause_pressed.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 40103,
+      "webp_bytes": 33862,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_skill.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 95426,
+      "webp_bytes": 78082,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_skill_disabled.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 85125,
+      "webp_bytes": 65028,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_skill_normal.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 95426,
+      "webp_bytes": 78082,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/ui/buttons/btn_skill_pressed.webp",
+      "source_format": "PNG",
+      "source_bytes_before_conversion": 104039,
+      "webp_bytes": 92100,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "webp": "images/hero/hero_portrait.webp",
+      "source_format": "JPEG",
+      "source_bytes_before_conversion": 34674,
+      "webp_bytes": 130798,
+      "width": 370,
+      "height": 525
+    }
+  ]
+}

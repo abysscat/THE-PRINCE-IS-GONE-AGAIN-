@@ -19,7 +19,7 @@
   const bundledProject = window.PRINCE_STAGE_CONFIG && Array.isArray(window.PRINCE_STAGE_CONFIG.stages) && window.PRINCE_STAGE_CONFIG.stages.length
     ? JSON.parse(JSON.stringify(window.PRINCE_STAGE_CONFIG)) : null;
   const state = {
-    project: bundledProject || { schemaVersion: 11, projectName: '王子又不見了！Stage Project', currentStageId: 'chapter4_stage1', assetLibrary: [], stages: [] },
+    project: bundledProject || { schemaVersion: 12, projectName: '王子又不見了！Stage Project', currentStageId: 'chapter4_stage1', assetLibrary: [], stages: [] },
     assetData: new Map(), legacyAssetPaths: new Map(),
     currentTool: 'select', selected: null, drawing: null, dragging: null,
     showCollision: true, showLabels: true, showBackground: true,
@@ -32,6 +32,8 @@
   state.project.assetLibrary ||= [];
   state.project.stages.forEach(stage => {
     stage.platforms ||= []; stage.enemies ||= []; stage.exits ||= []; stage.transitions ||= []; stage.checkpoints ||= []; stage.hazards ||= []; stage.traps ||= []; stage.teleports ||= []; stage.waves ||= [];
+    // Preserve each enemy's saved instance scale. Chapter 4 Stage 4's Ice Queen
+    // uses the standard 1x instance scale; Boss Editor's 120% is separate.
   });
   if (!state.project.stages.some(stage => stage.id === state.project.currentStageId)) state.project.currentStageId = state.project.stages[0].id;
   const currentStage = () => state.project.stages.find(s => s.id === state.project.currentStageId) || state.project.stages[0];
@@ -40,6 +42,14 @@
   const clamp = (n, min, max) => Math.max(min, Math.min(max, Number(n) || 0));
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const point = (x, y) => ({ x: Math.round(x), y: Math.round(y) });
+  function enemyEditorDimensions(enemy) {
+    // Stage Editor shows the saved stage-instance dimensions only.
+    // Boss Editor's profile percentage remains a runtime/gameplay setting and
+    // must not enlarge the Stage Editor canvas a second time.
+    const width=Number(enemy?.width)||100, height=Number(enemy?.height)||100;
+    const instanceScale=clamp(Number(enemy?.sizeMultiplier)||1,1,5);
+    return {width:width*instanceScale,height:height*instanceScale};
+  }
 
   // All chapter art is stored inside images/chapterN. Backgrounds use
   // backgrounds/, while platforms and Hazard art share bg/. Enemy Library
@@ -54,14 +64,15 @@
     const root = chapterRoot(chapter);
     if (category === 'background') return `${root}/backgrounds`;
     if (category === 'enemy') return `${root}/enemies`;
-    return `${root}/bg`; // fixed / moving / Hazard decorative art
+    if (category === 'sceneAudio') return `audio/chapter${Math.max(1, Number(chapter) || 4)}/scene`;
+    return `${root}/bg`; // fixed / moving / Hazard / scene decorative art
   }
   function chapterAssetPath(category, filename, chapter = chapterNumber()) {
     const safeName = String(filename || 'asset').split(/[\\/]/).pop().replace(/^\.+/, '') || 'asset';
     return `${chapterAssetFolder(category, chapter)}/${safeName}`;
   }
   function assetChapterNumber(asset, project = state.project) {
-    const fromPath = String(asset?.path || '').match(/images\/chapter(\d+)\//i);
+    const fromPath = String(asset?.path || '').match(/(?:images|audio)\/chapter(\d+)\//i);
     if (fromPath) return Math.max(1, Number(fromPath[1]));
     const id = asset?.id;
     for (const stage of project?.stages || []) {
@@ -75,7 +86,7 @@
     const id = asset?.id, path = asset?.path;
     // A chapter-scoped path is authoritative. This allows one library image to
     // be reused by another chapter without moving its original file.
-    const fromPath = String(path || '').match(/images\/chapter(\d+)\//i);
+    const fromPath = String(path || '').match(/(?:images|audio)\/chapter(\d+)\//i);
     if (fromPath) return Math.max(1, Number(fromPath[1]));
     for (const stage of project?.stages || []) {
       if (asset?.category === 'background' && stage.background === path) return chapterNumber(stage);
@@ -91,8 +102,8 @@
       if (!asset || typeof asset.path !== 'string' || !asset.path) return;
       const oldPath = asset.path;
       const chapter = inferAssetChapterFromReferences(asset, project);
-      const category = ['background', 'enemy'].includes(asset.category) ? asset.category :
-        (asset.category === 'hazard' ? 'hazard' : (asset.category === 'moving' ? 'moving' : 'fixed'));
+      const category = ['background', 'enemy', 'hazard', 'moving', 'scene', 'sceneAudio'].includes(asset.category)
+        ? asset.category : 'fixed';
       const targetPath = chapterAssetPath(category, oldPath, chapter);
       if (targetPath !== oldPath) {
         state.legacyAssetPaths.set(targetPath, oldPath);
@@ -132,6 +143,34 @@
         hazard.hazardImageAssetId = ids[0] || '';
         hazard.imageSrc = paths[0] || '';
       });
+      for (const key of ['exits','transitions','traps','teleports']) {
+        (stage[key] || []).forEach(object => {
+          const ids = Array.isArray(object.imageAssetIds) ? object.imageAssetIds.slice(0,4) : [];
+          const legacyFrames = Array.isArray(object.imageFrames) ? object.imageFrames : [];
+          while (ids.length < 4) ids.push('');
+          const paths = Array.from({length:4},(_,index)=>{
+            const existingPath = legacyFrames[index] || (index===0 ? object.imageSrc : '');
+            const image = byId.get(ids[index]) || assets.find(a=>a?.category==='scene' && (a.path===existingPath || state.legacyAssetPaths.get(a.path)===existingPath));
+            if(image){ids[index]=image.id;return image.path;}
+            return existingPath || '';
+          });
+          object.imageAssetIds=ids;object.imageFrames=paths;object.imageSrc=paths[0]||'';
+          const sound = byId.get(object.audioAssetId) || assets.find(a=>a?.category==='sceneAudio' && (a.path===object.audioSrc || state.legacyAssetPaths.get(a.path)===object.audioSrc));
+          if(sound){object.audioAssetId=sound.id;object.audioSrc=sound.path;}
+        });
+      }
+      (stage.traps || []).forEach(object => {
+        const sound = byId.get(object.audioAssetId) || assets.find(a=>a?.category==='sceneAudio' && (a.path===object.audioSrc || state.legacyAssetPaths.get(a.path)===object.audioSrc));
+        if(sound){object.audioAssetId=sound.id;object.audioSrc=sound.path;}
+      });
+      (stage.teleports || []).forEach(object => {
+        const sound = byId.get(object.audioAssetId) || assets.find(a=>a?.category==='sceneAudio' && (a.path===object.audioSrc || state.legacyAssetPaths.get(a.path)===object.audioSrc));
+        if(sound){object.audioAssetId=sound.id;object.audioSrc=sound.path;}
+      });
+      (stage.hazards || []).forEach(object => {
+        const sound = byId.get(object.audioAssetId) || assets.find(a=>a?.category==='sceneAudio' && (a.path===object.audioSrc || state.legacyAssetPaths.get(a.path)===object.audioSrc));
+        if(sound){object.audioAssetId=sound.id;object.audioSrc=sound.path;}
+      });
     }
     // Keep old paths out of the exported project; the editor uses the in-memory
     // map only to read an un-migrated project folder before the next ZIP export.
@@ -148,7 +187,7 @@
     const folders = [];
     chapters.forEach(chapter => {
       const root = chapterRoot(chapter);
-      [root, `${root}/backgrounds`, `${root}/bg`, `${root}/enemies`].forEach(name =>
+      [root, `${root}/backgrounds`, `${root}/bg`, `${root}/enemies`, `audio/chapter${chapter}`, `audio/chapter${chapter}/scene`].forEach(name =>
         folders.push({ name: `${name}/`, bytes: new Uint8Array(0) }));
     });
     return folders;
@@ -393,7 +432,7 @@
   }
   function hitTest(p) {
     const stage = currentStage();
-    for(let i=(stage.enemies||[]).length-1;i>=0;i--){const e=stage.enemies[i],w=Number(e.width)||100,h=Number(e.height)||100;if(Math.abs(p.x-e.x)<=w*.55&&Math.abs(p.y-e.y)<=h+10)return {type:'enemy',id:e.id};}
+    for(let i=(stage.enemies||[]).length-1;i>=0;i--){const e=stage.enemies[i],dims=enemyEditorDimensions(e),w=dims.width,h=dims.height;if(Math.abs(p.x-e.x)<=w*.55&&Math.abs(p.y-e.y)<=h+10)return {type:'enemy',id:e.id};}
     for (const type of ['teleport','trap','hazard','checkpoint']) { const rows=stage[type==='checkpoint'?'checkpoints':type==='hazard'?'hazards':type==='trap'?'traps':'teleports']||[]; for(let i=rows.length-1;i>=0;i--){const o=rows[i];if(Math.abs(p.x-o.x)<=Number(o.width||70)/2+10&&Math.abs(p.y-o.y)<=Number(o.height||70)/2+10)return {type,id:o.id};} }
     for (let i = stage.exits.length - 1; i >= 0; i--) {
       const o = stage.exits[i]; if (Math.abs(p.x - o.x) <= o.width / 2 + 12 && Math.abs(p.y - o.y) <= o.height / 2 + 12) return {type:'exit', id:o.id};
@@ -429,12 +468,12 @@
   }
   function makeExit(p) {
     const stage = currentStage();
-    const o = { id: uid('exit', stage.exits), label: nextExitLabel(stage), x: Math.round(p.x), y: Math.round(p.y), width: 72, height: 112, targetStageId: '', targetTransitionId: '', effect: 'fade' };
+    const o = { id: uid('exit', stage.exits), label: nextExitLabel(stage), x: Math.round(p.x), y: Math.round(p.y), width: 72, height: 112, targetStageId: '', targetTransitionId: '', effect: 'fade', visualWidth: 120, imageSrc: '', imageAssetIds: ['','','',''], imageFrames: ['','','',''], animationFrameMs: 120, imageScale: 100, imageOpacity: 100, imageOffsetX: 0, imageOffsetY: 0, imageRotation: 0, audioAssetId: '', audioSrc: '', audioVolume: 80, unlockCondition: 'none', requiredBossEnemyId: '' };
     stage.exits.push(o); selectObject('exit', o.id); status(`${o.label} 關卡出口已建立。請分別設定目的 Stage 和目的轉場點。`);
   }
   function makeTransition(p) {
     const stage = currentStage();
-    const o = { id: uid('transition', stage.transitions), label: nextTransitionLabel(stage), x: Math.round(p.x), y: Math.round(p.y), facing: 'right' };
+    const o = { id: uid('transition', stage.transitions), label: nextTransitionLabel(stage), x: Math.round(p.x), y: Math.round(p.y), facing: 'right', visualWidth: 100, imageSrc: '', imageAssetIds: ['','','',''], imageFrames: ['','','',''], animationFrameMs: 120, imageScale: 100, imageOpacity: 100, imageOffsetX: 0, imageOffsetY: 0, imageRotation: 0, audioAssetId: '', audioSrc: '', audioVolume: 80 };
     stage.transitions.push(o); selectObject('transition', o.id); status(`${o.label} 轉場點已建立。角色抵達此關時會在這個位置出生。`);
   }
   function makeSceneObject(type,p){
@@ -445,10 +484,10 @@
       teleport:{rows:'teleports',prefix:'teleport',label:'TP',width:74,height:88,destinationX:Math.round(p.x+240),destinationY:Math.round(p.y)}
     };const d=defs[type];if(!d)return;stage[d.rows]||=[];
     const o={id:uid(d.prefix,stage[d.rows]),label:nextLabel(d.label,stage[d.rows]),x:Math.round(p.x),y:Math.round(p.y),width:d.width,height:d.height,enabled:true};
-    if(type==='checkpoint')Object.assign(o,{healPercent:d.heal,once:false});
-    if(type==='hazard')Object.assign(o,{damage:d.damage,cooldownMs:850,kind:'spikes',hazardImageAssetId:'',hazardImageAssetIds:['','','',''],imageSrc:'',imageFrames:['','','',''],animationFrameMs:120,imageScale:100,imageOpacity:100,imageOffsetX:0,imageOffsetY:0,imageRotation:0});
-    if(type==='trap')Object.assign(o,{damage:d.damage,cooldownMs:900,kind:'crusher',trigger:'touch',activationDelayMs:350,activeDurationMs:900});
-    if(type==='teleport')Object.assign(o,{destinationX:d.destinationX,destinationY:d.destinationY,destinationStageId:'',destinationTransitionId:'',cooldownMs:1000,facing:'right'});
+    if(type==='checkpoint')Object.assign(o,{healPercent:d.heal,once:false,visualWidth:d.width,imageSrc:'',imageAssetIds:['','','',''],imageFrames:['','','',''],animationFrameMs:120,imageScale:100,imageOpacity:100,imageOffsetX:0,imageOffsetY:0,imageRotation:0});
+    if(type==='hazard')Object.assign(o,{damage:d.damage,cooldownMs:850,kind:'spikes',hazardImageAssetId:'',hazardImageAssetIds:['','','',''],imageSrc:'',imageFrames:['','','',''],animationFrameMs:120,visualWidth:d.width,imageScale:100,imageOpacity:100,imageOffsetX:0,imageOffsetY:0,imageRotation:0,audioAssetId:'',audioSrc:'',audioVolume:80});
+    if(type==='trap')Object.assign(o,{damage:d.damage,cooldownMs:900,kind:'crusher',trigger:'touch',activationDelayMs:350,activeDurationMs:900,visualWidth:d.width,imageSrc:'',imageAssetIds:['','','',''],imageFrames:['','','',''],animationFrameMs:120,imageScale:100,imageOpacity:100,imageOffsetX:0,imageOffsetY:0,imageRotation:0,audioAssetId:'',audioSrc:'',audioVolume:80});
+    if(type==='teleport')Object.assign(o,{destinationX:d.destinationX,destinationY:d.destinationY,destinationStageId:'',destinationTransitionId:'',cooldownMs:1000,facing:'right',visualWidth:d.width,imageSrc:'',imageAssetIds:['','','',''],imageFrames:['','','',''],animationFrameMs:120,imageScale:100,imageOpacity:100,imageOffsetX:0,imageOffsetY:0,imageRotation:0,audioAssetId:'',audioSrc:'',audioVolume:80});
     stage[d.rows].push(o);selectObject(type,o.id);status(`${o.label} 已建立；可在右側設定觸發及效果。`);
   }
   function addWave(){
@@ -456,17 +495,17 @@
     const wave={id,label:nextLabel('W',stage.waves),enabled:true,trigger:{type:stage.waves.length?'previousWaveCleared':'stageStart',delayMs:0,x:180,y:180,width:260,height:220},spawnIntervalMs:650,completion:'all-defeated',entries:[{enemyId:firstEnemy,count:2,platformId:stage.platforms[0]?.id||'',x:300,y:stage.platforms[0]?.y||900,spacing:55}]};
     stage.waves.push(wave);selectObject('wave',id);renderObjectList();renderInspector();toast(`${wave.label} 已建立，可在右側編輯多組敵人出場。`);
   }
-  function nearestPlatformAt(p){
+  function nearestPlatformAt(p,fixedOnly=false){
     const stage=currentStage();let best=null;
-    for(const platform of stage.platforms||[]){const dx=getPlatformMotion(platform),x1=platform.x1+dx.dx,x2=platform.x2+dx.dx,y=platform.y+dx.dy;const segment=getStandLinePoints(platform,x1,x2,y);const minX=Math.min(segment[0].x,segment[1].x),maxX=Math.max(segment[0].x,segment[1].x);if(p.x<minX-8||p.x>maxX+8)continue;const surfaceY=lineYAtX(segment,clamp(p.x,minX,maxX));const distance=Math.abs(p.y-surfaceY);if(!best||distance<best.distance)best={platform,surfaceY,distance};}
+    for(const platform of stage.platforms||[]){if(fixedOnly&&platform.kind!=='fixed')continue;const dx=getPlatformMotion(platform),x1=platform.x1+dx.dx,x2=platform.x2+dx.dx,y=platform.y+dx.dy;const segment=getStandLinePoints(platform,x1,x2,y);const minX=Math.min(segment[0].x,segment[1].x),maxX=Math.max(segment[0].x,segment[1].x);if(p.x<minX-8||p.x>maxX+8)continue;const surfaceY=lineYAtX(segment,clamp(p.x,minX,maxX));const distance=Math.abs(p.y-surfaceY);if(!best||distance<best.distance)best={platform,surfaceY,distance};}
     return best&&best.distance<180?best:null;
   }
   function makeEnemy(p){
-    const stage=currentStage();stage.enemies||=[];const chosen=$('enemyTypeSelect')?.value||'chapter4_enemy_1';const support=nearestPlatformAt(p);
-    const platform=support?.platform||stage.platforms.find(x=>x.label==='P2')||stage.platforms[1]||null;
+    const stage=currentStage();stage.enemies||=[];const chosen=$('enemyTypeSelect')?.value||'chapter4_enemy_1';const isIceLotus=chosen==='chapter4_boss_1';const support=nearestPlatformAt(p,isIceLotus);
+    const platform=support?.platform||(isIceLotus?stage.platforms.find(x=>x.kind==='fixed'):stage.platforms.find(x=>x.label==='P2')||stage.platforms[1]||null);
     const x=Math.round(p.x),surfaceY=support?.surfaceY??(platform?lineYAtX(getStandLinePoints(platform),clamp(p.x,platform.x1,platform.x2)):p.y);
     const meta=registryRecord(chosen);const normalSize=Number(meta?.normalSize)||100;
-    const enemy={id:uid('enemy',stage.enemies),label:nextEnemyLabel(stage),type:chosen,spriteRoot:ENEMY_TYPES[chosen]?.root||ENEMY_TYPES.chapter4_enemy_1.root,projectilePath:ENEMY_TYPES[chosen]?.projectile||'',x,y:Math.round(surfaceY),width:normalSize,height:normalSize,platformId:platform?.id||'',facing:'left',patrol:{points:[],speed:Number(meta?.movementSpeed)||70,pauseSeconds:.5,mode:'pingpong'},ai:{aiType:meta?.aiType||'chase',attackMode:meta?.attackMode||null,alertRange:Number(meta?.detectionRange)||430,attackRange:Number(meta?.attackRange)||230,attackCooldownMs:1450,damage:Number(meta?.attackDamage)||1,attackPoseMs:420,movementSpeed:Number(meta?.movementSpeed)||150,keepDistance:Number(meta?.attackRange)||190},registryRuntimeStatus:meta&&!meta.legacy?'chapter4-runtime':'legacy'};
+    const enemy={id:uid('enemy',stage.enemies),label:meta?.name||nextEnemyLabel(stage),type:chosen,spriteRoot:ENEMY_TYPES[chosen]?.root||ENEMY_TYPES.chapter4_enemy_1.root,projectilePath:ENEMY_TYPES[chosen]?.projectile||'',x,y:Math.round(surfaceY),width:normalSize,height:normalSize,sizeMultiplier:1,isBoss:meta?.type==='boss'||isIceLotus,category:(meta?.type==='boss'||isIceLotus)?'boss':'enemy',enemyType:(meta?.type==='boss'||isIceLotus)?'boss':'normal',platformId:platform?.id||'',facing:'left',patrol:{points:[],speed:Number(meta?.movementSpeed)||70,pauseSeconds:.5,mode:'pingpong'},ai:{aiType:meta?.aiType||((meta?.type==='boss'||isIceLotus)?'boss':'chase'),attackMode:meta?.attackMode||null,alertRange:Number(meta?.detectionRange)||430,attackRange:Number(meta?.attackRange)||230,attackCooldownMs:1450,damage:Number(meta?.attackDamage)||1,attackPoseMs:420,movementSpeed:Number(meta?.movementSpeed)||150,keepDistance:Number(meta?.attackRange)||190},registryRuntimeStatus:meta&&!meta.legacy?'chapter4-runtime':'legacy'};
     stage.enemies.push(enemy);selectObject('enemy',enemy.id);status(`${enemy.label} 已放置${platform?`在 ${platform.label} 平台`:'；尚未指定平台'}。可使用「敵人行走路線」加入巡邏節點。`);
   }
   function addEnemyPatrolPoint(p){
@@ -662,7 +701,7 @@
     return (enemy.patrol?.points||[]).map(point=>{const x=x1+clamp(point.u,0,1)*(x2-x1);return {x,y:lineYAtX(segment,x)};});
   }
   function drawEnemyPlacement(enemy,guide=true){
-    const platform=currentStage().platforms.find(p=>p.id===enemy.platformId),worldPoints=enemyPatrolWorldPoints(enemy,platform);const pose=enemySpritePath(enemy.type,'normal'),image=getImage(pose);const w=Number(enemy.width)||100,h=Number(enemy.height)||100;
+    const platform=currentStage().platforms.find(p=>p.id===enemy.platformId),worldPoints=enemyPatrolWorldPoints(enemy,platform);const pose=enemySpritePath(enemy.type,'normal'),image=getImage(pose);const dims=enemyEditorDimensions(enemy),w=dims.width,h=dims.height;
     let footY=Number(enemy.y)||0;if(platform){const pts=getStandLinePoints(platform,platform.x1+getPlatformMotion(platform).dx,platform.x2+getPlatformMotion(platform).dx,platform.y+getPlatformMotion(platform).dy);footY=lineYAtX(pts,clamp(enemy.x,Math.min(pts[0].x,pts[1].x),Math.max(pts[0].x,pts[1].x)));}
     if(image?.complete&&image.naturalWidth){const sc=Math.min(w/image.naturalWidth,h/image.naturalHeight),dw=image.naturalWidth*sc,dh=image.naturalHeight*sc;ctx.save();ctx.translate(enemy.x,footY);if(enemy.facing==='left')ctx.scale(-1,1);ctx.drawImage(image,-dw/2,-dh,dw,dh);ctx.restore();}
     else{ctx.save();ctx.fillStyle='#9e6d62';ctx.beginPath();ctx.ellipse(enemy.x,footY-h/2,w*.35,h*.48,0,0,Math.PI*2);ctx.fill();ctx.restore();}
@@ -677,37 +716,53 @@
     if(state.showLabels&&!state.preview)drawLabel('START',start.x,start.y-58,'#4d91e3');
     if(state.selected?.type==='start'&&!state.preview){ctx.save();ctx.strokeStyle='#f5d895';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(start.x,start.y,28,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
+  function drawDecorativeFrame(o, fallbackWidth = 100) {
+    const frames=(Array.isArray(o.imageFrames)&&o.imageFrames.length?o.imageFrames:(o.imageSrc?[o.imageSrc]:[])).filter(Boolean);
+    if(!frames.length)return false;
+    const frameMs=clamp(Number(o.animationFrameMs??120),50,1000);
+    // Stage Editor: hold frame 3 while idle; animate only during Play Movement.
+    // Gameplay runtime has its own animation clock and is not affected by this editor preview rule.
+    const frameIndex=state.motionPlaying
+      ? Math.floor(state.motionTime/frameMs)%frames.length
+      : Math.min(2,frames.length-1);
+    const path=frames[frameIndex];
+    const image=path?getImage(path):null;
+    if(!image?.complete||!image.naturalWidth||!image.naturalHeight)return false;
+    const drawW=Math.max(1,Number(o.visualWidth||fallbackWidth))*clamp(Number(o.imageScale??100),10,300)/100;
+    const drawH=drawW*image.naturalHeight/image.naturalWidth;
+    ctx.save();ctx.globalAlpha=clamp(Number(o.imageOpacity??100),0,100)/100;ctx.translate(o.x+Number(o.imageOffsetX||0),o.y+Number(o.imageOffsetY||0));ctx.rotate((Number(o.imageRotation)||0)*Math.PI/180);ctx.drawImage(image,-drawW/2,-drawH/2,drawW,drawH);ctx.restore();
+    return true;
+  }
   function drawExit(o) {
-    ctx.save();ctx.translate(o.x,o.y);ctx.fillStyle=state.preview?'rgba(160,120,224,.12)':'rgba(160,120,224,.2)';ctx.strokeStyle='#a078e0';ctx.lineWidth=4;ctx.setLineDash(state.preview?[]:[8,5]);ctx.fillRect(-o.width/2,-o.height/2,o.width,o.height);ctx.strokeRect(-o.width/2,-o.height/2,o.width,o.height);ctx.setLineDash([]);
-    ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(12,0);ctx.moveTo(4,-9);ctx.lineTo(13,0);ctx.lineTo(4,9);ctx.strokeStyle='#e8d9ff';ctx.lineWidth=4;ctx.stroke();ctx.restore();
+    const hasImage=drawDecorativeFrame(o,120);
+    if(!(state.preview&&hasImage)){
+      ctx.save();ctx.translate(o.x,o.y);ctx.fillStyle=state.preview?'rgba(160,120,224,.12)':'rgba(160,120,224,.2)';ctx.strokeStyle='#a078e0';ctx.lineWidth=4;ctx.setLineDash(state.preview?[]:[8,5]);ctx.fillRect(-o.width/2,-o.height/2,o.width,o.height);ctx.strokeRect(-o.width/2,-o.height/2,o.width,o.height);ctx.setLineDash([]);
+      ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(12,0);ctx.moveTo(4,-9);ctx.lineTo(13,0);ctx.lineTo(4,9);ctx.strokeStyle='#e8d9ff';ctx.lineWidth=4;ctx.stroke();ctx.restore();
+    }
     if(!state.preview&&state.showLabels)drawLabel(o.label||o.id,o.x,o.y-o.height/2-8,'#a078e0');
     if(!state.preview&&state.selected?.type==='exit'&&state.selected.id===o.id){ctx.save();ctx.strokeStyle='#f5d895';ctx.lineWidth=2;ctx.strokeRect(o.x-o.width/2-5,o.y-o.height/2-5,o.width+10,o.height+10);ctx.restore();}
   }
   function drawTransition(o) {
-    ctx.save();ctx.translate(o.x,o.y);ctx.strokeStyle='#39b6bd';ctx.fillStyle='rgba(57,182,189,.18)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-32);ctx.lineTo(0,32);ctx.stroke();ctx.restore();
+    const hasImage=drawDecorativeFrame(o,100);
+    if(!(state.preview&&hasImage)){
+      ctx.save();ctx.translate(o.x,o.y);ctx.strokeStyle='#39b6bd';ctx.fillStyle='rgba(57,182,189,.18)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-32);ctx.lineTo(0,32);ctx.stroke();ctx.restore();
+    }
     if(!state.preview&&state.showLabels)drawLabel(o.label||o.id,o.x,o.y-42,'#39b6bd');
     if(!state.preview&&state.selected?.type==='transition'&&state.selected.id===o.id){ctx.save();ctx.strokeStyle='#f5d895';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(o.x,o.y,29,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
   function drawSceneObject(type,o){
     const styles={checkpoint:{color:'#38c987',fill:'rgba(56,201,135,.20)',glyph:'CP'},hazard:{color:'#ef5350',fill:'rgba(239,83,80,.22)',glyph:'!'},trap:{color:'#e99b36',fill:'rgba(233,155,54,.22)',glyph:'TR'},teleport:{color:'#3dc7d3',fill:'rgba(61,199,211,.20)',glyph:'TP'}};const st=styles[type];if(!st)return;
+    const hasImage=drawDecorativeFrame(o,Number(o.visualWidth||o.width||120));
     if(type==='hazard'){
-      const frames=(Array.isArray(o.imageFrames)&&o.imageFrames.length?o.imageFrames:(o.imageSrc?[o.imageSrc]:[])).filter(Boolean);
-      const frameMs=clamp(Number(o.animationFrameMs??120),50,1000);
-      const framePath=frames.length>1?frames[Math.floor(performance.now()/frameMs)%frames.length]:frames[0];
-      const image=framePath?getImage(framePath):null;
-      if(image?.complete&&image.naturalWidth&&image.naturalHeight){
-        const drawW=Math.max(1,Number(o.width)||120)*clamp(Number(o.imageScale??100),10,300)/100;
-        const drawH=drawW*image.naturalHeight/image.naturalWidth;
-        ctx.save();ctx.globalAlpha=clamp(Number(o.imageOpacity??100),0,100)/100;ctx.translate(o.x+Number(o.imageOffsetX||0),o.y+Number(o.imageOffsetY||0));ctx.rotate((Number(o.imageRotation)||0)*Math.PI/180);ctx.drawImage(image,-drawW/2,-drawH/2,drawW,drawH);ctx.restore();
-      }
-      // The rectangle is an editing-only collision guide. Preview/gameplay shows only the assigned art (or nothing).
+      // The rectangle is an editing-only collision guide. Preview/gameplay shows only assigned art.
       if(state.preview)return;
       ctx.save();ctx.translate(o.x,o.y);ctx.fillStyle='rgba(239,83,80,.06)';ctx.strokeStyle=st.color;ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.fillRect(-o.width/2,-o.height/2,o.width,o.height);ctx.strokeRect(-o.width/2,-o.height/2,o.width,o.height);ctx.setLineDash([]);
-      if(!image?.complete||!image.naturalWidth){ctx.fillStyle=st.color;for(let x=-o.width/2+8;x<o.width/2-4;x+=18){ctx.beginPath();ctx.moveTo(x,o.height/2);ctx.lineTo(x+9,-o.height/2+2);ctx.lineTo(x+18,o.height/2);ctx.closePath();ctx.fill();}}
+      if(!hasImage){ctx.fillStyle=st.color;for(let x=-o.width/2+8;x<o.width/2-4;x+=18){ctx.beginPath();ctx.moveTo(x,o.height/2);ctx.lineTo(x+9,-o.height/2+2);ctx.lineTo(x+18,o.height/2);ctx.closePath();ctx.fill();}}
       ctx.restore();if(state.showLabels)drawLabel(`${o.label||type}${o.enabled===false?'（停用）':''}`,o.x,o.y-o.height/2-7,st.color);
       if(state.selected?.type===type&&state.selected.id===o.id){ctx.save();ctx.strokeStyle='#f5d895';ctx.lineWidth=3;ctx.setLineDash([5,4]);ctx.strokeRect(o.x-o.width/2-6,o.y-o.height/2-6,o.width+12,o.height+12);ctx.restore();}
       return;
     }
+    if(state.preview&&hasImage)return;
     ctx.save();ctx.translate(o.x,o.y);ctx.fillStyle=st.fill;ctx.strokeStyle=st.color;ctx.lineWidth=4;ctx.setLineDash(state.preview?[]:[8,5]);ctx.fillRect(-o.width/2,-o.height/2,o.width,o.height);ctx.strokeRect(-o.width/2,-o.height/2,o.width,o.height);ctx.setLineDash([]);
     if(type==='teleport'){ctx.beginPath();ctx.arc(0,0,Math.min(o.width,o.height)*.28,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(0,0,Math.min(o.width,o.height)*.13,0,Math.PI*2);ctx.stroke();}
     else{ctx.font='bold 20px Inter, sans-serif';ctx.fillStyle=st.color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(type==='checkpoint'?'⚑':st.glyph,0,0);}
@@ -731,10 +786,10 @@
     stage.platforms.forEach(o=>drawPlatform(o,!state.preview));
     (stage.enemies||[]).forEach(e=>drawEnemyPlacement(e,!state.preview));
     if(!state.preview){drawStart(stage.playerStart);stage.exits.forEach(drawExit);stage.transitions.forEach(drawTransition);['checkpoint','hazard','trap','teleport'].forEach(type=>(stage[type==='checkpoint'?'checkpoints':type==='hazard'?'hazards':type==='trap'?'traps':'teleports']||[]).forEach(o=>drawSceneObject(type,o)));drawWaveMarkers();drawDraft();}
-    else{stage.exits.forEach(drawExit);['checkpoint','hazard','trap','teleport'].forEach(type=>(stage[type==='checkpoint'?'checkpoints':type==='hazard'?'hazards':type==='trap'?'traps':'teleports']||[]).forEach(o=>drawSceneObject(type,o)));}
+    else{stage.exits.forEach(drawExit);stage.transitions.forEach(drawTransition);['checkpoint','hazard','trap','teleport'].forEach(type=>(stage[type==='checkpoint'?'checkpoints':type==='hazard'?'hazards':type==='trap'?'traps':'teleports']||[]).forEach(o=>drawSceneObject(type,o)));}
     updateCounters();
   }
-  function updateCounters(){const s=currentStage();$('objectCount').textContent=`平台 ${s.platforms.length} · 敵人 ${(s.enemies||[]).length} · 場景物件 ${(s.checkpoints||[]).length+(s.hazards||[]).length+(s.traps||[]).length+(s.teleports||[]).length} · Waves ${(s.waves||[]).length}`;$('canvasStageTitle').textContent=s.name;$('selectedBadge').textContent=state.selected?`${state.selected.type} · ${state.selected.id}`:'未選取';}
+  function updateCounters(){const s=currentStage();$('objectCount').textContent=`平台 ${s.platforms.length} · 敵人 ${(s.enemies||[]).length} · 場景物件 ${(s.exits||[]).length+(s.transitions||[]).length+(s.checkpoints||[]).length+(s.hazards||[]).length+(s.traps||[]).length+(s.teleports||[]).length} · Waves ${(s.waves||[]).length}`;$('canvasStageTitle').textContent=s.name;$('selectedBadge').textContent=state.selected?`${state.selected.type} · ${state.selected.id}`:'未選取';}
   function renderObjectList(){
     const s=currentStage(),rows=[];
     if(s.playerStart)rows.push({type:'start',id:'playerStart',label:'角色開始點',sub:`X ${s.playerStart.x} · Y ${s.playerStart.y}`,color:'#4d91e3'});
@@ -753,15 +808,39 @@
   }
   function renderAssetRows(hostId,assets,emptyText){
     const host=$(hostId);if(!host)return;
-    host.innerHTML=assets.length?assets.map(a=>`<div class="se-asset-row"><span class="se-asset-dot ${a.category==='moving'?'moving':a.category==='hazard'?'hazard':''}"></span><img class="se-asset-thumb" src="${escapeHtml(state.assetData.get(a.path)||state.legacyAssetPaths.get(a.path)||a.path)}" alt=""><div class="se-asset-info"><strong>${escapeHtml(a.name)}</strong><small>${escapeHtml(a.path)}</small></div><button type="button" data-asset-reload="${escapeHtml(a.id)}" title="重新選取此圖片檔案，供打包使用">補載／替換</button><input type="file" data-asset-file="${escapeHtml(a.id)}" accept="image/png,image/webp,image/jpeg" hidden><button type="button" data-asset-remove="${escapeHtml(a.id)}" title="從圖片庫移除">×</button></div>`).join(''):`<p class="se-empty">${emptyText}</p>`;
+    host.innerHTML=assets.length?assets.map(a=>`<div class="se-asset-row"><span class="se-asset-dot ${a.category==='moving'?'moving':a.category==='hazard'?'hazard':''}"></span><img class="se-asset-thumb" src="${escapeHtml(state.assetData.get(a.path)||state.assetData.get(state.legacyAssetPaths.get(a.path))||a.path)}" alt=""><div class="se-asset-info"><strong>${escapeHtml(a.name)}</strong><small>${escapeHtml(a.path)}</small></div><button type="button" data-asset-reload="${escapeHtml(a.id)}" title="重新選取此圖片檔案，供打包使用">補載／替換</button><input type="file" data-asset-file="${escapeHtml(a.id)}" accept="image/png,image/webp,image/jpeg" hidden><button type="button" data-asset-remove="${escapeHtml(a.id)}" title="從圖片庫移除">×</button></div>`).join(''):`<p class="se-empty">${emptyText}</p>`;
+  }
+  function renderAudioAssetRows(hostId,assets,emptyText){
+    const host=$(hostId);if(!host)return;
+    host.innerHTML=assets.length?assets.map(a=>`<div class="se-asset-row"><span class="se-asset-dot hazard"></span><span class="se-audio-asset-icon">♫</span><div class="se-asset-info"><strong>${escapeHtml(a.name)}</strong><small>${escapeHtml(a.path)}</small></div><button type="button" data-asset-reload="${escapeHtml(a.id)}" title="重新選取音效檔案，供打包使用">補載／替換</button><input type="file" data-audio-file="${escapeHtml(a.id)}" accept="audio/*,.wav,.mp3,.ogg,.m4a" hidden><button type="button" data-asset-remove="${escapeHtml(a.id)}" title="從素材庫移除">×</button></div>`).join(''):`<p class="se-empty">${emptyText}</p>`;
   }
   function renderAssetLibrary(){
     const chapter=chapterNumber(),assets=(state.project.assetLibrary||[]).filter(a=>assetChapterNumber(a)===chapter);
     renderAssetRows('platformAssetList',assets.filter(a=>a.category==='fixed'||a.category==='moving'),`Chapter ${chapter} 尚未加入平台圖片。上傳 PNG／WebP／JPG 後，會存入 images/chapter${chapter}/bg/。`);
     renderAssetRows('hazardAssetList',assets.filter(a=>a.category==='hazard'),`Chapter ${chapter} 尚未加入 Hazard 圖片。上載後會存入 images/chapter${chapter}/bg/。`);
+    renderAssetRows('sceneAssetList',assets.filter(a=>a.category==='scene'),`Chapter ${chapter} 尚未加入 Cheat Point 場景動畫圖片。`);
+    renderAudioAssetRows('sceneAudioAssetList',assets.filter(a=>a.category==='sceneAudio'),`Chapter ${chapter} 尚未加入觸發音效。`);
   }
   function field(label,key,value,type='number',attrs='') {return `<label class="se-prop-field"><span>${label}</span><input type="${type}" data-field="${key}" value="${escapeHtml(value)}" ${attrs}></label>`;}
   function waveField(label,index,key,value){return `<label class="se-prop-field"><span>${label}</span><input type="number" data-wave-entry="${index}" data-wave-field="${key}" value="${escapeHtml(value)}"></label>`;}
+  function renderSceneImageControls(o,type){
+    const assets=(state.project.assetLibrary||[]).filter(a=>a.category==='scene'&&assetChapterNumber(a)===chapterNumber());
+    const ids=Array.isArray(o.imageAssetIds)?o.imageAssetIds:[];
+    const frames=Array.isArray(o.imageFrames)?o.imageFrames:[];
+    const frameFields=Array.from({length:4},(_,index)=>{
+      const selectedId=ids[index]||'';
+      const options=assets.map(a=>`<option value="${escapeHtml(a.id)}" ${a.id===selectedId?'selected':''}>${escapeHtml(a.name)}</option>`).join('');
+      const path=frames[index]||(index===0?o.imageSrc:'');
+      const preview=path?`<img class="se-hazard-frame-thumb" src="${escapeHtml(state.assetData.get(path)||state.assetData.get(state.legacyAssetPaths.get(path))||path)}" alt="${type} 第 ${index+1} 幀">`:`<span class="se-hazard-frame-empty">尚未指定</span>`;
+      return `<label class="se-prop-field se-hazard-frame-field"><span>第 ${index+1} 幀</span><select data-field="sceneFrame${index+1}AssetId"><option value="">未設定</option>${options}</select>${preview}</label>`;
+    }).join('');
+    return `<div class="se-prop-group"><div class="se-prop-title">場景物件四格動畫（只控制外觀）</div><p class="se-small-note">從本章場景圖片庫逐格指定四張圖，或一次選取 4 張圖片上載。動畫不會改變原有觸發／碰撞區域。</p><div class="se-hazard-frame-grid">${frameFields}</div><button type="button" class="se-button" data-action="upload-scene-animation">＋ 一次上載 4 張動畫圖片</button><div class="se-prop-grid">${field('每幀播放時間 ms','animationFrameMs',o.animationFrameMs??120)}${field('圖片顯示寬度 px','visualWidth',o.visualWidth??o.width??100)}${field('圖片縮放 %','imageScale',o.imageScale??100)}${field('圖片透明度 %','imageOpacity',o.imageOpacity??100)}${field('圖片 X 偏移','imageOffsetX',o.imageOffsetX??0)}${field('圖片 Y 偏移','imageOffsetY',o.imageOffsetY??0)}${field('圖片旋轉 °','imageRotation',o.imageRotation??0)}</div><div class="se-prop-actions"><button type="button" data-action="clear-scene-image">移除動畫圖片</button></div></div>`;
+  }
+  function renderSceneAudioControls(o){
+    const assets=(state.project.assetLibrary||[]).filter(a=>a.category==='sceneAudio'&&assetChapterNumber(a)===chapterNumber());
+    const options=assets.map(a=>`<option value="${escapeHtml(a.id)}" ${a.id===(o.audioAssetId||'')?'selected':''}>${escapeHtml(a.name)}</option>`).join('');
+    return `<div class="se-prop-group"><div class="se-prop-title">觸發音效</div><label class="se-prop-field"><span>選擇本章音效</span><select data-field="audioAssetId"><option value="">不播放自訂音效</option>${options}</select></label><div class="se-prop-grid">${field('音效音量 %','audioVolume',o.audioVolume??80)}</div><button type="button" class="se-button" data-action="upload-scene-audio">＋ 上載觸發音效（WAV／MP3／OGG）</button><p class="se-small-note">音效只在物件真正觸發時播放；Hazard 依傷害冷卻播放、Trap 在啟動時播放、Teleport 在傳送時播放、Exit 在切關時播放、Transition 在抵達出生點時播放。</p><div class="se-prop-actions"><button type="button" data-action="clear-scene-audio">清除音效</button></div></div>`;
+  }
   function renderInspector(){
     const ref=state.selected,o=findObject(ref); if(!o){$('inspector').innerHTML='<p class="se-empty">選取地圖上的物件後，可在此調整圖片、尺寸、碰撞和目的地。</p>';return;}
     let html='';
@@ -781,7 +860,9 @@
       const transitionOptions=(target?.transitions||[]).map(t=>`<option value="${escapeHtml(t.id)}" ${t.id===o.targetTransitionId?'selected':''}>${escapeHtml(t.label)} (${escapeHtml(t.id)})</option>`).join('');
       const targetBg=target?.background||'';
       const targetPreview=targetBg?`<div class="se-stage-preview"><img src="${escapeHtml(state.assetData.get(targetBg)||targetBg)}" alt="目的 Stage 背景"><div><strong>${escapeHtml(target?.name||'目的 Stage')}</strong><small>${escapeHtml(targetBg)}</small></div></div>`:'<p class="se-empty">尚未選擇目的 Stage。可先新增目的 Stage，並填入下一關背景路徑。</p>';
-      html=`<div class="se-prop-group"><div class="se-prop-title">${escapeHtml(o.label)} · 關卡出口</div><div class="se-prop-grid">${field('中心 X','x',o.x)}${field('中心 Y','y',o.y)}${field('觸發寬度','width',o.width)}${field('觸發高度','height',o.height)}</div><label class="se-prop-field"><span>目的 Stage（已建立的關卡）</span><select data-field="targetStageId"><option value="">未設定</option>${stageOptions}</select></label>${targetPreview}<label class="se-prop-field"><span>目的轉場點 ID（獨立設定）</span><select data-field="targetTransitionId"><option value="">未設定</option>${transitionOptions}</select></label>${target&&!target.transitions?.length?'<p class="se-empty">目的 Stage 尚未放置轉場點，請切換到該 Stage，使用「轉場點」工具設定角色進入位置。</p>':''}<div class="se-prop-group"><div class="se-prop-title">快速新增目的 Stage</div><label class="se-prop-field"><span>下一關背景路徑</span><input class="se-prop-input" id="newTargetBackground" value="${chapterRoot(chapterNumber())}/backgrounds/bg2.webp" spellcheck="false"></label><button type="button" class="se-button full" data-action="create-target-stage">＋ 建立目的 Stage 並自動連接 TP1</button><p class="se-small-note">背景路徑格式：images/chapterN/backgrounds/檔名.webp。平台及 Hazard 圖放 images/chapterN/bg/。</p></div><label class="se-prop-field"><span>轉場效果</span><select data-field="effect"><option value="fade" ${o.effect==='fade'?'selected':''}>淡出／淡入</option><option value="blackout" ${o.effect==='blackout'?'selected':''}>黑屏切換</option><option value="instant" ${o.effect==='instant'?'selected':''}>直接切換</option></select></label><p class="se-empty">出口負責偵測玩家到達；目的 Stage 的轉場點負責提供進入位置，兩者分開設定。</p><div class="se-prop-actions"><button type="button" data-action="delete-object">刪除此出口</button></div></div>`;
+      const bossRows=(currentStage().enemies||[]).filter(e=>/boss/i.test(String(e.type||''))||e.isBoss===true||e.boss===true);
+      const bossOptions=bossRows.map(e=>`<option value="${escapeHtml(e.id)}" ${e.id===o.requiredBossEnemyId?'selected':''}>${escapeHtml(e.label||e.id)} · ${escapeHtml(e.type||'Boss')}</option>`).join('');
+      html=`<div class="se-prop-group"><div class="se-prop-title">${escapeHtml(o.label)} · 關卡出口</div><div class="se-prop-grid">${field('中心 X','x',o.x)}${field('中心 Y','y',o.y)}${field('觸發寬度','width',o.width)}${field('觸發高度','height',o.height)}</div><label class="se-prop-field"><span>目的 Stage（已建立的關卡）</span><select data-field="targetStageId"><option value="">未設定</option>${stageOptions}</select></label>${targetPreview}<label class="se-prop-field"><span>目的轉場點 ID（獨立設定）</span><select data-field="targetTransitionId"><option value="">未設定</option>${transitionOptions}</select></label>${target&&!target.transitions?.length?'<p class="se-empty">目的 Stage 尚未放置轉場點，請切換到該 Stage，使用「轉場點」工具設定角色進入位置。</p>':''}<div class="se-prop-group"><div class="se-prop-title">快速新增目的 Stage</div><label class="se-prop-field"><span>下一關背景路徑</span><input class="se-prop-input" id="newTargetBackground" value="${chapterRoot(chapterNumber())}/backgrounds/bg2.webp" spellcheck="false"></label><button type="button" class="se-button full" data-action="create-target-stage">＋ 建立目的 Stage 並自動連接 TP1</button><p class="se-small-note">背景路徑格式：images/chapterN/backgrounds/檔名.webp。平台、Hazard 及場景圖片放 images/chapterN/bg/；音效放 audio/chapterN/scene/。</p></div><label class="se-prop-field"><span>轉場效果</span><select data-field="effect"><option value="fade" ${o.effect==='fade'?'selected':''}>淡出／淡入</option><option value="blackout" ${o.effect==='blackout'?'selected':''}>黑屏切換</option><option value="instant" ${o.effect==='instant'?'selected':''}>直接切換</option></select></label><div class="se-prop-group"><div class="se-prop-title">出口解鎖條件</div><label class="se-prop-field"><span>出現／解鎖方式</span><select data-field="unlockCondition"><option value="none" ${(!o.unlockCondition||o.unlockCondition==='none')?'selected':''}>無條件（原有行為）</option><option value="bossDefeated" ${o.unlockCondition==='bossDefeated'?'selected':''}>擊敗指定 Boss 後才出現</option></select></label><label class="se-prop-field"><span>指定 Boss（本 Stage）</span><select data-field="requiredBossEnemyId"><option value="">請選擇 Boss</option>${bossOptions}</select></label><p class="se-small-note">選擇「擊敗指定 Boss」後，傳送門在 Boss 死亡前完全隱藏；Boss 死亡後才顯示並可觸發。請先在本 Stage 放置 Boss，再選取它。</p></div><p class="se-empty">選擇目的 Stage 時會自動連接該關第一個轉場點；若目的關卡沒有轉場點，Runtime 會使用該關的角色開始點。</p>${renderSceneImageControls(o,'exit')}${renderSceneAudioControls(o)}<div class="se-prop-actions"><button type="button" data-action="delete-object">刪除此出口</button></div></div>`;
     } else if(ref.type==='enemy'){
       const platformOptions=currentStage().platforms.map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===o.platformId?'selected':''}>${escapeHtml(p.label||p.id)} · ${p.kind==='moving'?'移動平台':'固定平台'}</option>`).join('');
       const routeCount=o.patrol?.points?.length||0;
@@ -798,21 +879,23 @@
           const selectedId=frameIds[index]||'';
           const options=hazardAssets.map(a=>`<option value="${escapeHtml(a.id)}" ${a.id===selectedId?'selected':''}>${escapeHtml(a.name)}</option>`).join('');
           const path=(o.imageFrames||[])[index]||(index===0?o.imageSrc:'');
-          const preview=path?`<img class="se-hazard-frame-thumb" src="${escapeHtml(state.assetData.get(path)||state.legacyAssetPaths.get(path)||path)}" alt="Hazard 第 ${index+1} 幀">`:`<span class="se-hazard-frame-empty">尚未指定</span>`;
+          const preview=path?`<img class="se-hazard-frame-thumb" src="${escapeHtml(state.assetData.get(path)||state.assetData.get(state.legacyAssetPaths.get(path))||path)}" alt="Hazard 第 ${index+1} 幀">`:`<span class="se-hazard-frame-empty">尚未指定</span>`;
           return `<label class="se-prop-field se-hazard-frame-field"><span>第 ${index+1} 幀</span><select data-field="hazardFrame${index+1}AssetId"><option value="">未設定</option>${options}</select>${preview}</label>`;
         }).join('');
         const assigned=frameIds.filter(Boolean).length;
         html+=`<div class="se-prop-group"><div class="se-prop-title">Hazard 四格動畫（獨立於傷害判定）</div><p class="se-small-note">上載時一次選取 4 張圖，程式會依檔名的數字順序排列（例如 hazard_01、hazard_02、hazard_03、hazard_04）。也可從本章 Hazard 圖片庫逐格指定。已設定 ${assigned}/4 幀。</p><div class="se-hazard-frame-grid">${frameFields}</div><button type="button" class="se-button" data-action="upload-hazard-image">＋ 一次上載 4 張動畫圖片</button><div class="se-prop-grid">${field('每幀播放時間 ms','animationFrameMs',o.animationFrameMs??120)}${field('圖片縮放 %','imageScale',o.imageScale??100)}${field('圖片透明度 %','imageOpacity',o.imageOpacity??100)}${field('圖片 X 偏移','imageOffsetX',o.imageOffsetX??0)}${field('圖片 Y 偏移','imageOffsetY',o.imageOffsetY??0)}${field('圖片旋轉 °','imageRotation',o.imageRotation??0)}</div><p class="se-small-note">四張圖片會依序循環播放。每幀預設 120 ms；傷害判定位置、寬高及扣血冷卻完全不受動畫影響。遊戲畫面不顯示傷害框。</p><div class="se-prop-actions"><button type="button" data-action="clear-hazard-image">移除 Hazard 動畫圖片</button></div></div>`;
       }
       if(ref.type==='trap')html+=`<div class="se-prop-grid">${field('啟動延遲 ms','activationDelayMs',o.activationDelayMs??350)}${field('啟動持續 ms','activeDurationMs',o.activeDurationMs??900)}</div><label class="se-prop-field"><span>觸發方式</span><select data-field="trigger"><option value="touch" ${(!o.trigger||o.trigger==='touch')?'selected':''}>玩家觸碰</option></select></label>`;
-      if(ref.type==='teleport'){const options=state.project.stages.map(st=>`<option value="${escapeHtml(st.id)}" ${st.id===o.destinationStageId?'selected':''}>${escapeHtml(st.name||st.id)}</option>`).join('');html+=`<div class="se-prop-grid">${field('目的 X','destinationX',o.destinationX??0)}${field('目的 Y','destinationY',o.destinationY??0)}${field('冷卻 ms','cooldownMs',o.cooldownMs??1000)}</div><label class="se-prop-field"><span>目的 Stage（留空為本關座標）</span><select data-field="destinationStageId"><option value="">本關</option>${options}</select></label><label class="se-prop-field"><span>進入後面向</span><select data-field="facing"><option value="right" ${o.facing!=='left'?'selected':''}>向右</option><option value="left" ${o.facing==='left'?'selected':''}>向左</option></select></label>`;}
+      if(ref.type==='teleport'){const options=state.project.stages.map(st=>`<option value="${escapeHtml(st.id)}" ${st.id===o.destinationStageId?'selected':''}>${escapeHtml(st.name||st.id)}</option>`).join('');html+=`<div class="se-prop-grid">${field('目的 X','destinationX',o.destinationX??0)}${field('目的 Y','destinationY',o.destinationY??0)}${field('冷卻 ms','cooldownMs',o.cooldownMs??1000)}</div><label class="se-prop-field"><span>目的 Stage（留空為本關）</span><select data-field="destinationStageId"><option value="">本關</option>${options}</select></label><label class="se-prop-field"><span>進入後面向</span><select data-field="facing"><option value="right" ${o.facing!=='left'?'selected':''}>向右</option><option value="left" ${o.facing==='left'?'selected':''}>向左</option></select></label>`;}
+      if(ref.type==='hazard')html+=renderSceneAudioControls(o);
+      else html+=renderSceneImageControls(o,ref.type)+renderSceneAudioControls(o);
       html+=`<div class="se-prop-actions"><button type="button" data-action="delete-object">刪除此物件</button></div></div>`;
     } else if(ref.type==='wave'){
       const entries=o.entries||[];const enemyOpts=Object.keys(ENEMY_TYPES).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
       const entryHtml=entries.map((entry,index)=>`<div class="se-wave-entry"><strong>Spawn ${index+1}</strong><label class="se-prop-field"><span>Enemy ID</span><select data-wave-entry="${index}" data-wave-field="enemyId">${enemyOpts.map(id=>`<option value="${escapeHtml(id)}" ${id===entry.enemyId?'selected':''}>${escapeHtml(id)} · ${escapeHtml(registryRecord(id)?.name||id)}</option>`).join('')}</select></label><div class="se-prop-grid">${waveField('數量',index,'count',entry.count??1)}${waveField('出生 X',index,'x',entry.x??300)}${waveField('出生 Y',index,'y',entry.y??900)}${waveField('間距',index,'spacing',entry.spacing??55)}</div><label class="se-prop-field"><span>出生平台</span><select data-wave-entry="${index}" data-wave-field="platformId"><option value="">自動選擇</option>${currentStage().platforms.map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===entry.platformId?'selected':''}>${escapeHtml(p.label||p.id)}</option>`).join('')}</select></label><button type="button" class="se-button" data-action="remove-wave-entry" data-index="${index}">移除此組</button></div>`).join('');
       html=`<div class="se-prop-group"><div class="se-prop-title">${escapeHtml(o.label)} · Enemy Wave Editor</div><label class="se-check"><input type="checkbox" data-field="enabled" ${o.enabled!==false?'checked':''}> 啟用此 Wave</label><label class="se-prop-field"><span>觸發條件</span><select data-field="triggerType"><option value="stageStart" ${o.trigger?.type==='stageStart'?'selected':''}>Stage 開始</option><option value="delay" ${o.trigger?.type==='delay'?'selected':''}>指定時間後</option><option value="playerEnter" ${o.trigger?.type==='playerEnter'?'selected':''}>玩家進入區域</option><option value="previousWaveCleared" ${o.trigger?.type==='previousWaveCleared'?'selected':''}>上一波全滅</option></select></label><div class="se-prop-grid">${field('延遲 ms','delayMs',o.trigger?.delayMs??0)}${field('出場間隔 ms','spawnIntervalMs',o.spawnIntervalMs??650)}</div><div class="se-prop-title">玩家進入區域（playerEnter）</div><div class="se-prop-grid">${field('區域中心 X','triggerX',o.trigger?.x??180)}${field('區域中心 Y','triggerY',o.trigger?.y??180)}${field('區域寬度','triggerWidth',o.trigger?.width??260)}${field('區域高度','triggerHeight',o.trigger?.height??220)}</div><div class="se-prop-title">出場敵人</div>${entryHtml}<button type="button" class="se-button full" data-action="add-wave-entry">＋ 加入另一組敵人</button><div class="se-prop-actions"><button type="button" data-action="delete-object">刪除此 Wave</button></div><p class="se-small-note">每一組可獨立設定敵人、數量、出生平台及座標。完成條件為該 Wave 所有已生成敵人全部被擊敗。</p></div>`;
     } else if(ref.type==='transition'){
-      html=`<div class="se-prop-group"><div class="se-prop-title">${escapeHtml(o.label)} · 轉場點</div><div class="se-prop-grid">${field('出生 X','x',o.x)}${field('出生 Y','y',o.y)}</div><label class="se-prop-field"><span>角色進入後面向</span><select data-field="facing"><option value="right" ${o.facing==='right'?'selected':''}>向右</option><option value="left" ${o.facing==='left'?'selected':''}>向左</option></select></label><p class="se-empty">這是一個獨立的出生位置標記，不會自行觸發離開關卡。</p><div class="se-prop-actions"><button type="button" data-action="delete-object">刪除此轉場點</button></div></div>`;
+      html=`<div class="se-prop-group"><div class="se-prop-title">${escapeHtml(o.label)} · 轉場點</div><div class="se-prop-grid">${field('出生 X','x',o.x)}${field('出生 Y','y',o.y)}</div><label class="se-prop-field"><span>角色進入後面向</span><select data-field="facing"><option value="right" ${o.facing==='right'?'selected':''}>向右</option><option value="left" ${o.facing==='left'?'selected':''}>向左</option></select></label><p class="se-empty">這是一個獨立的出生位置標記，不會自行觸發離開關卡。抵達此出生點時可播放指定音效。</p>${renderSceneImageControls(o,'transition')}${renderSceneAudioControls(o)}<div class="se-prop-actions"><button type="button" data-action="delete-object">刪除此轉場點</button></div></div>`;
     } else if(ref.type==='start'){
       html=`<div class="se-prop-group"><div class="se-prop-title">角色開始點</div><div class="se-prop-grid">${field('出生 X','x',o.x)}${field('出生 Y','y',o.y)}</div><p class="se-empty">每個 Stage 各自保存一個角色開始點。轉場進入位置由獨立的轉場點設定。</p><div class="se-prop-actions"><button type="button" data-action="delete-object">移除開始點</button></div></div>`;
     }
@@ -820,7 +903,21 @@
   }
   function setSelectedField(key,value){
     const ref=state.selected,o=findObject(ref); if(!o)return;
-    if(ref.type==='exit'&&key==='targetStageId'){o.targetStageId=value||'';o.targetTransitionId='';return;}
+    if(ref.type==='exit'&&key==='targetStageId'){const target=(state.project.stages||[]).find(st=>st.id===(value||''));o.targetStageId=value||'';o.targetTransitionId=target?.transitions?.[0]?.id||'';return;}
+    if(['exit','transition','checkpoint','hazard','trap','teleport'].includes(ref.type)&&key==='enabled'){o.enabled=!!value;return;}
+    if(['exit','transition'].includes(ref.type)&&['x','y'].includes(key)){o[key]=clamp(value,0,key==='x'?canvas.width:canvas.height);return;}
+    if(['hazard','trap','teleport','exit','transition'].includes(ref.type)&&key==='audioAssetId'){
+      const asset=(state.project.assetLibrary||[]).find(a=>a.id===value&&a.category==='sceneAudio');o.audioAssetId=asset?.id||'';o.audioSrc=asset?.path||'';return;
+    }
+    if(['checkpoint','hazard','trap','teleport','exit','transition'].includes(ref.type) && /^sceneFrame[1-4]AssetId$/.test(key)){
+      const index=Number(key.match(/[1-4]/)[0])-1;const asset=(state.project.assetLibrary||[]).find(a=>a.id===value&&a.category==='scene');
+      o.imageAssetIds=Array.isArray(o.imageAssetIds)?o.imageAssetIds.slice(0,4):['','','',''];o.imageFrames=Array.isArray(o.imageFrames)?o.imageFrames.slice(0,4):['','','',''];
+      while(o.imageAssetIds.length<4)o.imageAssetIds.push('');while(o.imageFrames.length<4)o.imageFrames.push('');
+      o.imageAssetIds[index]=asset?.id||'';o.imageFrames[index]=asset?.path||'';o.imageSrc=o.imageFrames[0]||'';return;
+    }
+    if(['hazard','trap','teleport','exit','transition'].includes(ref.type)&&['audioVolume','visualWidth','imageScale','imageOpacity','imageOffsetX','imageOffsetY','imageRotation','animationFrameMs'].includes(key)){
+      const limits={audioVolume:[0,100],visualWidth:[10,2000],imageScale:[10,300],imageOpacity:[0,100],imageOffsetX:[-1000,1000],imageOffsetY:[-1000,1000],imageRotation:[-180,180],animationFrameMs:[50,1000]};o[key]=clamp(value,...limits[key]);return;
+    }
     if(ref.type==='wave'&&key==='triggerType'){o.trigger ||= {};o.trigger.type=value;return;}
     if(ref.type==='wave'&&['delayMs','triggerX','triggerY','triggerWidth','triggerHeight'].includes(key)){o.trigger ||= {};const map={delayMs:'delayMs',triggerX:'x',triggerY:'y',triggerWidth:'width',triggerHeight:'height'};o.trigger[map[key]]=Number(value)||0;return;}
     if(ref.type==='wave'&&key==='spawnIntervalMs'){o.spawnIntervalMs=clamp(value,0,30000);return;}
@@ -883,6 +980,30 @@
     const stage={id,name:`Chapter ${chapter} · Stage ${n}`,background:source.background||'',width:source.width,height:source.height,backgroundWidth:source.backgroundWidth,backgroundHeight:source.backgroundHeight,worldWidth:source.worldWidth,worldWidthManual:source.worldWidthManual,music:source.music||'',musicVolume:source.musicVolume??.28,musicLoop:source.musicLoop!==false,playerStart:null,platforms:[],enemies:[],exits:[],transitions:[],checkpoints:[],hazards:[],traps:[],teleports:[],waves:[]};
     state.project.stages.push(stage);switchStage(id);toast(`已新增 ${id}；本章素材將存入 ${chapterRoot(chapter)}/。`);
   }
+  function deleteStage(){
+    const current=currentStage();
+    if(!current)return;
+    if((state.project.stages||[]).length<=1){toast('工程至少要保留一個 Stage，不能刪除最後一關。');return;}
+    const label=`${current.name||current.id}（${current.id}）`;
+    if(!confirm(`確定刪除「${label}」？\n\n此 Stage 的平台、敵人、出口、轉場點及場景設定都會一併刪除。其他 Stage 指向此關的出口／傳送目的地也會解除連接。`))return;
+    remember();
+    const removedId=current.id;
+    const oldIndex=state.project.stages.findIndex(stage=>stage.id===removedId);
+    state.project.stages=state.project.stages.filter(stage=>stage.id!==removedId);
+    // Remove dangling links so no exit or teleport points to a deleted Stage.
+    for(const stage of state.project.stages){
+      for(const exit of stage.exits||[]){
+        if(exit.targetStageId===removedId){exit.targetStageId='';exit.targetTransitionId='';}
+      }
+      for(const teleport of stage.teleports||[]){
+        if(teleport.destinationStageId===removedId){teleport.destinationStageId='';teleport.destinationTransitionId='';}
+      }
+    }
+    const next=state.project.stages[Math.max(0,Math.min(oldIndex,state.project.stages.length-1))]||state.project.stages[0];
+    state.project.currentStageId=next.id;state.selected=null;state.drawing=null;state.dragging=null;
+    renderStageSelect();renderObjectList();renderAssetLibrary();renderInspector();loadBackground(next.background);render();
+    toast(`已刪除 ${removedId}，目前切換至 ${next.name||next.id}。`);
+  }
   function createChapter(){
     remember();const chapters=projectChapterNumbers();const chapter=Math.max(0,...chapters)+1;
     const id=`chapter${chapter}_stage1`,source=currentStage();
@@ -891,9 +1012,10 @@
     state.project.stages.push(stage);switchStage(id);toast(`已新增 Chapter ${chapter}。匯出資源 ZIP 時會自動建立 ${chapterRoot(chapter)}/backgrounds、bg、enemies。`);
   }
   function download(filename,content,mime){const blob=new Blob([content],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-  function exportJS(){
+  async function exportJS(){
+    try{await persistAssetBytes();}catch(_){toast('圖片素材未能寫入本機素材庫；請先儲存草稿或匯出資源 ZIP。');}
     const exportProject=clone(state.project);
-    exportProject.schemaVersion=11;
+    exportProject.schemaVersion=12;
     const dataUrlToPath=new Map();
     for(const [path,dataUrl] of state.assetData){if(typeof dataUrl==='string'&&dataUrl.startsWith('data:'))dataUrlToPath.set(dataUrl,path);}
     const warnings=[];
@@ -909,10 +1031,11 @@
       stage.enemies=Array.isArray(stage.enemies)?stage.enemies:[];
       stage.background=pathOnly(stage.background);
       (stage.platforms||[]).forEach(platform=>{platform.imageSrc=pathOnly(platform.imageSrc);});
-      (stage.hazards||[]).forEach(hazard=>{hazard.imageSrc=pathOnly(hazard.imageSrc);hazard.imageFrames=(Array.isArray(hazard.imageFrames)?hazard.imageFrames:[]).map(pathOnly);});
+      (stage.hazards||[]).forEach(hazard=>{hazard.imageSrc=pathOnly(hazard.imageSrc);hazard.imageFrames=(Array.isArray(hazard.imageFrames)?hazard.imageFrames:[]).map(pathOnly);hazard.audioSrc=pathOnly(hazard.audioSrc);});
+      for(const key of ['exits','transitions','traps','teleports']) (stage[key]||[]).forEach(object=>{object.imageSrc=pathOnly(object.imageSrc);object.imageFrames=(Array.isArray(object.imageFrames)?object.imageFrames:[]).map(pathOnly);object.audioSrc=pathOnly(object.audioSrc);});
     });
     const payload=JSON.stringify(exportProject,null,2);
-    const source=`/* Stage Editor path-only export.\n * Backgrounds: images/chapterN/backgrounds/\n * Platforms + Hazard art: images/chapterN/bg/\n * Enemies: images/chapterN/enemies/\n * This JS stores relative paths only. Use the Stage Editor Resource ZIP export\n * to create chapter folders and include the actual image files.\n */\nwindow.PRINCE_STAGE_CONFIG = ${payload};\n`;
+    const source=`/* Stage Editor path-only export.\n * Backgrounds: images/chapterN/backgrounds/\n * Platforms + Hazard + scene art: images/chapterN/bg/\n * Scene sounds: audio/chapterN/scene/\n * Enemies: images/chapterN/enemies/\n * This JS stores relative paths only. Use the Stage Editor Resource ZIP export\n * to create chapter folders and include the actual image files.\n */\nwindow.PRINCE_STAGE_CONFIG = ${payload};\n`;
     download('prince-stage-config.js',source,'text/javascript;charset=utf-8');
     const enemyCount=exportProject.stages.reduce((n,stage)=>n+(stage.enemies||[]).length,0);
     toast(`JS 已匯出（只含路徑）：${(exportProject.assetLibrary||[]).length} 個素材、${enemyCount} 隻敵人。圖片請放 images/chapterN/backgrounds、bg 或 enemies；要自動建立資料夾請使用「匯出資源 ZIP」。${warnings.length?`另有 ${warnings.length} 個圖片欄位未能轉成路徑。`:''}`);
@@ -928,12 +1051,12 @@
     const centralSize=centrals.reduce((n,p)=>n+p.length,0),end=new Uint8Array(22),ev=new DataView(end.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);return concatBytes([...locals,...centrals,end]);
   }
   async function exportPackage(){
-    const exportProject=clone(state.project);exportProject.schemaVersion=11;
+    const exportProject=clone(state.project);exportProject.schemaVersion=12;
     (exportProject.assetLibrary||[]).forEach(a=>{delete a.dataUrl;delete a.legacyPath;});
-    const projectText=JSON.stringify(exportProject,null,2),source=`/* Stage Editor path-only export.\n * Backgrounds: images/chapterN/backgrounds/\n * Platforms + Hazard art: images/chapterN/bg/\n * Enemies: images/chapterN/enemies/\n */\nwindow.PRINCE_STAGE_CONFIG = ${projectText};\n`;
+    const projectText=JSON.stringify(exportProject,null,2),source=`/* Stage Editor path-only export.\n * Backgrounds: images/chapterN/backgrounds/\n * Platforms + Hazard + Cheat Point art: images/chapterN/bg/\n * Cheat Point / Hazard sounds: audio/chapterN/scene/\n * Enemies: images/chapterN/enemies/\n */\nwindow.PRINCE_STAGE_CONFIG = ${projectText};\n`;
     const enc=new TextEncoder(),chapters=projectChapterNumbers(exportProject);
     const files=[...createChapterFolderEntries(chapters,enc),{name:'prince-stage-project.json',bytes:enc.encode(projectText)},{name:'js/prince-stage-config.js',bytes:enc.encode(source)}];
-    files.push({name:'IMAGE_FOLDER_GUIDE.txt',bytes:enc.encode('Stage Editor 圖片資料夾規則\n\n背景圖片：images/chapterN/backgrounds/\n固定平台、移動平台及 Hazard 外觀：images/chapterN/bg/\n敵人圖片：images/chapterN/enemies/\n\nN 是 Stage ID 中的章節號，例如 chapter5_stage1 對應 images/chapter5/。\n匯出 JS 只包含相對路徑；本 ZIP 會建立每章的 backgrounds、bg、enemies 資料夾並放入已登錄圖片。\n')});
+    files.push({name:'IMAGE_FOLDER_GUIDE.txt',bytes:enc.encode('Stage Editor 資源資料夾規則\n\n背景圖片：images/chapterN/backgrounds/\n平台、Hazard 及 Cheat Point 場景圖片：images/chapterN/bg/\nCheat Point／Hazard 觸發音效：audio/chapterN/scene/\n敵人圖片：images/chapterN/enemies/\n\nN 是 Stage ID 中的章節號，例如 chapter5_stage1 對應 images/chapter5/。\n匯出 JS 只包含相對路徑；本 ZIP 會建立各章所需資料夾並放入已登錄素材。\n')});
     const missing=[],written=new Set(files.map(f=>f.name));
     for(const asset of state.project.assetLibrary||[]){
       if(!asset?.path||written.has(asset.path))continue;
@@ -997,13 +1120,41 @@
       toast(ref?.type==='hazard'?'4 張 Hazard 動畫圖片已上載並套用，按選取順序循環播放。':'4 張 Hazard 圖片已加入本章素材庫；選取 Hazard 後可逐格套用。');
     }catch(error){console.error(error);toast('Hazard 動畫圖片讀取失敗，請確認四張圖片格式及檔案。');}
   }
+  async function addSceneAnimationAssets(fileList){
+    const files=Array.from(fileList||[]).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));if(!files.length)return;
+    if(files.length!==4){toast(`場景物件四格動畫必須一次選取 4 張圖片；目前選取 ${files.length} 張。`);return;}
+    if(files.some(file=>!/^image\/(png|webp|jpeg)$/.test(file.type))){toast('四張圖片都必須是 PNG、WebP 或 JPG。');return;}
+    try{
+      const dataUrls=[];for(const file of files)dataUrls.push(await readAsDataUrl(file));remember();state.project.assetLibrary||=[];
+      const ids=[],paths=[];
+      files.forEach((file,index)=>{const ext=file.type==='image/webp'?'webp':file.type==='image/jpeg'?'jpg':'png';const base=slugify(file.name);const id=uid('asset',state.project.assetLibrary);const path=chapterAssetPath('scene',`${id}_frame${index+1}_${base}.${ext}`,chapterNumber());
+        state.project.assetLibrary.push({id,name:`場景動畫幀 ${index+1} · ${file.name}`,path,category:'scene',mime:file.type,animationFrame:index+1});state.assetData.set(path,dataUrls[index]);imageCache.delete(path);getImage(path);ids.push(id);paths.push(path);});
+      const ref=state.selected,o=findObject(ref);
+      if(ref&&['exit','transition','checkpoint','trap','teleport'].includes(ref.type)&&o){o.imageAssetIds=ids;o.imageFrames=paths;o.imageSrc=paths[0];o.animationFrameMs=clamp(o.animationFrameMs??120,50,1000);}
+      renderAssetLibrary();renderObjectList();renderInspector();render();toast(ref&&['exit','transition','checkpoint','trap','teleport'].includes(ref.type)?'4 張場景動畫圖片已上載並套用。':'4 張場景圖片已加入本章素材庫；選取場景物件後可逐格套用。');
+    }catch(error){console.error(error);toast('場景動畫圖片讀取失敗，請確認四張圖片格式及檔案。');}
+  }
+  async function addSceneAudioAsset(file){
+    if(!file)return;const valid=/^audio\/(mpeg|wav|x-wav|wave|ogg|mp4|webm|aac|flac)$/i.test(file.type)||/\.(wav|mp3|ogg|m4a|aac|webm|flac)$/i.test(file.name);
+    if(!valid){toast('請選擇 WAV、MP3、OGG、M4A 或 WebM 音效。');return;}
+    try{const dataUrl=await readAsDataUrl(file);remember();state.project.assetLibrary||=[];const ext=(file.name.split('.').pop()||'wav').toLowerCase().replace(/[^a-z0-9]/g,'')||'wav';const id=uid('asset',state.project.assetLibrary);const path=chapterAssetPath('sceneAudio',`${id}_${slugify(file.name)}.${ext}`,chapterNumber());
+      const item={id,name:file.name,path,category:'sceneAudio',mime:file.type||`audio/${ext}`};state.project.assetLibrary.push(item);state.assetData.set(path,dataUrl);
+      const ref=state.selected,o=findObject(ref);if(ref&&['hazard','trap','teleport','exit','transition'].includes(ref.type)&&o){o.audioAssetId=id;o.audioSrc=path;o.audioVolume=clamp(o.audioVolume??80,0,100);}
+      renderAssetLibrary();renderInspector();toast('觸發音效已加入本章素材庫並套用到選取物件。');
+    }catch(error){console.error(error);toast('音效讀取失敗，請換一個音訊檔案再試。');}
+  }
+  async function replaceSceneAudioAsset(assetId,file){
+    const asset=(state.project.assetLibrary||[]).find(a=>a.id===assetId&&a.category==='sceneAudio');if(!asset||!file)return;
+    const valid=/^audio\/(mpeg|wav|x-wav|wave|ogg|mp4|webm|aac|flac)$/i.test(file.type)||/\.(wav|mp3|ogg|m4a|aac|webm|flac)$/i.test(file.name);if(!valid){toast('請選擇有效的音效檔案。');return;}
+    try{const dataUrl=await readAsDataUrl(file);remember();state.assetData.set(asset.path,dataUrl);asset.name=file.name;asset.mime=file.type||asset.mime;renderAssetLibrary();renderInspector();toast(`已更新音效：${asset.name}。`);}catch(_){toast('音效更新失敗，請再試一次。');}
+  }
   async function replaceImageAsset(assetId,file){
     const asset=(state.project.assetLibrary||[]).find(a=>a.id===assetId);if(!asset||!file)return;
     if(!/^image\/(png|webp|jpeg)$/.test(file.type)){toast('請選擇 PNG、WebP 或 JPG 圖片。');return;}
     try{const dataUrl=await readAsDataUrl(file);remember();state.assetData.set(asset.path,dataUrl);asset.name=file.name;asset.mime=file.type;imageCache.delete(asset.path);getImage(asset.path);renderAssetLibrary();renderInspector();render();toast(`已更新素材：${asset.name}。物件位置及傷害／碰撞設定不變。`);}catch(_){toast('圖片更新失敗，請再試一次。');}
   }
   function normalizeProject(data){
-    data.schemaVersion=11;
+    data.schemaVersion=12;
     data.assetLibrary=Array.isArray(data.assetLibrary)?data.assetLibrary:[];
     data.assetLibrary.forEach(asset=>{if(asset?.path&&typeof asset.dataUrl==='string'&&asset.dataUrl.startsWith('data:'))state.assetData.set(asset.path,asset.dataUrl);delete asset.dataUrl;});
     data.stages.forEach(stage=>{
@@ -1023,6 +1174,15 @@
       stage.exits=Array.isArray(stage.exits)?stage.exits:[];
       stage.transitions=Array.isArray(stage.transitions)?stage.transitions:[];
       stage.checkpoints=Array.isArray(stage.checkpoints)?stage.checkpoints:[];stage.hazards=Array.isArray(stage.hazards)?stage.hazards:[];stage.traps=Array.isArray(stage.traps)?stage.traps:[];stage.teleports=Array.isArray(stage.teleports)?stage.teleports:[];stage.waves=Array.isArray(stage.waves)?stage.waves:[];
+      const normalizeSceneVisual = (object, category='scene') => {
+        object.imageAssetIds=Array.isArray(object.imageAssetIds)?object.imageAssetIds.slice(0,4):[];object.imageFrames=Array.isArray(object.imageFrames)?object.imageFrames.slice(0,4):[];
+        while(object.imageAssetIds.length<4)object.imageAssetIds.push('');while(object.imageFrames.length<4)object.imageFrames.push('');
+        object.visualWidth??=Number(object.width)||100;object.imageScale??=100;object.imageOpacity??=100;object.imageOffsetX??=0;object.imageOffsetY??=0;object.imageRotation??=0;object.animationFrameMs=clamp(object.animationFrameMs??120,50,1000);object.audioAssetId??='';object.audioSrc??='';object.audioVolume=clamp(object.audioVolume??80,0,100);
+        if(typeof object.imageSrc==='string'&&object.imageSrc.startsWith('data:')){const ext=object.imageSrc.startsWith('data:image/webp')?'webp':object.imageSrc.startsWith('data:image/jpeg')?'jpg':'png';const id=uid('asset',data.assetLibrary),path=chapterAssetPath(category,`${id}_legacy.${ext}`,chapterNumber(stage));data.assetLibrary.push({id,name:`舊場景圖片 ${id}`,path,category,mime:`image/${ext==='jpg'?'jpeg':ext}`});state.assetData.set(path,object.imageSrc);object.imageAssetIds[0]=id;object.imageFrames[0]=path;object.imageSrc=path;}
+        object.imageFrames=object.imageFrames.map((frame,index)=>{if(typeof frame!=='string'||!frame.startsWith('data:'))return frame||'';const ext=frame.startsWith('data:image/webp')?'webp':frame.startsWith('data:image/jpeg')?'jpg':'png';const id=uid('asset',data.assetLibrary),path=chapterAssetPath(category,`${id}_frame${index+1}.${ext}`,chapterNumber(stage));data.assetLibrary.push({id,name:`場景動畫幀 ${index+1}`,path,category,mime:`image/${ext==='jpg'?'jpeg':ext}`});state.assetData.set(path,frame);object.imageAssetIds[index]=id;return path;});object.imageSrc=object.imageFrames[0]||'';
+        if(typeof object.audioSrc==='string'&&object.audioSrc.startsWith('data:')){const match=object.audioSrc.match(/^data:([^;,]+)/),mime=match?.[1]||'audio/wav',ext=(mime.split('/')[1]||'wav').replace('mpeg','mp3');const id=uid('asset',data.assetLibrary),path=chapterAssetPath('sceneAudio',`${id}_legacy.${ext}`,chapterNumber(stage));data.assetLibrary.push({id,name:`舊場景音效 ${id}`,path,category:'sceneAudio',mime});state.assetData.set(path,object.audioSrc);object.audioAssetId=id;object.audioSrc=path;}
+      };
+      stage.exits.forEach(o=>normalizeSceneVisual(o));stage.transitions.forEach(o=>normalizeSceneVisual(o));stage.traps.forEach(o=>normalizeSceneVisual(o));stage.teleports.forEach(o=>normalizeSceneVisual(o));
       stage.hazards.forEach(hazard=>{
         hazard.imageScale??=100;hazard.imageOpacity??=100;hazard.imageOffsetX??=0;hazard.imageOffsetY??=0;hazard.imageRotation??=0;hazard.animationFrameMs=clamp(hazard.animationFrameMs??120,50,1000);hazard.hazardImageAssetId??='';
         hazard.hazardImageAssetIds=Array.isArray(hazard.hazardImageAssetIds)?hazard.hazardImageAssetIds.slice(0,4):[];
@@ -1047,6 +1207,8 @@
           data.assetLibrary.push({id,name:`Hazard 動畫幀 ${index+1}`,path,category:'hazard',mime:`image/${ext==='jpg'?'jpeg':ext}`});state.assetData.set(path,frame);hazard.hazardImageAssetIds[index]=id;return path;
         });
         hazard.imageSrc=hazard.imageFrames[0]||'';hazard.hazardImageAssetId=hazard.hazardImageAssetIds[0]||'';
+        hazard.visualWidth??=Number(hazard.width)||120;hazard.audioAssetId??='';hazard.audioSrc??='';hazard.audioVolume=clamp(hazard.audioVolume??80,0,100);
+        if(typeof hazard.audioSrc==='string'&&hazard.audioSrc.startsWith('data:')){const match=hazard.audioSrc.match(/^data:([^;,]+)/),mime=match?.[1]||'audio/wav',ext=(mime.split('/')[1]||'wav').replace('mpeg','mp3');const id=uid('asset',data.assetLibrary),path=chapterAssetPath('sceneAudio',`${id}_legacy.${ext}`,chapterNumber(stage));data.assetLibrary.push({id,name:`舊 Hazard 音效 ${id}`,path,category:'sceneAudio',mime});state.assetData.set(path,hazard.audioSrc);hazard.audioAssetId=id;hazard.audioSrc=path;}
       });
 
       if(typeof stage.background==='string'&&stage.background.startsWith('data:')){
@@ -1105,7 +1267,7 @@
   $('objectList').addEventListener('click',e=>{const b=e.target.closest('[data-select-type]');if(b)selectObject(b.dataset.selectType,b.dataset.selectId);});
   $('inspector').addEventListener('input',e=>{const ref=state.selected;if(ref?.type==='wave'&&e.target.dataset.waveEntry!==undefined){const w=findObject(ref),i=Number(e.target.dataset.waveEntry),entry=w?.entries?.[i];if(!entry)return;if(!state.inspectorEditing){remember();state.inspectorEditing=true;}const k=e.target.dataset.waveField;entry[k]=['count','x','y','spacing'].includes(k)?Number(e.target.value):e.target.value;renderObjectList();render();return;}const key=e.target.dataset.field;if(!key)return;if(!state.inspectorEditing){remember();state.inspectorEditing=true;}const value=e.target.type==='checkbox'?e.target.checked:(e.target.type==='number'?Number(e.target.value):e.target.value);setSelectedField(key,value);renderObjectList();render();});
   $('inspector').addEventListener('change',e=>{const ref=state.selected;if(ref?.type==='wave'&&e.target.dataset.waveEntry!==undefined){const w=findObject(ref),i=Number(e.target.dataset.waveEntry),entry=w?.entries?.[i];if(!entry)return;state.inspectorEditing=false;const k=e.target.dataset.waveField;entry[k]=['count','x','y','spacing'].includes(k)?Number(e.target.value):e.target.value;renderInspector();renderObjectList();render();return;}const key=e.target.dataset.field;if(!key)return;if(!state.inspectorEditing)remember();state.inspectorEditing=false;const value=e.target.type==='checkbox'?e.target.checked:(e.target.type==='number'?Number(e.target.value):e.target.value);setSelectedField(key,value);renderInspector();renderObjectList();render();});
-  $('inspector').addEventListener('click',e=>{const action=e.target.dataset.action;if(action==='delete-object')deleteSelected();if(action==='duplicate-object')duplicateSelected();if(action==='draw-standline'){if(state.selected?.type!=='platform'){toast('請先選取平台。');return;}setTool('standline');status('請在平台圖片上按住並拖曳，畫出角色真正站立的紅線。');}if(action==='clear-standline'){const o=findObject(state.selected);if(o){remember();o.standLine=null;renderInspector();render();toast('已重設為平台原本頂線。');}}if(action==='clear-image'){const o=findObject(state.selected);if(o){remember();o.imageSrc='';o.imageAssetId='';renderInspector();render();toast('已移除平台圖片，改用預設石台外觀。');}}if(action==='clear-hazard-image'){const o=findObject(state.selected);if(state.selected?.type==='hazard'&&o){remember();o.imageSrc='';o.hazardImageAssetId='';o.hazardImageAssetIds=['','','',''];o.imageFrames=['','','',''];renderInspector();render();toast('已移除 Hazard 動畫圖片；傷害判定保留。');}}if(action==='upload-hazard-image')$('uploadHazardAsset')?.click();
+  $('inspector').addEventListener('click',e=>{const action=e.target.dataset.action;if(action==='delete-object')deleteSelected();if(action==='duplicate-object')duplicateSelected();if(action==='draw-standline'){if(state.selected?.type!=='platform'){toast('請先選取平台。');return;}setTool('standline');status('請在平台圖片上按住並拖曳，畫出角色真正站立的紅線。');}if(action==='clear-standline'){const o=findObject(state.selected);if(o){remember();o.standLine=null;renderInspector();render();toast('已重設為平台原本頂線。');}}if(action==='clear-image'){const o=findObject(state.selected);if(o){remember();o.imageSrc='';o.imageAssetId='';renderInspector();render();toast('已移除平台圖片，改用預設石台外觀。');}}if(action==='clear-hazard-image'){const o=findObject(state.selected);if(state.selected?.type==='hazard'&&o){remember();o.imageSrc='';o.hazardImageAssetId='';o.hazardImageAssetIds=['','','',''];o.imageFrames=['','','',''];renderInspector();render();toast('已移除 Hazard 動畫圖片；傷害判定保留。');}}if(action==='upload-hazard-image')$('uploadHazardAsset')?.click();if(action==='upload-scene-animation')$('uploadSceneAsset')?.click();if(action==='upload-scene-audio')$('uploadSceneAudioAsset')?.click();if(action==='clear-scene-audio'){const o=findObject(state.selected);if(o){remember();o.audioAssetId='';o.audioSrc='';renderInspector();toast('已清除觸發音效。');}}if(action==='clear-scene-image'){const o=findObject(state.selected);if(o){remember();o.imageAssetIds=['','','',''];o.imageFrames=['','','',''];o.imageSrc='';renderInspector();render();toast('已移除場景動畫圖片；原有觸發範圍保留。');}}
     if(action==='add-wave-entry'){const w=findObject(state.selected);if(w?.entries){remember();const first=Object.keys(ENEMY_TYPES)[0]||'chapter4_enemy_1';w.entries.push({enemyId:first,count:1,platformId:currentStage().platforms[0]?.id||'',x:320,y:900,spacing:55});renderInspector();renderObjectList();render();}return;}
     if(action==='remove-wave-entry'){const w=findObject(state.selected),index=Number(e.target.dataset.index);if(w?.entries&&w.entries.length>1){remember();w.entries.splice(index,1);renderInspector();renderObjectList();render();}return;}
     if(action==='finish-enemy-route'){setTool('select');toast('敵人行走路線已完成。');}
@@ -1116,19 +1278,22 @@
   $('uploadFixedAsset').addEventListener('change',e=>{addPlatformAsset(e.target.files?.[0],'fixed');e.target.value='';});
   $('uploadMovingAsset').addEventListener('change',e=>{addPlatformAsset(e.target.files?.[0],'moving');e.target.value='';});
   $('uploadHazardAsset')?.addEventListener('change',e=>{addHazardAnimationAssets(e.target.files);e.target.value='';});
-  for(const listId of ['platformAssetList','hazardAssetList']){
+  $('uploadSceneAsset')?.addEventListener('change',e=>{addSceneAnimationAssets(e.target.files);e.target.value='';});
+  $('uploadSceneAudioAsset')?.addEventListener('change',e=>{addSceneAudioAsset(e.target.files?.[0]);e.target.value='';});
+  for(const listId of ['platformAssetList','hazardAssetList','sceneAssetList','sceneAudioAssetList']){
     $(listId)?.addEventListener('click',e=>{
-      const reload=e.target.closest('[data-asset-reload]');if(reload){const id=reload.dataset.assetReload;$(listId).querySelector(`[data-asset-file="${id}"]`)?.click();return;}
+      const reload=e.target.closest('[data-asset-reload]');if(reload){const id=reload.dataset.assetReload;const input=$(listId).querySelector(`[data-asset-file="${id}"],[data-audio-file="${id}"]`);input?.click();return;}
       const preview=e.target.closest('[data-asset-preview]');if(preview){const a=state.project.assetLibrary.find(x=>x.id===preview.dataset.assetPreview);if(a){const img=getImage(a.path);if(img?.complete&&img.naturalWidth)toast(`${a.name}：${img.naturalWidth} × ${img.naturalHeight}`);else toast(`素材路徑：${a.path}`);}return;}
-      const remove=e.target.closest('[data-asset-remove]');if(remove){const a=state.project.assetLibrary.find(x=>x.id===remove.dataset.assetRemove);if(!a)return;if(!confirm(`從圖片庫移除「${a.name}」？已套用到物件的圖片也會一併移除。`))return;remember();state.project.assetLibrary=state.project.assetLibrary.filter(x=>x.id!==a.id);state.project.stages.forEach(st=>{(st.platforms||[]).forEach(p=>{if(p.imageAssetId===a.id){p.imageAssetId='';p.imageSrc='';}});(st.hazards||[]).forEach(h=>{if(Array.isArray(h.hazardImageAssetIds)){h.hazardImageAssetIds=h.hazardImageAssetIds.map(id=>id===a.id?'':id);}if(Array.isArray(h.imageFrames)){h.imageFrames=h.imageFrames.map(path=>path===a.path?'':path);}if(h.hazardImageAssetId===a.id){h.hazardImageAssetId='';h.imageSrc='';}if(h.imageSrc===a.path)h.imageSrc='';});});imageCache.delete(a.path);renderObjectList();renderInspector();render();toast('素材已從圖片庫移除。');}
+      const remove=e.target.closest('[data-asset-remove]');if(remove){const a=state.project.assetLibrary.find(x=>x.id===remove.dataset.assetRemove);if(!a)return;if(!confirm(`從圖片庫移除「${a.name}」？已套用到物件的圖片也會一併移除。`))return;remember();state.project.assetLibrary=state.project.assetLibrary.filter(x=>x.id!==a.id);state.project.stages.forEach(st=>{(st.platforms||[]).forEach(p=>{if(p.imageAssetId===a.id){p.imageAssetId='';p.imageSrc='';}});(st.hazards||[]).forEach(h=>{if(Array.isArray(h.hazardImageAssetIds))h.hazardImageAssetIds=h.hazardImageAssetIds.map(id=>id===a.id?'':id);if(Array.isArray(h.imageFrames))h.imageFrames=h.imageFrames.map(path=>path===a.path?'':path);if(h.hazardImageAssetId===a.id){h.hazardImageAssetId='';h.imageSrc='';}if(h.imageSrc===a.path)h.imageSrc='';if(h.audioAssetId===a.id){h.audioAssetId='';h.audioSrc='';}});for(const key of ['exits','transitions','traps','teleports'])for(const o of st[key]||[]){if(Array.isArray(o.imageAssetIds))o.imageAssetIds=o.imageAssetIds.map(id=>id===a.id?'':id);if(Array.isArray(o.imageFrames))o.imageFrames=o.imageFrames.map(path=>path===a.path?'':path);if(o.imageSrc===a.path)o.imageSrc='';if(o.audioAssetId===a.id){o.audioAssetId='';o.audioSrc='';}}});imageCache.delete(a.path);renderAssetLibrary();renderObjectList();renderInspector();render();toast('素材已從圖片庫移除。');}
     });
-    $(listId)?.addEventListener('change',e=>{const input=e.target.closest('[data-asset-file]');if(input){replaceImageAsset(input.dataset.assetFile,input.files?.[0]);input.value='';}});
+    $(listId)?.addEventListener('change',e=>{const input=e.target.closest('[data-asset-file]');if(input){replaceImageAsset(input.dataset.assetFile,input.files?.[0]);input.value='';}const audioInput=e.target.closest('[data-audio-file]');if(audioInput){replaceSceneAudioAsset(audioInput.dataset.audioFile,audioInput.files?.[0]);audioInput.value='';}});
   }
   function updateEnemyLibraryPreview(){const type=$('enemyTypeSelect')?.value||'chapter4_enemy_1';const def=ENEMY_TYPES[type]||ENEMY_TYPES.chapter4_enemy_1;const img=$('enemyLibraryPreview');const src=enemySpritePath(type,'normal');if(img){img.alt=type;img.onerror=()=>{img.alt=`${type}（normal 圖片載入失敗）`;};if(src?.startsWith('asset://'))window.PrinceEnemyRegistryV2?.resolveSource?.(src).then(url=>{img.src=url;}).catch(()=>{img.alt=`${type}（素材不存在）`;});else img.src=src;}const title=$('enemyLibraryTitle');const record=registryRecord(type);if(title)title.textContent=record?.name||`Chapter ${def.chapter||4} ${type.replace(/^chapter\d+_enemy_/,'Enemy ')}`;}
   $('enemyTypeSelect').addEventListener('change',updateEnemyLibraryPreview);
   window.addEventListener('storage',event=>{if(event.key==='prince-game.enemy-registry.v2'){syncEnemyTypesFromRegistry();updateEnemyLibraryPreview();renderObjectList();renderInspector();render();toast('Enemy Registry V2 已更新。');}});
   $('stageSelect').addEventListener('change',e=>switchStage(e.target.value));
   $('addStage').addEventListener('click',createStage);
+  $('deleteStage')?.addEventListener('click',deleteStage);
   $('addChapter')?.addEventListener('click',createChapter);
   $('renameStage').addEventListener('click',()=>{$('stageName').focus();$('stageName').select();toast('修改右側 Stage 名稱欄位後按 Enter 或離開欄位即可套用。');});
   $('addWaveBtn')?.addEventListener('click',addWave);
@@ -1177,18 +1342,21 @@
   window.addEventListener('prince:audio-config-updated',()=>renderStageSelect());
 
   function animationFrame(timestamp){
-    const hasHazardAnimation=(currentStage().hazards||[]).some(h=>(h.imageFrames||[]).filter(Boolean).length>1);
-    if(state.motionPlaying){if(state.lastFrame)state.motionTime+=Math.min(50,timestamp-state.lastFrame);state.lastFrame=timestamp;}else state.lastFrame=0;
-    if(state.motionPlaying||hasHazardAnimation)render();
+    if(state.motionPlaying){if(state.lastFrame)state.motionTime+=Math.min(50,timestamp-state.lastFrame);state.lastFrame=timestamp;render();}else state.lastFrame=0;
     requestAnimationFrame(animationFrame);
   }
-  function init(){
+  async function init(){
     state.project = normalizeProject(state.project);
     state.project.assetLibrary ||= [];
+    // JS exports contain relative paths only. Restore locally uploaded image bytes
+    // from IndexedDB before the first render, otherwise platforms briefly render
+    // as fallback stones until the user manually presses「載入草稿」.
+    await restoreAssetBytes();
+    imageCache.clear();
     renderStageSelect();renderObjectList();renderAssetLibrary();renderInspector();loadBackground(currentStage().background);updateEnemyLibraryPreview();setTool('select');
     requestAnimationFrame(()=>{state.zoom=-1;updateZoom();});
     requestAnimationFrame(animationFrame);
-    if (bundledProject) status(`已載入內建第四章工程：${state.project.stages.length} 個 Stage，現正編輯 ${currentStage().name || currentStage().id}。`);
+    if (bundledProject) status(`已載入內建工程：${state.project.stages.length} 個 Stage，已自動恢復本機圖片素材，現正編輯 ${currentStage().name || currentStage().id}。`);
   }
   init();
 })();

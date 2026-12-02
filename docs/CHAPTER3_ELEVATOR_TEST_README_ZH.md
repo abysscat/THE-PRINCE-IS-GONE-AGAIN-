@@ -26,10 +26,10 @@
 
 ## 背景檔案
 
-- `images/chapter3/bg3/chapter3_stage_1_BG_layer2.png`：升降機後景，原圖 1774 × 1158，用於垂直捲動。
-- `images/chapter3/bg3/chapter3_stage_1_BG_layer1.png`：升降機前景／平台，原圖 1774 × 248，保持獨立圖層以遮住角色和敵人下半部，呈現站在平台內的效果。
-- `images/chapter3/bg3/crystal_cave_harbor_exit.png`：升降機出口接碼頭的轉場畫面，1774 × 248。
-- `images/chapter3/bg3/chapter3_harbor_dock.png`：碼頭場景，1774 × 248。
+- `images/chapter3/bg3/chapter3_stage_1_BG_layer2.webp`：升降機後景，原圖 1774 × 1158，用於垂直捲動。
+- `images/chapter3/bg3/chapter3_stage_1_BG_layer1.webp`：升降機前景／平台，原圖 1774 × 248，保持獨立圖層以遮住角色和敵人下半部，呈現站在平台內的效果。
+- `images/chapter3/bg3/crystal_cave_harbor_exit.webp`：升降機出口接碼頭的轉場畫面，1774 × 248。
+- `images/chapter3/bg3/chapter3_harbor_dock.webp`：碼頭場景，1774 × 248。
 
 測試頁專用樣式放在 `styles/15-elevator-mode.css`。`js/game.js` 中升降機專用流程由 `GAME_TEST_ELEVATOR` 明確啟用，正式 `index.html` 不會啟用此模式。交付前已檢查 JavaScript 語法、HTML 本機資源路徑、主要設定及 ZIP 完整性；仍建議在實際瀏覽器中體驗戰鬥節奏和畫面對齊。
 
@@ -40,8 +40,8 @@
 
 ## v2：雙層背景循環與鏡頭搖晃
 
-- `chapter3_stage_1_BG_layer1.png` 保留作前景平台，按原始寬高比例顯示；角色大小沿用第 1–8 關，只將站立線對齊平台地板。
-- `chapter3_stage_1_BG_layer2.png` 原始素材保留；`chapter3_stage_1_BG_layer2_loop.png` 是供無限捲動使用的循環版，尺寸相同（1774 × 1158）。
+- `chapter3_stage_1_BG_layer1.webp` 保留作前景平台，按原始寬高比例顯示；角色大小沿用第 1–8 關，只將站立線對齊平台地板。
+- `chapter3_stage_1_BG_layer2.webp` 原始素材保留；`chapter3_stage_1_BG_layer2_loop.webp` 是供無限捲動使用的循環版，尺寸相同（1774 × 1158）。
 - 後景以舊版 90 秒基準的 5 倍速度向畫面下方移動；戰鬥與波次間隔不會令後景停止。
 - 上升期間間歇加入短促鏡頭搖晃；升降機在第 5 波全清除後才停止，再讓主角向右離開並切換碼頭。
 

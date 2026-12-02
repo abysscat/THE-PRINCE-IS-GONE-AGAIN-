@@ -1,0 +1,31 @@
+《王子又不見了》Editor V2.2 — 五項功能 Runtime 整合版
+
+正式開發入口：index_Enemy Editor.html
+Enemy Registry：enemy_library_v2.html
+Enemy Visual Editor：在遊戲 Editor 內開啟 Visual Editor（V2.1 per-action animation controls）
+Boss Editor：boss_editor.html
+Stage Editor：stage_editor.html
+Audio Manager：audio_manager.html
+Chapter 4 正式測試：chapter4_start.html
+
+建議使用 localhost 啟動，請執行 START_LOCAL_SERVER.bat；不要使用 file:// 當作正式工作環境。
+
+V2.2 本輪完成：
+- Chapter 4 正式 Stage Runtime：動態 Enemy AI／戰鬥、Boss Phase、Enemy Wave、Checkpoint、Hazard、Trap、Teleport。
+- Enemy Visual Editor V2.1：每個動作可調 Size、X/Y、FPS、Frame Count、Loop、Anchor、Ground Alignment，並同步 Enemy Registry。
+- 保留 Audio Manager、Enemy 5 酒桶投射物修正及 Chapter 4 戰鬥打擊感修正。
+
+重要範圍：本輪新增 AI／Boss／Wave／Scene Object Runtime 接通 Chapter 4。Chapter 1–3 舊 Runtime 保留但未移植新系統；Chapter 5–6 尚未有正式 Runtime。完整 Chapter 1–4 Browser E2E 尚未驗收。
+
+先讀：
+- USER_GUIDE_ZH.md
+- V2_2_FEATURE_COMPLETION_REPORT_ZH.md
+- V2_2_TEST_REPORT.md
+- V2_2_REMAINING_LIMITS_ZH.md
+- PROJECT_AUDIT_V2_ZH.md
+
+本工程保留原本 Output JS 名稱及讀取方式：
+- js/enemy-visual-config.js → window.ENEMY_VISUAL_CONFIG（schemaVersion 2）
+- js/prince-stage-config.js → window.PRINCE_STAGE_CONFIG（schemaVersion 7）
+
+最後更新：2026-11-09 — V2.2 五項功能整合版。

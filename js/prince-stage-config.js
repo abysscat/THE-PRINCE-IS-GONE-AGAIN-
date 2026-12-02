@@ -1,14 +1,7 @@
-/* Stage Editor path-only export.
- * Backgrounds: images/chapterN/backgrounds/
- * Platforms + Hazard art: images/chapterN/bg/
- * Enemies: images/chapterN/enemies/
- * This JS stores relative paths only. Use the Stage Editor Resource ZIP export
- * to create chapter folders and include the actual image files.
- */
 window.PRINCE_STAGE_CONFIG = {
-  "schemaVersion": 10,
+  "schemaVersion": 13,
   "projectName": "王子又不見了！Stage Project",
-  "currentStageId": "chapter4_stage3",
+  "currentStageId": "chapter4_stage4",
   "assetLibrary": [
     {
       "id": "asset_1",
@@ -817,6 +810,205 @@ window.PRINCE_STAGE_CONFIG = {
       "category": "fixed",
       "mime": "image/webp",
       "chapter": 4
+    },
+    {
+      "id": "asset_102",
+      "name": "asset_42_platform_fixed_05.webp",
+      "path": "images/chapter4/bg/asset_102_asset_42_platform_fixed_05.webp",
+      "category": "fixed",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_103",
+      "name": "Hazard 幀 1 · Hazard_style1_1.webp",
+      "path": "images/chapter4/bg/asset_103_frame1_hazard_style1_1.webp",
+      "category": "hazard",
+      "mime": "image/webp",
+      "animationFrame": 1,
+      "chapter": 4
+    },
+    {
+      "id": "asset_104",
+      "name": "Hazard 幀 2 · Hazard_style1_2.webp",
+      "path": "images/chapter4/bg/asset_104_frame2_hazard_style1_2.webp",
+      "category": "hazard",
+      "mime": "image/webp",
+      "animationFrame": 2,
+      "chapter": 4
+    },
+    {
+      "id": "asset_105",
+      "name": "Hazard 幀 3 · Hazard_style1_3.webp",
+      "path": "images/chapter4/bg/asset_105_frame3_hazard_style1_3.webp",
+      "category": "hazard",
+      "mime": "image/webp",
+      "animationFrame": 3,
+      "chapter": 4
+    },
+    {
+      "id": "asset_106",
+      "name": "Hazard 幀 4 · Hazard_style1_4.webp",
+      "path": "images/chapter4/bg/asset_106_frame4_hazard_style1_4.webp",
+      "category": "hazard",
+      "mime": "image/webp",
+      "animationFrame": 4,
+      "chapter": 4
+    },
+    {
+      "id": "asset_107",
+      "name": "場景動畫幀 1 · transmit_1.webp",
+      "path": "images/effects/transmit_1.webp",
+      "category": "scene",
+      "mime": "image/webp",
+      "animationFrame": 1,
+      "chapter": 4
+    },
+    {
+      "id": "asset_108",
+      "name": "場景動畫幀 2 · transmit_2.webp",
+      "path": "images/effects/transmit_2.webp",
+      "category": "scene",
+      "mime": "image/webp",
+      "animationFrame": 2,
+      "chapter": 4
+    },
+    {
+      "id": "asset_109",
+      "name": "場景動畫幀 3 · transmit_3.webp",
+      "path": "images/effects/transmit_3.webp",
+      "category": "scene",
+      "mime": "image/webp",
+      "animationFrame": 3,
+      "chapter": 4
+    },
+    {
+      "id": "asset_110",
+      "name": "場景動畫幀 4 · transmit_4.webp",
+      "path": "images/effects/transmit_4.webp",
+      "category": "scene",
+      "mime": "image/webp",
+      "animationFrame": 4,
+      "chapter": 4
+    },
+    {
+      "id": "asset_111",
+      "name": "asset_54_stage_bg2_platform_06.webp",
+      "path": "images/chapter4/bg/asset_111_asset_54_stage_bg2_platform_06.webp",
+      "category": "fixed",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_112",
+      "name": "cheapter4_bg4.webp",
+      "path": "images/chapter4/backgrounds/asset_112_cheapter4_bg4.webp",
+      "category": "background",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_113",
+      "name": "asset_42_platform_fixed_05.webp",
+      "path": "images/chapter4/bg/asset_113_asset_42_platform_fixed_05.webp",
+      "category": "fixed",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_114",
+      "name": "asset_42_platform_fixed_05.webp",
+      "path": "images/chapter4/bg/asset_114_asset_42_platform_fixed_05.webp",
+      "category": "fixed",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_115",
+      "name": "asset_42_platform_fixed_05.webp",
+      "path": "images/chapter4/bg/asset_115_asset_42_platform_fixed_05.webp",
+      "category": "fixed",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_116",
+      "name": "asset_42_platform_fixed_05.webp",
+      "path": "images/chapter4/bg/asset_116_asset_42_platform_fixed_05.webp",
+      "category": "fixed",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_117",
+      "name": "platform_fixed_03.webp",
+      "path": "images/chapter4/bg/asset_117_platform_fixed_03.webp",
+      "category": "moving",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_118",
+      "name": "asset_42_platform_fixed_05.webp",
+      "path": "images/chapter4/bg/asset_118_asset_42_platform_fixed_05.webp",
+      "category": "fixed",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_119",
+      "name": "asset_42_platform_fixed_05.webp",
+      "path": "images/chapter4/bg/asset_119_asset_42_platform_fixed_05.webp",
+      "category": "fixed",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_120",
+      "name": "asset_42_platform_fixed_05.webp",
+      "path": "images/chapter4/bg/asset_120_asset_42_platform_fixed_05.webp",
+      "category": "fixed",
+      "mime": "image/webp",
+      "chapter": 4
+    },
+    {
+      "id": "asset_121",
+      "name": "場景動畫幀 1 · transmit_1.webp",
+      "path": "images/effects/transmit_1.webp",
+      "category": "scene",
+      "mime": "image/webp",
+      "animationFrame": 1
+    },
+    {
+      "id": "asset_122",
+      "name": "場景動畫幀 2 · transmit_2.webp",
+      "path": "images/effects/transmit_2.webp",
+      "category": "scene",
+      "mime": "image/webp",
+      "animationFrame": 2
+    },
+    {
+      "id": "asset_123",
+      "name": "場景動畫幀 3 · transmit_3.webp",
+      "path": "images/effects/transmit_3.webp",
+      "category": "scene",
+      "mime": "image/webp",
+      "animationFrame": 3
+    },
+    {
+      "id": "asset_124",
+      "name": "場景動畫幀 4 · transmit_4.webp",
+      "path": "images/effects/transmit_4.webp",
+      "category": "scene",
+      "mime": "image/webp",
+      "animationFrame": 4
+    },
+    {
+      "id": "asset_125",
+      "name": "stage_bg2_platform_03.webp",
+      "path": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+      "category": "moving",
+      "mime": "image/webp"
     }
   ],
   "stages": [
@@ -2078,13 +2270,36 @@ window.PRINCE_STAGE_CONFIG = {
         {
           "id": "exit_1",
           "label": "EX1",
-          "x": 1728,
-          "y": 484,
+          "x": 1632,
+          "y": 472,
           "width": 72,
           "height": 112,
           "targetStageId": "chapter4_stage2",
           "targetTransitionId": "transition_1",
-          "effect": "fade"
+          "effect": "fade",
+          "imageAssetIds": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "imageFrames": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "visualWidth": 72,
+          "imageScale": 100,
+          "imageOpacity": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "animationFrameMs": 120,
+          "audioAssetId": "",
+          "audioSrc": "",
+          "audioVolume": 80,
+          "imageSrc": ""
         }
       ],
       "transitions": [
@@ -2093,7 +2308,30 @@ window.PRINCE_STAGE_CONFIG = {
           "label": "TP1",
           "x": 61,
           "y": 1445,
-          "facing": "right"
+          "facing": "right",
+          "imageAssetIds": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "imageFrames": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "visualWidth": 100,
+          "imageScale": 100,
+          "imageOpacity": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "animationFrameMs": 120,
+          "audioAssetId": "",
+          "audioSrc": "",
+          "audioVolume": 80,
+          "imageSrc": ""
         }
       ],
       "enemies": [
@@ -3550,28 +3788,100 @@ window.PRINCE_STAGE_CONFIG = {
             "x2": 1,
             "y2": 0.2716935994595071
           }
+        },
+        {
+          "id": "platform_33",
+          "label": "P33",
+          "kind": "fixed",
+          "x1": -1,
+          "x2": 198,
+          "y": 1519,
+          "imageSrc": "images/chapter4/bg/asset_111_asset_54_stage_bg2_platform_06.webp",
+          "imageAssetId": "asset_111",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": {
+            "x1": 0.9647673216632003,
+            "y1": 0.5203715325186299,
+            "x2": 0.005025125628140725,
+            "y2": 0.528968267519526
+          }
         }
       ],
       "exits": [
         {
           "id": "exit_1",
           "label": "EX1",
-          "x": 1738,
-          "y": 458,
+          "x": 1717,
+          "y": 438,
           "width": 72,
           "height": 112,
-          "targetStageId": "",
-          "targetTransitionId": "",
-          "effect": "fade"
+          "targetStageId": "chapter4_stage3",
+          "targetTransitionId": "transition_1",
+          "effect": "fade",
+          "imageAssetIds": [
+            "asset_107",
+            "asset_108",
+            "asset_109",
+            "asset_110"
+          ],
+          "imageFrames": [
+            "images/effects/transmit_1.webp",
+            "images/effects/transmit_2.webp",
+            "images/effects/transmit_3.webp",
+            "images/effects/transmit_4.webp"
+          ],
+          "visualWidth": 72,
+          "imageScale": 100,
+          "imageOpacity": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "animationFrameMs": 100,
+          "audioAssetId": "",
+          "audioSrc": "",
+          "audioVolume": 80,
+          "imageSrc": "images/effects/transmit_1.webp"
         }
       ],
       "transitions": [
         {
           "id": "transition_1",
           "label": "TP1",
-          "x": 42,
-          "y": 1692,
-          "facing": "right"
+          "x": 52,
+          "y": 1515,
+          "facing": "right",
+          "imageAssetIds": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "imageFrames": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "visualWidth": 100,
+          "imageScale": 100,
+          "imageOpacity": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "animationFrameMs": 120,
+          "audioAssetId": "",
+          "audioSrc": "",
+          "audioVolume": 80,
+          "imageSrc": ""
         }
       ],
       "enemies": [
@@ -4215,9 +4525,9 @@ window.PRINCE_STAGE_CONFIG = {
           "id": "platform_1",
           "label": "P1",
           "kind": "fixed",
-          "x1": 164,
-          "x2": 1542,
-          "y": 1626,
+          "x1": 177,
+          "x2": 1555,
+          "y": 1651,
           "imageSrc": "images/chapter4/bg/stage_bg3_platform_17.webp",
           "imageAssetId": "asset_64",
           "imageHeight": 52,
@@ -4439,9 +4749,9 @@ window.PRINCE_STAGE_CONFIG = {
           "id": "platform_10",
           "label": "P10",
           "kind": "fixed",
-          "x1": 1685,
-          "x2": 1854,
-          "y": 1568,
+          "x1": 1684,
+          "x2": 1853,
+          "y": 1571,
           "imageSrc": "images/chapter4/bg/stage_bg3_platform_2.webp",
           "imageAssetId": "asset_77",
           "imageHeight": 52,
@@ -4517,9 +4827,9 @@ window.PRINCE_STAGE_CONFIG = {
           "id": "platform_13",
           "label": "P13",
           "kind": "fixed",
-          "x1": 1382,
-          "x2": 1503,
-          "y": 1602,
+          "x1": 1418,
+          "x2": 1539,
+          "y": 1600,
           "imageSrc": "images/chapter4/bg/stage_bg3_platform_4.webp",
           "imageAssetId": "asset_81",
           "imageHeight": 52,
@@ -4528,15 +4838,15 @@ window.PRINCE_STAGE_CONFIG = {
           "imageOffsetY": 0,
           "imageRotation": 0,
           "imageOpacity": 100,
-          "collisionThickness": 12,
+          "collisionThickness": 20,
           "speed": 80,
           "pauseSeconds": 0.25,
           "loop": null,
           "standLine": {
-            "x1": 0.16746442204065215,
-            "y1": 0.7609223236296199,
-            "x2": 0.9790767286226724,
-            "y2": 0.40791595521782487
+            "x1": 0.9764372971987723,
+            "y1": 0.4117079808170375,
+            "x2": 0,
+            "y2": 1
           }
         },
         {
@@ -4960,7 +5270,7 @@ window.PRINCE_STAGE_CONFIG = {
           "imageOffsetY": 0,
           "imageRotation": 0,
           "imageOpacity": 100,
-          "collisionThickness": 12,
+          "collisionThickness": 20,
           "speed": 80,
           "pauseSeconds": 0.25,
           "loop": null,
@@ -5687,7 +5997,7 @@ window.PRINCE_STAGE_CONFIG = {
           "kind": "fixed",
           "x1": 1612,
           "x2": 1894,
-          "y": 1364,
+          "y": 1368,
           "imageSrc": "images/chapter4/bg/stage_bg3_platform_20.webp",
           "imageAssetId": "asset_90",
           "imageHeight": 52,
@@ -5701,10 +6011,10 @@ window.PRINCE_STAGE_CONFIG = {
           "pauseSeconds": 0.25,
           "loop": null,
           "standLine": {
-            "x1": 0.02932565585378849,
-            "y1": 0.27492178726135735,
-            "x2": 0.793144208037825,
-            "y2": 0.2884662369238704
+            "x1": 0.005921236314626821,
+            "y1": 0.29117924098016157,
+            "x2": 0.549645390070922,
+            "y2": 0.28517739477050297
           }
         },
         {
@@ -5792,7 +6102,552 @@ window.PRINCE_STAGE_CONFIG = {
           "standLine": null
         }
       ],
-      "enemies": [],
+      "enemies": [
+        {
+          "id": "enemy_1",
+          "label": "E1",
+          "type": "chapter4_enemy_6",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_projectile.webp",
+          "x": 478,
+          "y": 369,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_49",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_2",
+          "label": "E2",
+          "type": "chapter4_enemy_6",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_projectile.webp",
+          "x": 727,
+          "y": 431,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_51",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_3",
+          "label": "E3",
+          "type": "chapter4_enemy_6",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_projectile.webp",
+          "x": 972,
+          "y": 486,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_53",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_4",
+          "label": "E4",
+          "type": "chapter4_enemy_6",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_projectile.webp",
+          "x": 1224,
+          "y": 536,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_55",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_5",
+          "label": "E5",
+          "type": "chapter4_enemy_10",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_10/chapter4_enemy_10_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_10/chapter4_enemy_10_projectile.webp",
+          "x": 169,
+          "y": 382,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_35",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_6",
+          "label": "E6",
+          "type": "chapter4_enemy_2",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_2/chapter4_enemy_2_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_2/chapter4_enemy_2_projectile.webp",
+          "x": 1417,
+          "y": 746,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_34",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_7",
+          "label": "E7",
+          "type": "chapter4_enemy_5",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_5/chapter4_enemy_5_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_5/chapter4_enemy_5_projectile.webp",
+          "x": 35,
+          "y": 908,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_28",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_8",
+          "label": "E8",
+          "type": "chapter4_enemy_6",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_projectile.webp",
+          "x": 768,
+          "y": 1190,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_16",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_9",
+          "label": "E9",
+          "type": "chapter4_enemy_6",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_projectile.webp",
+          "x": 1395,
+          "y": 1095,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_31",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_10",
+          "label": "E10",
+          "type": "chapter4_enemy_6",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_6/chapter4_enemy_6_projectile.webp",
+          "x": 1675,
+          "y": 863,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_33",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_11",
+          "label": "E11",
+          "type": "chapter4_enemy_7",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_7/chapter4_enemy_7_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_7/chapter4_enemy_7_projectile.webp",
+          "x": 133,
+          "y": 1091,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_20",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_12",
+          "label": "E12",
+          "type": "chapter4_enemy_7",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_7/chapter4_enemy_7_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_7/chapter4_enemy_7_projectile.webp",
+          "x": 605,
+          "y": 1396,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_22",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_13",
+          "label": "E13",
+          "type": "chapter4_enemy_7",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_7/chapter4_enemy_7_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_7/chapter4_enemy_7_projectile.webp",
+          "x": 1624,
+          "y": 1400,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_58",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_14",
+          "label": "E14",
+          "type": "chapter4_enemy_7",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_7/chapter4_enemy_7_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_7/chapter4_enemy_7_projectile.webp",
+          "x": 595,
+          "y": 1601,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_7",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_15",
+          "label": "E15",
+          "type": "chapter4_enemy_8",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_8/chapter4_enemy_8_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_8/chapter4_enemy_8_projectile.webp",
+          "x": 74,
+          "y": 1344,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_2",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_16",
+          "label": "E16",
+          "type": "chapter4_enemy_11",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_11/chapter4_enemy_11_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_11/chapter4_enemy_11_projectile.webp",
+          "x": 1162,
+          "y": 1728,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_1",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        },
+        {
+          "id": "enemy_19",
+          "label": "E19",
+          "type": "chapter4_enemy_11",
+          "spriteRoot": "images/chapter4/enemies/chapter4_enemy_11/chapter4_enemy_11_normal.webp",
+          "projectilePath": "images/chapter4/enemies/chapter4_enemy_11/chapter4_enemy_11_projectile.webp",
+          "x": 1683,
+          "y": 1659,
+          "width": 100,
+          "height": 100,
+          "platformId": "platform_10",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 70,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "legacy-runtime",
+            "attackMode": null,
+            "alertRange": 430,
+            "attackRange": 230,
+            "attackCooldownMs": 1450,
+            "damage": 1,
+            "attackPoseMs": 420,
+            "movementSpeed": 150,
+            "keepDistance": 190
+          },
+          "registryRuntimeStatus": "legacy",
+          "size": 100
+        }
+      ],
       "exits": [
         {
           "id": "exit_1",
@@ -5801,14 +6656,105 @@ window.PRINCE_STAGE_CONFIG = {
           "y": 479,
           "width": 72,
           "height": 112,
-          "targetStageId": "",
+          "targetStageId": "chapter4_stage4",
           "targetTransitionId": "",
-          "effect": "fade"
+          "effect": "fade",
+          "imageAssetIds": [
+            "asset_107",
+            "asset_108",
+            "asset_109",
+            "asset_110"
+          ],
+          "imageFrames": [
+            "images/effects/transmit_1.webp",
+            "images/effects/transmit_2.webp",
+            "images/effects/transmit_3.webp",
+            "images/effects/transmit_4.webp"
+          ],
+          "visualWidth": 72,
+          "imageScale": 100,
+          "imageOpacity": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "animationFrameMs": 100,
+          "audioAssetId": "",
+          "audioSrc": "",
+          "audioVolume": 80,
+          "imageSrc": "images/effects/transmit_1.webp"
         }
       ],
-      "transitions": [],
+      "transitions": [
+        {
+          "id": "transition_1",
+          "label": "TP1",
+          "x": 353,
+          "y": 1689,
+          "facing": "right",
+          "imageAssetIds": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "imageFrames": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "visualWidth": 100,
+          "imageScale": 100,
+          "imageOpacity": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "animationFrameMs": 120,
+          "audioAssetId": "",
+          "audioSrc": "",
+          "audioVolume": 80,
+          "imageSrc": ""
+        }
+      ],
       "checkpoints": [],
-      "hazards": [],
+      "hazards": [
+        {
+          "id": "hazard_1",
+          "label": "HZ1",
+          "x": 624,
+          "y": 574,
+          "width": 120,
+          "height": 42,
+          "enabled": true,
+          "damage": 10,
+          "cooldownMs": 850,
+          "kind": "spikes",
+          "hazardImageAssetId": "asset_103",
+          "hazardImageAssetIds": [
+            "asset_103",
+            "asset_104",
+            "asset_105",
+            "asset_106"
+          ],
+          "imageSrc": "images/chapter4/bg/asset_103_frame1_hazard_style1_1.webp",
+          "imageFrames": [
+            "images/chapter4/bg/asset_103_frame1_hazard_style1_1.webp",
+            "images/chapter4/bg/asset_104_frame2_hazard_style1_2.webp",
+            "images/chapter4/bg/asset_105_frame3_hazard_style1_3.webp",
+            "images/chapter4/bg/asset_106_frame4_hazard_style1_4.webp"
+          ],
+          "animationFrameMs": 120,
+          "visualWidth": 120,
+          "imageScale": 50,
+          "imageOpacity": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "audioAssetId": "",
+          "audioSrc": "",
+          "audioVolume": 80
+        }
+      ],
       "traps": [],
       "teleports": [
         {
@@ -5824,9 +6770,926 @@ window.PRINCE_STAGE_CONFIG = {
           "destinationStageId": "",
           "destinationTransitionId": "",
           "cooldownMs": 1000,
-          "facing": "right"
+          "facing": "right",
+          "imageAssetIds": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "imageFrames": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "visualWidth": 74,
+          "imageScale": 100,
+          "imageOpacity": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "animationFrameMs": 120,
+          "audioAssetId": "",
+          "audioSrc": "",
+          "audioVolume": 80,
+          "imageSrc": ""
         }
       ],
+      "waves": []
+    },
+    {
+      "id": "chapter4_stage4",
+      "name": "Chapter 4 · Stage 4",
+      "background": "images/chapter4/backgrounds/cheapter4_bg4.webp",
+      "width": 1774,
+      "height": 595,
+      "backgroundWidth": 1774,
+      "backgroundHeight": 595,
+      "worldWidth": 1774,
+      "worldWidthManual": true,
+      "music": "",
+      "musicVolume": 0.28,
+      "musicLoop": true,
+      "playerStart": {
+        "x": 74,
+        "y": 516
+      },
+      "platforms": [
+        {
+          "id": "platform_2",
+          "label": "P2",
+          "kind": "fixed",
+          "x1": 537,
+          "x2": 874,
+          "y": 280,
+          "imageSrc": "images/chapter4/bg/asset_114_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_114",
+          "imageHeight": 17.440811724915445,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 4.0248027057497175,
+          "speed": 46.330998727272394,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        },
+        {
+          "id": "platform_1",
+          "label": "P1",
+          "kind": "fixed",
+          "x1": 17,
+          "x2": 1767,
+          "y": 549,
+          "imageSrc": "images/chapter4/bg/asset_113_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_113",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 20,
+          "speed": 80,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": {
+            "x1": 0.7585509652294972,
+            "y1": 0.0035063432809462336,
+            "x2": 0,
+            "y2": 0
+          }
+        },
+        {
+          "id": "platform_3",
+          "label": "P3",
+          "kind": "fixed",
+          "x1": 1334,
+          "x2": 1671,
+          "y": 285,
+          "imageSrc": "images/chapter4/bg/asset_114_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_114",
+          "imageHeight": 17.440811724915445,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 4.0248027057497175,
+          "speed": 46.330998727272394,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        },
+        {
+          "id": "platform_4",
+          "label": "P4",
+          "kind": "fixed",
+          "x1": 100,
+          "x2": 437,
+          "y": 349,
+          "imageSrc": "images/chapter4/bg/asset_114_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_114",
+          "imageHeight": 17.440811724915445,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 4.0248027057497175,
+          "speed": 46.330998727272394,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        },
+        {
+          "id": "platform_5",
+          "label": "P5",
+          "kind": "fixed",
+          "x1": -115,
+          "x2": 222,
+          "y": 315,
+          "imageSrc": "images/chapter4/bg/asset_114_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_114",
+          "imageHeight": 17.440811724915445,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 4.0248027057497175,
+          "speed": 46.330998727272394,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        },
+        {
+          "id": "platform_6",
+          "label": "P6",
+          "kind": "fixed",
+          "x1": -240,
+          "x2": 97,
+          "y": 216,
+          "imageSrc": "images/chapter4/bg/asset_114_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_114",
+          "imageHeight": 17.440811724915445,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 4.0248027057497175,
+          "speed": 46.330998727272394,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        },
+        {
+          "id": "platform_7",
+          "label": "P7",
+          "kind": "fixed",
+          "x1": 171,
+          "x2": 436,
+          "y": 239,
+          "imageSrc": "images/chapter4/bg/asset_115_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_115",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        },
+        {
+          "id": "platform_8",
+          "label": "P8",
+          "kind": "fixed",
+          "x1": 935,
+          "x2": 1167,
+          "y": 458,
+          "imageSrc": "images/chapter4/bg/asset_116_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_116",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        },
+        {
+          "id": "platform_9",
+          "label": "P9",
+          "kind": "fixed",
+          "x1": 1124,
+          "x2": 1356,
+          "y": 411,
+          "imageSrc": "images/chapter4/bg/asset_116_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_116",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        },
+        {
+          "id": "platform_10",
+          "label": "P10",
+          "kind": "fixed",
+          "x1": 1601,
+          "x2": 1833,
+          "y": 428,
+          "imageSrc": "images/chapter4/bg/asset_116_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_116",
+          "imageHeight": 52,
+          "imageScale": 200,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 20,
+          "speed": 80,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": {
+            "x1": 0,
+            "y1": 0.3531351406986251,
+            "x2": 1,
+            "y2": 0.33925502577365063
+          }
+        },
+        {
+          "id": "platform_11",
+          "label": "P11",
+          "kind": "fixed",
+          "x1": 1578,
+          "x2": 1810,
+          "y": 240,
+          "imageSrc": "images/chapter4/bg/asset_116_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_116",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        },
+        {
+          "id": "platform_21",
+          "label": "P21",
+          "kind": "fixed",
+          "x1": 1202,
+          "x2": 1590,
+          "y": 473,
+          "imageSrc": "images/chapter4/bg/asset_119_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_119",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 20,
+          "speed": 80,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": {
+            "x1": 0.36902098910008024,
+            "y1": 0.6954869752683188,
+            "x2": 0.7210080260299492,
+            "y2": 0.02312134937400362
+          }
+        },
+        {
+          "id": "platform_22",
+          "label": "P22",
+          "kind": "fixed",
+          "x1": 865,
+          "x2": 953,
+          "y": 497,
+          "imageSrc": "images/chapter4/bg/asset_120_asset_42_platform_fixed_05.webp",
+          "imageAssetId": "asset_120",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        },
+        {
+          "id": "platform_12",
+          "label": "P12",
+          "kind": "moving",
+          "x1": 446,
+          "x2": 551,
+          "y": 441,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 1,
+          "loop": {
+            "from": {
+              "x": 499,
+              "y": 441
+            },
+            "to": {
+              "x": 500,
+              "y": 300
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_13",
+          "label": "P13",
+          "kind": "moving",
+          "x1": 765,
+          "x2": 870,
+          "y": 444,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 818,
+              "y": 444
+            },
+            "to": {
+              "x": 819,
+              "y": 303
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_15",
+          "label": "P15",
+          "kind": "moving",
+          "x1": 612,
+          "x2": 717,
+          "y": 440,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 2,
+          "loop": {
+            "from": {
+              "x": 665,
+              "y": 440
+            },
+            "to": {
+              "x": 666,
+              "y": 299
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_16",
+          "label": "P16",
+          "kind": "moving",
+          "x1": 1199,
+          "x2": 1304,
+          "y": 471,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 1252,
+              "y": 471
+            },
+            "to": {
+              "x": 1253,
+              "y": 330
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_14",
+          "label": "P14",
+          "kind": "moving",
+          "x1": 1201,
+          "x2": 1306,
+          "y": 257,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 1254,
+              "y": 257
+            },
+            "to": {
+              "x": 1255,
+              "y": 116
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_17",
+          "label": "P17",
+          "kind": "moving",
+          "x1": 879,
+          "x2": 984,
+          "y": 398,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 932,
+              "y": 398
+            },
+            "to": {
+              "x": 933,
+              "y": 257
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_18",
+          "label": "P18",
+          "kind": "moving",
+          "x1": 999,
+          "x2": 1104,
+          "y": 377,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 1052,
+              "y": 377
+            },
+            "to": {
+              "x": 1053,
+              "y": 236
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_19",
+          "label": "P19",
+          "kind": "moving",
+          "x1": 1096,
+          "x2": 1201,
+          "y": 325,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 1149,
+              "y": 325
+            },
+            "to": {
+              "x": 1150,
+              "y": 184
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_20",
+          "label": "P20",
+          "kind": "moving",
+          "x1": 380,
+          "x2": 485,
+          "y": 268,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 433,
+              "y": 268
+            },
+            "to": {
+              "x": 434,
+              "y": 127
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_23",
+          "label": "P23",
+          "kind": "moving",
+          "x1": 86,
+          "x2": 191,
+          "y": 245,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 139,
+              "y": 245
+            },
+            "to": {
+              "x": 140,
+              "y": 104
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_24",
+          "label": "P24",
+          "kind": "moving",
+          "x1": 231,
+          "x2": 336,
+          "y": 479,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 284,
+              "y": 479
+            },
+            "to": {
+              "x": 286,
+              "y": 369
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_25",
+          "label": "P25",
+          "kind": "moving",
+          "x1": 1475,
+          "x2": 1580,
+          "y": 178,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 1528,
+              "y": 178
+            },
+            "to": {
+              "x": 895,
+              "y": 180
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        },
+        {
+          "id": "platform_26",
+          "label": "P26",
+          "kind": "moving",
+          "x1": 1462,
+          "x2": 1567,
+          "y": 350,
+          "imageSrc": "images/chapter4/bg/asset_125_stage_bg2_platform_03.webp",
+          "imageAssetId": "asset_125",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 3,
+          "loop": {
+            "from": {
+              "x": 1515,
+              "y": 350
+            },
+            "to": {
+              "x": 882,
+              "y": 352
+            }
+          },
+          "standLine": {
+            "x1": 0,
+            "y1": 0.2226482112233229,
+            "x2": 0.8897957414253694,
+            "y2": 0.24773544683688997
+          }
+        }
+      ],
+      "enemies": [
+        {
+          "id": "enemy_1",
+          "label": "冰晶女王",
+          "type": "chapter4_boss_1",
+          "spriteRoot": "images/enemies_v2/chapter4_boss_1/chapter4_boss_1_",
+          "projectilePath": "images/chapter4/enemies/chapter4_boss/chapter4_boss_1_bullet_.webp",
+          "x": 579,
+          "y": 550,
+          "width": 200,
+          "height": 200,
+          "sizeMultiplier": 1,
+          "isBoss": true,
+          "category": "boss",
+          "enemyType": "boss",
+          "platformId": "platform_1",
+          "facing": "left",
+          "patrol": {
+            "points": [],
+            "speed": 110,
+            "pauseSeconds": 0.5,
+            "mode": "pingpong"
+          },
+          "ai": {
+            "aiType": "boss",
+            "attackMode": 3,
+            "alertRange": 600,
+            "attackRange": 500,
+            "attackCooldownMs": 1450,
+            "damage": 12,
+            "attackPoseMs": 420,
+            "movementSpeed": 110,
+            "keepDistance": 500
+          },
+          "registryRuntimeStatus": "chapter4-runtime",
+          "size": 200
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit_1",
+          "label": "EX1",
+          "x": 704,
+          "y": 234,
+          "width": 72,
+          "height": 112,
+          "targetStageId": "",
+          "targetTransitionId": "",
+          "effect": "fade",
+          "visualWidth": 120,
+          "imageSrc": "images/effects/transmit_1.webp",
+          "imageAssetIds": [
+            "asset_121",
+            "asset_122",
+            "asset_123",
+            "asset_124"
+          ],
+          "imageFrames": [
+            "images/effects/transmit_1.webp",
+            "images/effects/transmit_2.webp",
+            "images/effects/transmit_3.webp",
+            "images/effects/transmit_4.webp"
+          ],
+          "animationFrameMs": 120,
+          "imageScale": 60,
+          "imageOpacity": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "audioAssetId": "",
+          "audioSrc": "",
+          "audioVolume": 80,
+          "unlockCondition": "bossDefeated",
+          "requiredBossEnemyId": "enemy_1"
+        }
+      ],
+      "transitions": [],
+      "checkpoints": [],
+      "hazards": [],
+      "traps": [],
+      "teleports": [],
+      "waves": []
+    },
+    {
+      "id": "chapter4_stage5",
+      "name": "Chapter 4 · Stage 5",
+      "background": "images/chapter4/backgrounds/cheapter4_bg3.webp",
+      "width": 1774,
+      "height": 1774,
+      "backgroundWidth": 1774,
+      "backgroundHeight": 1774,
+      "worldWidth": 1774,
+      "worldWidthManual": true,
+      "music": "",
+      "musicVolume": 0.28,
+      "musicLoop": true,
+      "playerStart": {
+        "x": 642,
+        "y": 1028
+      },
+      "platforms": [
+        {
+          "id": "platform_1",
+          "label": "P1",
+          "kind": "fixed",
+          "x1": 544,
+          "x2": 825,
+          "y": 1053,
+          "imageSrc": "",
+          "imageAssetId": "",
+          "imageHeight": 52,
+          "imageScale": 100,
+          "imageOffsetX": 0,
+          "imageOffsetY": 0,
+          "imageRotation": 0,
+          "imageOpacity": 100,
+          "collisionThickness": 12,
+          "speed": 80,
+          "pauseSeconds": 0.25,
+          "loop": null,
+          "standLine": null
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "transitions": [],
+      "checkpoints": [],
+      "hazards": [],
+      "traps": [],
+      "teleports": [],
       "waves": []
     }
   ]

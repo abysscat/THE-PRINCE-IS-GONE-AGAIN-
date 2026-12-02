@@ -14,7 +14,79 @@
 (()=> {
     const $=id=>document.getElementById(id),stage=$('stage'),hero=$('hero'),enemies=$('enemies'),overlay=$('overlay');
     let running=false,paused=false,x=0,cameraX=0,worldW=0,stageW=0,stageH=0,bgW=0,hp=100,mp=65,kills=0,levelKills=0,level=1,combo=0,lastHit=0,attackCd=0,jumpT=0,last=0,spawnTimer=0,keys= {
-    },moveV=0,jumpY=0,jumpV=0,onGround=true,coyoteMs=0,jumpBufferMs=0,faceDir=1,spawnedThisLevel=0,bossSpawnedThisLevel=false,clues=[],clueIndex=0,exitOpen=false,exitX=0,heroActionUntil=0,heroActionSprite='images/hero/hero_stand.webp',ultimateActive=false,ultimateCooldownUntil=0,ultimateToken=0,ultimateStartedAt=0,bashLockUntil=0,attackMoveLockUntil=0;
+    },moveV=0,jumpY=0,jumpV=0,onGround=true,coyoteMs=0,jumpBufferMs=0,faceDir=1,spawnedThisLevel=0,bossSpawnedThisLevel=false,clues=[],clueIndex=0,exitOpen=false,exitX=0,heroActionUntil=0,heroActionSprite='images/hero/hero_stand.webp',ultimateActive=false,ultimateCooldownUntil=0,ultimateToken=0,ultimateStartedAt=0,bashLockUntil=0,attackMoveLockUntil=0,attackComboStep=0,attackComboLastAt=0,attackComboMask=0,enemySquadAttackLockUntil=0,pendingBossSkillContext=null,bossSkillAnimation=null;
+    // Boss 專屬技能動畫：每格直接把完整繪製尺寸寫到 #heroSprite，
+    // 不依賴 HUD / game-ui.css 的 selector，避免 UI 改版時再次把絕招壓回普通角色高度。
+    // hero_big_skill：沿用聖槍絕招原有 158px 基準及逐格倍率。
+    const HERO_BIG_SKILL_FRAME_SCALES = Object.freeze([1, 1, 2.325, 2.13, 2.025, 1.80, 1.68]);
+    // 834x662 技能素材的透明邊界較大；實際倍率由各技能資料提供，
+    // 以每格 alpha 可見高度換算，避免把透明畫布誤當角色本體尺寸。
+    // All hero_big_skill assets now share one 834×662 transparent canvas.
+    const BOSS_SKILL_INLINE_STYLE_PROPS = Object.freeze([
+        'position','left','right','top','bottom','width','height','min-width','min-height',
+        'max-width','max-height','object-fit','object-position','transform','transform-origin',
+        'animation','transition'
+    ]);
+    function applyBossSkillFrameVisual(frameIndex) {
+        if (!bossSkillAnimation) return;
+        const sprite = $('heroSprite');
+        if (!sprite) return;
+        const index = Math.max(0, Math.min(6, frameIndex));
+        const facingLeft = hero.classList.contains('face-left');
+        // Match the Editor's baseHeroHeightPx exactly. Previously the runtime used
+        // hero.offsetHeight (responsive DOM height), while the Editor preview used
+        // JSON baseHeroHeightPx=158, so identical JSON multipliers produced different
+        // visible sizes in the game. Keep a safe fallback for older configs.
+        const configuredBaseHeight = Number(window.BOSS_SKILL_CONFIG?.baseHeroHeightPx);
+        const baseHeroHeight = Math.max(1, Number.isFinite(configuredBaseHeight) && configuredBaseHeight > 0
+            ? configuredBaseHeight : 158);
+        let frameHeight, frameWidth, centerX = .5;
+        const scale = Math.min(5, Math.max(.2, Number(bossSkillAnimation.frameScales?.[index]) || 1));
+        const bossEditorSizeMultiplier = Math.min(10, Math.max(0.1, Number(bossSkillAnimation.bossEditorSizeMultiplier ?? 1) || 1)); // Boss Skill Editor only; no Boss/Enemy Visual/Stage multipliers.
+        const aspectRatio = Math.max(.1, Number(bossSkillAnimation.frameAspectRatios?.[index]) || Number(bossSkillAnimation.sourceAspectRatio) || (512 / 460));
+        const sourceCenterX = Math.min(1, Math.max(0, Number(bossSkillAnimation.frameCenters?.[index] ?? .5)));
+        const offsetX = Math.min(500, Math.max(-500, Number(bossSkillAnimation.frameOffsetsX?.[index] ?? 0)));
+        const offsetY = Math.min(500, Math.max(-500, Number(bossSkillAnimation.frameOffsetsY?.[index] ?? 0)));
+        frameHeight = baseHeroHeight * bossEditorSizeMultiplier * scale;
+        // Keep a skill-level sourceAspectRatio fallback for older skill contexts;
+        // JSON per-frame aspectRatio is copied into sourceAspectRatio for this frame.
+        const skillBaseAspectRatio=bossSkillAnimation.sourceAspectRatio;
+        bossSkillAnimation.sourceAspectRatio=aspectRatio;
+        frameWidth = frameHeight * (bossSkillAnimation.sourceAspectRatio || (512 / 460));
+        bossSkillAnimation.sourceAspectRatio=skillBaseAspectRatio;
+        centerX = facingLeft ? 1 - sourceCenterX : sourceCenterX;
+        // Inline !important is intentional: this animation must not be constrained by
+        // the normal hero's height:100%, max-height or any responsive HUD stylesheet.
+        const important = (name, value) => sprite.style.setProperty(name, String(value), 'important');
+        important('position', 'absolute');
+        important('left', `calc(50% + ${offsetX}px)`);
+        important('right', 'auto');
+        important('top', 'auto');
+        important('bottom', `${offsetY}px`);
+        important('width', `${frameWidth}px`);
+        important('height', `${frameHeight}px`);
+        important('min-width', '0');
+        important('min-height', '0');
+        important('max-width', 'none');
+        important('max-height', 'none');
+        important('object-fit', 'fill');
+        important('object-position', 'center bottom');
+        important('transform', `translateX(-${centerX * 100}%) scaleX(${facingLeft ? -1 : 1})`);
+        important('transform-origin', '50% 100%');
+        important('animation', 'none');
+        important('transition', 'none');
+    }
+    function clearBossSkillFrameVisual() {
+        const sprite = $('heroSprite');
+        if (sprite) BOSS_SKILL_INLINE_STYLE_PROPS.forEach(name => sprite.style.removeProperty(name));
+        hero.style.removeProperty('--boss-skill-frame-height');
+        hero.style.removeProperty('--boss-skill-center-x');
+        hero.style.removeProperty('--boss-skill-scale');
+        hero.style.removeProperty('--boss-skill-flip');
+    }
+    let bossSkillModalOwnsPause=false;
+    window.addEventListener('boss-skill-modal-open',()=>{if(running&&!paused){paused=true;bossSkillModalOwnsPause=true;}});
+    window.addEventListener('boss-skill-modal-close',()=>{if(bossSkillModalOwnsPause){paused=false;last=performance.now();bossSkillModalOwnsPause=false;}});
     const world=$('world'),levelBackground=$('levelBackground'),exitPrompt=$('exitPrompt');
     const bossHealthPanel=$('bossHealthPanel'),bossHealthFill=$('bossHealthFill'),bossHealthPercent=$('bossHealthPercent');
     let bossShakeTimer=0;
@@ -88,7 +160,7 @@
         // 新增 Boss 關：保留第六關持續雨幕及閃電，並加入第五關式突然變暗。
         stage7:{id:'stage7',ampX:8.3,ampY:4.9,periodX:1380,periodY:1810,lightning:true,rain:true,lightningMin:1700,lightningMax:3400,doubleChance:.46,strongChance:.62,flashAlpha:.70,strongFlashAlpha:.96,shakeStrength:8.5,shakeDurationMs:270,darkMin:4400,darkMax:7200,darkHoldMs:3000,darkFlickerMs:2100,darkStrength:.61}
     };
-    // Q 大絕音效由 js/ultimate-sound.js 獨立管理，避免混在戰鬥邏輯中。
+    // 舊版絕招音效模組保留；現行 Boss 專屬技能快捷鍵為 C。
     const ultimateSound=window.createUltimateSound();
     const targets=gameSettings.targets,levelConfigs=gameSettings.levels,enemyList=[];
     let pendingChapterTransition=false, pendingChapter4Transition=false;
@@ -1538,6 +1610,18 @@
     }
     function isChapter1Boss(e){return level===4&&!!e&&e.dataset.boss==='1'&&e.dataset.spriteType==='boss';}
     function isChapter3Boss(e){return !!e&&e.dataset.boss==='1'&&e.dataset.spriteType==='chapter3_boss_1';}
+    function grantBossSkillReward(e){
+        if(!e||e._bossSkillRewardGranted||e.dataset.boss!=='1'||!window.BossSkillSystem)return;
+        let bossId=null;
+        if(level===4&&e.dataset.spriteType==='boss')bossId='chapter1_boss_1';
+        else if(level===8&&e.dataset.spriteType==='chapter2_boss_2')bossId='chapter2_boss_2';
+        else if(level===8&&e.dataset.spriteType==='chapter2_boss_1')bossId='chapter2_boss_1';
+        else if(level===15&&e.dataset.spriteType==='chapter3_boss_1')bossId='chapter3_boss_1';
+        if(!bossId)return;
+        e._bossSkillRewardGranted=true;
+        const result=window.BossSkillSystem.unlockBoss(bossId);
+        if(result?.newlyUnlocked)floatText(`${result.skill.name} 已解鎖！`,x,42);
+    }
 
     // 所有普通敵人、蜘蛛小弟、第三章 Boss／觸手共用的連擊硬直。
     // Chapter 1 Boss 與蜘蛛 Boss 保留各自專用受擊素材控制，但共用同一組 1100ms／260ms 數值。
@@ -1595,8 +1679,9 @@
     function updateBossHealthBar(e) {
         const boss1=level===4&&e&&e.dataset.boss==='1'&&e.dataset.spriteType==='boss';
         const spider=level===8&&e&&e.dataset.boss==='1'&&e.dataset.spriteType==='chapter2_boss_2';
+        const hiddenBoss=level===8&&e&&e.dataset.boss==='1'&&e.dataset.spriteType==='chapter2_boss_1';
         const chapter3Boss=isChapter3Boss(e);
-        if(!boss1&&!spider&&!chapter3Boss)return;
+        if(!boss1&&!spider&&!hiddenBoss&&!chapter3Boss)return;
         const max=Math.max(1,+e.dataset.maxhp||100);
         const current=Math.max(0,Math.min(max,+e.dataset.hp||0));
         const percent=Math.round(current/max*100);
@@ -1604,14 +1689,25 @@
         if(bossHealthFill)bossHealthFill.style.width=percent+'%';
         if(bossHealthPercent)bossHealthPercent.textContent=percent+'%';
         const heading=bossHealthPanel?.querySelector('.boss-health-heading strong');
-        if(heading)heading.textContent=chapter3Boss?'雷暴海王':(spider?'萬毒蛛王':'皇廷看更隊長');
+        if(heading)heading.textContent=chapter3Boss?'雷暴海王':(spider?'蜘蛛王':(hiddenBoss?'隱藏頭目・蒼晶龍':'皇廷看更隊長'));
     }
-    function shakeBossCamera() {
+    function shakeBossCamera(durationMs=280,intensityPx=8) {
+        const duration=Math.max(20,Math.min(1500,Number(durationMs)||280));
+        const intensity=Math.max(0,Math.min(30,Number(intensityPx)||0));
+        stage.style.setProperty('--boss-shake-duration',duration+'ms');
+        stage.style.setProperty('--boss-shake-intensity',intensity+'px');
+        stage.style.setProperty('--boss-shake-negative',(-intensity)+'px');
+        stage.style.setProperty('--boss-shake-75',(intensity*.75)+'px');
+        stage.style.setProperty('--boss-shake-negative-75',(-intensity*.75)+'px');
+        stage.style.setProperty('--boss-shake-50',(intensity*.5)+'px');
+        stage.style.setProperty('--boss-shake-negative-50',(-intensity*.5)+'px');
+        stage.style.setProperty('--boss-shake-375',(intensity*.375)+'px');
+        stage.style.setProperty('--boss-shake-negative-25',(-intensity*.25)+'px');
         stage.classList.remove('boss-camera-shake');
         void stage.offsetWidth;
         stage.classList.add('boss-camera-shake');
         clearTimeout(bossShakeTimer);
-        bossShakeTimer=setTimeout(()=>stage.classList.remove('boss-camera-shake'),280);
+        bossShakeTimer=setTimeout(()=>stage.classList.remove('boss-camera-shake'),duration);
     }
     function startBossRush(e,threshold) {
         if(!e || e.classList.contains('dead') || !running || level!==4)return;
@@ -2964,7 +3060,7 @@
     }
 
     // ===== 第三章：水晶洞升降機測試關 =====
-    // 保留正式遊戲的角色物理、槍刺、盾擊、Q 大絕、敵人 AI 與死亡流程；只替換背景及分波流程。
+    // 保留正式遊戲的角色物理、槍刺、盾擊、敵人 AI 與死亡流程；只替換背景及分波流程。
     function elevatorMeasureBackground(){
         if(!elevatorMode)return;
         const bg=$('elevatorBG');
@@ -3393,6 +3489,7 @@
         spawnTimer=0;
         hero.style.left=x+'px';
         hero.classList.remove('face-left','native-left-sprite','walking','thrust','bash','hit','jump','ultimate-anim','ultimate-charge','ultimate-release');
+        clearBossSkillFrameVisual();
         hero.style.removeProperty('--ultimate-lift');
         hero.style.removeProperty('--ultimate-scale');
         const skillSprite=$('heroSprite');
@@ -3444,29 +3541,28 @@
         }
     }
     function addMusicButton() {
-        if(document.getElementById('musicToggle'))return;
-        const b=document.createElement('button');
-        b.id='musicToggle';
-        b.textContent='🎵 音樂：開';
-        b.style.cssText='position:absolute;right:12px;top:48px;z-index:1000;border:1px solid #ffffff66;border-radius:10px;background:#17243bdd;color:white;padding:8px 10px;font-weight:700;cursor:pointer';
         const st=document.querySelector('.stage')||document.getElementById('app');
-        if(st) {
-            if(getComputedStyle(st).position==='static')st.style.position='relative';
-            st.appendChild(b)
+        let b=document.getElementById('musicToggle');
+        const hudRight=document.querySelector('.hud-right');
+        if(!b){
+            b=document.createElement('button');b.id='musicToggle';b.type='button';b.className='music-toggle';b.textContent='🎵 音樂：開';
         }
-        b.style.display=st.classList.contains('title-mode')?'none':'block';
+        // Keep music control in the same right-side HUD stack as Chapter 4.
+        if(hudRight&&b.parentElement!==hudRight){
+            const clueBook=hudRight.querySelector('#clueBook');
+            hudRight.insertBefore(b,clueBook||null);
+        }else if(!hudRight&&st&&b.parentElement!==st){
+            if(getComputedStyle(st).position==='static')st.style.position='relative';st.appendChild(b);
+        }
+        b.style.display=st?.classList.contains('title-mode')?'none':'inline-flex';
+        if(b.dataset.musicToggleBound==='1')return;
+        b.dataset.musicToggleBound='1';
         b.addEventListener('click',()=> {
             musicEnabled=!musicEnabled;
             b.textContent=musicEnabled?'🎵 音樂：開':'🔇 音樂：關';
-            if(musicEnabled) {
-                if(running&&!paused)startGameMusic();
-                else startTitleMusic()
-            }
-            else {
-                bgmAudio.pause();
-                titleAudio.pause()
-            }
-        })
+            if(musicEnabled) { if(running&&!paused)startGameMusic(); else startTitleMusic(); }
+            else { bgmAudio.pause(); titleAudio.pause(); }
+        });
     }
     // Hit flash timer is per enemy: repeated hits restart the short effect instead of leaving stale glow states.
     function flashEnemy(e, duration) {
@@ -3528,14 +3624,35 @@
         }
     }
 
+    // ===== 玩家連招：沿用原有槍刺／盾擊冷卻，不縮短攻擊間距 =====
+    const ATTACK_COMBO_WINDOW_MS=950;
+    function previewAttackCombo(kind,now){
+        if(kind!=='thrust'&&kind!=='bash')return {track:false,finisher:false};
+        const active=now-attackComboLastAt<=ATTACK_COMBO_WINDOW_MS;
+        const previousStep=active?attackComboStep:0;
+        const previousMask=active?attackComboMask:0;
+        const bit=kind==='thrust'?1:2;
+        const mask=previousMask|bit;
+        const finisher=previousStep>=2&&mask===3;
+        return {track:true,step:previousStep>=2?1:previousStep+1,mask:previousStep>=2?bit:mask,finisher};
+    }
+    function commitAttackCombo(plan,now){
+        if(!plan?.track)return;
+        attackComboStep=plan.step;attackComboMask=plan.mask;attackComboLastAt=now;
+    }
     // ===== 普通戰鬥：槍刺、盾擊、特殊技能的傷害判定 =====
     function attack(kind) {
         if(!running||paused||chapter3BossPlayerLocked()||document.body.classList.contains('spider-apocalypse')||attackCd>0||knockbackUntilLanding)return;
+        const bossSkillContext=kind==='special'?pendingBossSkillContext:null;
         const attackStartedAt=performance.now();
+        const attackComboPlan=previewAttackCombo(kind,attackStartedAt);
         // 普通槍刺採用較短恢復時間；盾擊與特殊技能維持原本硬直。
-        const attackRecoveryMs=kind==='thrust'
-            ? Math.max(0,Number(tuneEffects.heroThrustRecoveryMs??190))
-            : Math.max(0,Number(tuneEffects.heroAttackPoseMs??520));
+        const skillAnimationDuration=bossSkillContext?.animationFrames?bossSkillContext.animationFrames*120:0;
+        const attackRecoveryMs=bossSkillContext
+            ? Math.max(skillAnimationDuration,Math.max(0,Number(tuneEffects.heroAttackPoseMs??520)))
+            : (kind==='thrust'
+                ? Math.max(0,Number(tuneEffects.heroThrustRecoveryMs??190))
+                : Math.max(0,Number(tuneEffects.heroAttackPoseMs??520)));
         attackMoveLockUntil=attackStartedAt+attackRecoveryMs;
         keys.left=false; keys.right=false; moveV=0;
         jumpBufferMs=0;
@@ -3555,18 +3672,41 @@
         heroSprite.classList.toggle('thrust-sprite',kind==='thrust');
         heroActionSprite=kind==='thrust'?'images/hero/hero_thrust.webp':(kind==='bash'||kind==='special'?'images/hero/hero_bash.webp':'images/hero/hero_stand.webp');
         heroActionUntil=performance.now()+attackRecoveryMs;
+        clearBossSkillFrameVisual();
+        bossSkillAnimation=bossSkillContext?.animationFrames?{
+            startedAt:attackStartedAt,
+            frameDuration:120,
+            frames:Array.from({length:bossSkillContext.animationFrames},(_,i)=>`${bossSkillContext.assetFolder}/${i+1}.webp`),
+            assetFolder:String(bossSkillContext.assetFolder || ''),
+            layout:'config-driven',
+            sourceAspectRatio:Number(bossSkillContext.sourceAspectRatio)|| (834 / 662),
+            bossEditorSizeMultiplier:Math.min(10,Math.max(0.1,Number(bossSkillContext.bossEditorSizeMultiplier??1)||1)),
+            frameScales:Array.isArray(bossSkillContext.frameScales)&&bossSkillContext.frameScales.length===bossSkillContext.animationFrames?bossSkillContext.frameScales:HERO_BIG_SKILL_FRAME_SCALES,
+            frameAspectRatios:Array.isArray(bossSkillContext.frameAspectRatios)?bossSkillContext.frameAspectRatios:[],
+            frameCenters:Array.isArray(bossSkillContext.frameCenters)?bossSkillContext.frameCenters:[],
+            frameOffsetsX:Array.isArray(bossSkillContext.frameOffsetsX)?bossSkillContext.frameOffsetsX:[],
+            frameOffsetsY:Array.isArray(bossSkillContext.frameOffsetsY)?bossSkillContext.frameOffsetsY:[]
+        }:null;
+        if(bossSkillAnimation){
+            bossSkillAnimation.frameDuration=Math.min(2000,Math.max(20,Number(bossSkillContext.frameDurationMs)||bossSkillAnimation.frameDuration));
+            heroActionSprite=bossSkillAnimation.frames[0];
+            applyBossSkillFrameVisual(0);
+        }
         setHeroSprite(heroActionSprite);
-        hero.classList.remove('thrust','bash');
+        hero.classList.remove('thrust','bash','boss-skill-cast');
         void hero.offsetWidth;
-        hero.classList.add(kind==='thrust'?'thrust':'bash');
-        setTimeout(()=>hero.classList.remove('thrust','bash'),tuneEffects.heroAttackClassMs??190);
-        if(kind==='special') {
+        if(bossSkillContext)hero.classList.add('boss-skill-cast');
+        else hero.classList.add(kind==='thrust'?'thrust':'bash');
+        setTimeout(()=>hero.classList.remove('thrust','bash','boss-skill-cast'),Math.max(tuneEffects.heroAttackClassMs??190,attackRecoveryMs));
+        if(kind==='special'&&!bossSkillContext) {
             if(mp<30) {
                 floatText('能量不足',x,34);
                 return
             }
             mp-=30;
             floatText('聖光爆發！',x+3,37)
+        } else if(bossSkillContext) {
+            floatText(`${bossSkillContext.name}！`,x+3,37);
         }
         let hits=0;
         enemyList.forEach(e=> {
@@ -3578,14 +3718,26 @@
             const enemyCenter=ex+(e.offsetWidth||80)*.5;
             const heroCenter=x+(hero.offsetWidth||116)*.5;
             const dx=enemyCenter-heroCenter;
-            const baseRange=stageW*(kind==='thrust'?.14:kind==='bash'?.09:.24);
+            const baseRange=stageW*(bossSkillContext?(bossSkillContext.rangeRatio||.32):(kind==='thrust'?.14:kind==='bash'?.09:.24));
             const protectedUnit=e.dataset.boss==='1'||e.dataset.spiderMinion==='1'||e.dataset.chapter3Tentacle==='1';
             // 小螢幕上也要讓玩家能從安全距離命中普通敵人，避免防重疊後槍刺／盾擊反而打不到。
             const range=Math.max(baseRange,protectedUnit?0:getHeroEnemyKeepOutGap(e)+12);
-            if(kind==='special'||(dx*faceDir>=0&&Math.abs(dx)<range)) {
+            const bashHit = kind==='bash' && window.PrinceCombatHitboxes
+                ? window.PrinceCombatHitboxes.withinSymmetricBashRange(
+                    hero.getBoundingClientRect(), e.getBoundingClientRect(), range, 24)
+                : false;
+            // X shield-bash is a bounded close-range sweep on BOTH sides of the
+            // player. It ignores enemy facing/turning; Z thrust remains directional.
+            const attackHitsTarget = bossSkillContext
+                ? Math.abs(dx)<range
+                : kind==='bash'
+                    ? bashHit
+                    : (kind==='special'||(dx*faceDir>=0&&Math.abs(dx)<range));
+            if(attackHitsTarget) {
                 const damage=tuneCombat.damage||{thrust:1,bash:2,special:3,shieldThrust:0.5};
-                let type=e.dataset.type,dmg=damage[kind]??3;
+                let type=e.dataset.type,dmg=bossSkillContext?bossSkillContext.damage:(damage[kind]??3);
                 if(type==='shield'&&kind==='thrust')dmg=damage.shieldThrust??0.5;
+                if(attackComboPlan.finisher&&e.dataset.boss!=='1'&&!isChapter1Boss(e)&&!isSpiderBoss(e)&&!isChapter3Boss(e))dmg*=1.25;
                 let eh=applyEnemyDamage(e,dmg);
                 e.dataset.hp=eh;
                 const healthRatio=Math.max(0,Math.min(1,eh/Math.max(1,Number(e.dataset.maxhp)||1)));
@@ -3613,14 +3765,19 @@
                 }
                 if(!bossIsRushing&&!spiderSkillLocked&&!isChapter3Boss(e)&&!isChapter1Boss(e) && !(chapter1FinalSkill.active && e===chapter1FinalSkill.boss)) {
                     flashEnemy(e,tuneEffects.enemyHitFlashMs??180);
-                    const knockbackX=ex+faceDir*stageW*(kind==='thrust'?.05:kind==='bash'?.08:.11);
+                    const knockbackDirection = kind==='bash' ? (Math.sign(dx)||faceDir) : faceDir;
+                    const knockbackX=ex+knockbackDirection*stageW*(kind==='thrust'?.05:kind==='bash'?.08:.11);
                     if(e.dataset.boss==='1') {
                         const bossHalf=(e.offsetWidth||80)*.5;
                         e.dataset.x=Math.max(24-bossHalf,Math.min(heroExitX()-20-bossHalf,knockbackX));
                     } else e.dataset.x=Math.max(0,Math.min(worldW-30,knockbackX));
                     e.style.left=e.dataset.x+'px';
                 }
-                floatText(kind==='thrust'?'槍刺！':kind==='bash'?'盾擊！':'聖光！',ex,32);
+                floatText(bossSkillContext?bossSkillContext.name+'！':(kind==='thrust'?'槍刺！':kind==='bash'?'盾擊！':'聖光！'),ex,32);
+                if(bossSkillContext && hits===0) {
+                    const shake=bossSkillContext.cameraShake;
+                    if(shake && shake.enabled===true) shakeBossCamera(shake.durationMs,shake.intensity);
+                }
                 hits++;
                 combo++;
                 lastHit=performance.now();
@@ -3635,6 +3792,7 @@
                     // Lock the enemy immediately, briefly show the hit reaction, then leave the corpse.
                     if(e.dataset.chapter3Tentacle==='1')chapter3TentacleAudio.removeTentacle(e);
                     e.classList.add('dead');
+                    grantBossSkillReward(e);
                     if(es) {
                         es.src=enemySpritePath(e.dataset.spriteType||type,'hit');
                         e._deathPoseTimer=setTimeout(()=>{
@@ -3649,6 +3807,7 @@
             }
         });
         if(hits) {
+            if(attackComboPlan.track){commitAttackCombo(attackComboPlan,attackStartedAt);if(attackComboPlan.finisher)floatText('連招終結！',x,62);}
             $('hit').textContent=combo+' HIT'+(combo>1?'!':'');
             $('hit').classList.add('show');
             setTimeout(()=>$('hit').classList.remove('show'),tuneEffects.hitCounterMs??600)
@@ -3754,6 +3913,7 @@
                     // Lock the enemy immediately, briefly show the hit reaction, then leave the corpse.
                     if(e.dataset.chapter3Tentacle==='1')chapter3TentacleAudio.removeTentacle(e);
                     e.classList.add('dead');
+                    grantBossSkillReward(e);
                     if(es) {
                         es.src=enemySpritePath(e.dataset.spriteType||type,'hit');
                         e._deathPoseTimer=setTimeout(()=>{
@@ -3807,6 +3967,7 @@
         world.classList.toggle('chapter2-world', !!(levelConfigs[level-1] && levelConfigs[level-1].chapter===2));
         world.classList.toggle('chapter3-world', !!(levelConfigs[level-1] && levelConfigs[level-1].chapter===3 && !levelConfigs[level-1].elevator));
         levelKills=0;
+        attackComboStep=0;attackComboLastAt=0;attackComboMask=0;enemySquadAttackLockUntil=0;
         spawnedThisLevel=0;
         bossSpawnedThisLevel=false;
         spawnTimer=0;
@@ -3953,8 +4114,17 @@
                 heroActionSprite=ultimateSpriteFiles[skillFrame];
                 setUltimateFrame(skillFrame)
             }
+            else if(bossSkillAnimation&&t<heroActionUntil) {
+                const frame=Math.min(bossSkillAnimation.frames.length-1,Math.floor(Math.max(0,t-bossSkillAnimation.startedAt)/bossSkillAnimation.frameDuration));
+                applyBossSkillFrameVisual(frame);
+                setHeroSprite(bossSkillAnimation.frames[frame]);
+            }
             else if(t<heroActionUntil) {
                 setHeroSprite(heroActionSprite)
+            } else if(bossSkillAnimation) {
+                bossSkillAnimation=null;
+                clearBossSkillFrameVisual();
+                hero.classList.remove('boss-skill-cast');
             }
             else if(jumpT>0) {
                 setHeroSprite('images/hero/hero_jump.webp')
@@ -4081,7 +4251,9 @@
                         if(spiderHoldNormalPoseBeforeFinalHit2(e)) spiderPose(e,'normal');
                         else if(es && /_walk[1-8]\.webp(?:$|\?)/.test(es.getAttribute('src')||'')) es.src=enemySpritePath(e.dataset.spriteType||type,'idle');
                     }
-                    if(t-lastAtk>cool) {
+                    const isRegularSquadMember=e.dataset.boss!=='1'&&!isChapter1Boss(e)&&!isSpiderBoss(e)&&!isChapter3Boss(e);
+                    if(t-lastAtk>cool&&(!isRegularSquadMember||t>=enemySquadAttackLockUntil)) {
+                        if(isRegularSquadMember)enemySquadAttackLockUntil=t+520;
                         e.dataset.lastAttack=String(t);
                         e.dataset.actionUntil=String(t+430);
                         const es=e.querySelector('.enemySprite');
@@ -4168,7 +4340,7 @@
                 } else if(chapter3BossMode&&spawnedBoss&&isChapter3Boss(spawnedBoss)) {
                     chapter3BossStartEncounter(spawnedBoss,performance.now());updateBossHealthBar(spawnedBoss);
                     if(bossHealthPanel)bossHealthPanel.hidden=false;
-                } else if(level===8 && spawnedBoss && spawnedBoss.dataset.spriteType==='chapter2_boss_2') {
+                } else if(level===8 && spawnedBoss && ['chapter2_boss_1','chapter2_boss_2'].includes(spawnedBoss.dataset.spriteType)) {
                     updateBossHealthBar(spawnedBoss);
                     if(bossHealthPanel)bossHealthPanel.hidden=false;
                 }
@@ -4284,7 +4456,7 @@
         else if(kind==='tutorial') {
             heading.textContent='聖騎士戰鬥教學';
             card.classList.add('tutorial-card');
-            body.innerHTML='<div class="tutorial-controls"><div class="tutorial-control"><b>← / →</b><span>左右移動／控制面向</span></div><div class="tutorial-control"><b>↑</b><span>跳躍（可躲攻擊）</span></div><div class="tutorial-control"><b>Z</b><span>槍刺・Spear Thrust</span></div><div class="tutorial-control"><b>X</b><span>盾擊・Shield Bash</span></div><div class="tutorial-control"><b>C</b><span>特殊技能（消耗 30 能量）</span></div><div class="tutorial-control"><b>Ⅱ / ▶</b><span>暫停 / 繼續</span></div></div><p class="tutorial-note">目標：通過 14 關，收集最多 6 件王子線索。亦可使用畫面上的觸控按鈕。</p>'
+            body.innerHTML='<div class="tutorial-controls"><div class="tutorial-control"><b>← / →</b><span>左右移動／控制面向</span></div><div class="tutorial-control"><b>↑</b><span>跳躍（可躲攻擊）</span></div><div class="tutorial-control"><b>Z</b><span>槍刺・Spear Thrust</span></div><div class="tutorial-control"><b>X</b><span>盾擊・Shield Bash</span></div><div class="tutorial-control"><b>C</b><span>施放已裝備的 Boss 專屬技能（獨立冷卻，不消耗 MP）</span></div><div class="tutorial-control"><b>Ⅱ / ▶</b><span>暫停 / 繼續</span></div></div><p class="tutorial-note">目標：通過 14 關，收集最多 6 件王子線索。亦可使用畫面上的觸控按鈕。</p>'
         }
         else {
             heading.textContent='排行榜';
@@ -4300,6 +4472,14 @@
         hero.classList.remove('walking','jump');
         hero.style.setProperty('bottom',activeGroundBottom(),'important');
     }
+    function activateBossSkill(){
+        if(!running||paused||ultimateActive||chapter3BossPlayerLocked()||document.body.classList.contains('spider-apocalypse')||attackCd>0||knockbackUntilLanding||performance.now()<attackMoveLockUntil)return;
+        const skill=window.BossSkillSystem?.consumeEquippedSkill?.();
+        if(!skill){floatText('請先到技能收藏裝備 Boss 技能',x,40);return;}
+        pendingBossSkillContext=skill;
+        window.BossSkillSystem.playCastEffect(skill.id,stage);
+        try{attack('special');}finally{pendingBossSkillContext=null;}
+    }
     function action(a) {
         if(chapter3BossPlayerLocked()){keys.left=false;keys.right=false;return;}
         if(document.body.classList.contains('spider-apocalypse')){keys.left=false;keys.right=false;return;}
@@ -4308,8 +4488,8 @@
             keys[a]=true;
             return
         }
-        if(a==='ultimate') {
-            ultimate();
+        if(a==='boss-skill') {
+            activateBossSkill();
             return
         }
         if(a==='jump') {
@@ -4328,6 +4508,26 @@
             keys[a]=false
         }))
     });
+    // Test-only controls. This API is not exposed by the public main-game entry.
+    if (window.GAME_SKILL_TEST_MODE === true) {
+        window.PRINCE_GAME_TEST_API = Object.freeze({
+            getPlayerHP: () => hp,
+            setPlayerHP(value) {
+                hp = Math.max(1, Math.min(100, Math.round(Number(value) || 1)));
+                updateHud();
+                return hp;
+            },
+            getLevel: () => level,
+            setLevel(value) {
+                const next = Math.max(1, Math.min(levelConfigs.length || 15, Math.round(Number(value) || 1)));
+                if (running) startLevel(next, false);
+                else window.GAME_START_LEVEL = next;
+                return next;
+            },
+            resetPlayerHP() { hp = 100; updateHud(); return hp; }
+        });
+    }
+
     window.addEventListener('keydown',e=> {
         // While a clue is open, movement/combat keys are locked. Space advances one clue step;
         // Enter is an accessible alternative. Ignore key-repeat so holding Space cannot dismiss
@@ -4343,7 +4543,7 @@
             return;
         }
         if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key))e.preventDefault();
-        if(chapter3BossPlayerLocked()){keys.left=false;keys.right=false;if(['ArrowLeft','ArrowRight','ArrowUp',' ','z','x','q','Z','X','Q'].includes(e.key))e.preventDefault();return;}
+        if(chapter3BossPlayerLocked()){keys.left=false;keys.right=false;if(['ArrowLeft','ArrowRight','ArrowUp',' ','z','x','c','Z','X','C'].includes(e.key))e.preventDefault();return;}
         if(document.body.classList.contains('spider-apocalypse')){keys.left=false;keys.right=false;return;}
         if((ultimateActive||performance.now()<attackMoveLockUntil)&&['ArrowLeft','ArrowRight','ArrowUp'].includes(e.key)){keys.left=false;keys.right=false;e.preventDefault();return;}
         if(e.key==='ArrowLeft')keys.left=true;
@@ -4351,7 +4551,7 @@
         if(e.key==='ArrowUp'&&!e.repeat) requestJump();
         if(e.key.toLowerCase()==='z')attack('thrust');
         if(e.key.toLowerCase()==='x')attack('bash');
-        if(e.key.toLowerCase()==='q')ultimate()
+        if(e.key.toLowerCase()==='c'&&!e.repeat)activateBossSkill()
     });
     window.addEventListener('keyup',e=> {
         if(e.key==='ArrowLeft')keys.left=false;
@@ -4371,7 +4571,8 @@
                     savedAt: new Date().toISOString()
                 }));
             } catch (error) { console.warn('Unable to save Chapter 4 handoff state:', error); }
-            window.location.href='chapter4_start.html?stage=chapter4_stage1&campaign=1';
+            const skillTestQuery=window.GAME_SKILL_TEST_MODE===true?'&skillTest=1':'';
+            window.location.href=`chapter4_start.html?stage=chapter4_stage1&campaign=1${skillTestQuery}`;
             return;
         }
         if(running&&paused) {

@@ -1,0 +1,966 @@
+{
+  "chapter1_enemy_1": [
+    {
+      "pose": "attack",
+      "src": "images/chapter1/enemies/1/chapter1_enemy_1_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter1/enemies/1/chapter1_enemy_1_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter1/enemies/1/chapter1_enemy_1_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter1/enemies/1/chapter1_enemy_1_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter1/enemies/1/chapter1_enemy_1_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter1/enemies/1/chapter1_enemy_1_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter1/enemies/1/chapter1_enemy_1_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter1/enemies/1/chapter1_enemy_1_walk4.webp"
+    }
+  ],
+  "chapter1_enemy_2": [
+    {
+      "pose": "attack",
+      "src": "images/chapter1/enemies/2/chapter1_enemy_2_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter1/enemies/2/chapter1_enemy_2_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter1/enemies/2/chapter1_enemy_2_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter1/enemies/2/chapter1_enemy_2_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter1/enemies/2/chapter1_enemy_2_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter1/enemies/2/chapter1_enemy_2_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter1/enemies/2/chapter1_enemy_2_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter1/enemies/2/chapter1_enemy_2_walk4.webp"
+    }
+  ],
+  "chapter1_enemy_3": [
+    {
+      "pose": "attack",
+      "src": "images/chapter1/enemies/3/chapter1_enemy_3_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter1/enemies/3/chapter1_enemy_3_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter1/enemies/3/chapter1_enemy_3_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter1/enemies/3/chapter1_enemy_3_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter1/enemies/3/chapter1_enemy_3_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter1/enemies/3/chapter1_enemy_3_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter1/enemies/3/chapter1_enemy_3_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter1/enemies/3/chapter1_enemy_3_walk4.webp"
+    }
+  ],
+  "chapter1_enemy_4": [
+    {
+      "pose": "attack",
+      "src": "images/chapter1/enemies/4/chapter1_enemy_4_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter1/enemies/4/chapter1_enemy_4_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter1/enemies/4/chapter1_enemy_4_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter1/enemies/4/chapter1_enemy_4_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter1/enemies/4/chapter1_enemy_4_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter1/enemies/4/chapter1_enemy_4_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter1/enemies/4/chapter1_enemy_4_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter1/enemies/4/chapter1_enemy_4_walk4.webp"
+    }
+  ],
+  "chapter1_enemy_5": [
+    {
+      "pose": "attack",
+      "src": "images/chapter1/enemies/5/chapter1_enemy_5_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter1/enemies/5/chapter1_enemy_5_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter1/enemies/5/chapter1_enemy_5_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter1/enemies/5/chapter1_enemy_5_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter1/enemies/5/chapter1_enemy_5_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter1/enemies/5/chapter1_enemy_5_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter1/enemies/5/chapter1_enemy_5_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter1/enemies/5/chapter1_enemy_5_walk4.webp"
+    }
+  ],
+  "chapter1_boss_1": [
+    {
+      "pose": "attack",
+      "src": "images/chapter1/boss/chapter1_boss_1_attack.webp"
+    },
+    {
+      "pose": "attack_skin_1",
+      "src": "images/chapter1/boss/chapter1_boss_1_attack_skin 1.webp"
+    },
+    {
+      "pose": "attack_skin2",
+      "src": "images/chapter1/boss/chapter1_boss_1_attack_skin2.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter1/boss/chapter1_boss_1_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter1/boss/chapter1_boss_1_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter1/boss/chapter1_boss_1_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter1/boss/chapter1_boss_1_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter1/boss/chapter1_boss_1_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter1/boss/chapter1_boss_1_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter1/boss/chapter1_boss_1_walk4.webp"
+    }
+  ],
+  "chapter2_enemy_1": [
+    {
+      "pose": "attack",
+      "src": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter2/enemies/chapter2_enemy_1/chapter2_enemy_1_walk4.webp"
+    }
+  ],
+  "chapter2_enemy_2": [
+    {
+      "pose": "attack",
+      "src": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter2/enemies/chapter2_enemy_2/chapter2_enemy_2_walk4.webp"
+    }
+  ],
+  "chapter2_enemy_3": [
+    {
+      "pose": "attack",
+      "src": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter2/enemies/chapter2_enemy_3/chapter2_enemy_3_walk4.webp"
+    }
+  ],
+  "chapter2_enemy_4": [
+    {
+      "pose": "attack",
+      "src": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter2/enemies/chapter2_enemy_4/chapter2_enemy_4_walk4.webp"
+    }
+  ],
+  "chapter2_enemy_5": [
+    {
+      "pose": "attack",
+      "src": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter2/enemies/chapter2_enemy_5/chapter2_enemy_5_walk4.webp"
+    }
+  ],
+  "chapter2_enemy_6": [
+    {
+      "pose": "attack",
+      "src": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter2/enemies/chapter2_enemy_6/chapter2_enemy_6_walk4.webp"
+    }
+  ],
+  "chapter2_enemy_7": [
+    {
+      "pose": "attack",
+      "src": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter2/enemies/chapter2_enemy_7/chapter2_enemy_7_walk4.webp"
+    }
+  ],
+  "chapter2_boss_1": [
+    {
+      "pose": "attack",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk4.webp"
+    },
+    {
+      "pose": "walk5",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk5.webp"
+    },
+    {
+      "pose": "walk6",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk6.webp"
+    },
+    {
+      "pose": "walk7",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk7.webp"
+    },
+    {
+      "pose": "walk8",
+      "src": "images/chapter2/enemies/chapter2_boss_1/chapter2_boss_1_walk8.webp"
+    }
+  ],
+  "chapter2_boss_2": [
+    {
+      "pose": "attack",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_hit.webp"
+    },
+    {
+      "pose": "hit2",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_hit2.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_normal.webp"
+    },
+    {
+      "pose": "runway1",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_runway1.webp"
+    },
+    {
+      "pose": "runway2",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_runway2.webp"
+    },
+    {
+      "pose": "runway3",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_runway3.webp"
+    },
+    {
+      "pose": "runway4",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_runway4.webp"
+    },
+    {
+      "pose": "skin1",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_skin1.webp"
+    },
+    {
+      "pose": "skin2",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_skin2.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk4.webp"
+    }
+  ],
+  "chapter2_boss_2_minion": [
+    {
+      "pose": "attack",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter2/enemies/chapter2_boss_2/chapter2_boss_2_walk4.webp"
+    }
+  ],
+  "chapter3_enemy_1": [
+    {
+      "pose": "attack",
+      "src": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter3/enemies/chapter3_enemy_1/chapter3_enemy_1_walk4.webp"
+    }
+  ],
+  "chapter3_enemy_2": [
+    {
+      "pose": "attack",
+      "src": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter3/enemies/chapter3_enemy_2/chapter3_enemy_2_walk4.webp"
+    }
+  ],
+  "chapter3_enemy_3": [
+    {
+      "pose": "attack",
+      "src": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter3/enemies/chapter3_enemy_3/chapter3_enemy_3_walk4.webp"
+    }
+  ],
+  "chapter3_enemy_4": [
+    {
+      "pose": "attack",
+      "src": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter3/enemies/chapter3_enemy_4/chapter3_enemy_4_walk4.webp"
+    }
+  ],
+  "chapter3_enemy_5": [
+    {
+      "pose": "attack",
+      "src": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter3/enemies/chapter3_enemy_5/chapter3_enemy_5_walk4.webp"
+    }
+  ],
+  "chapter3_enemy_6": [
+    {
+      "pose": "attack",
+      "src": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter3/enemies/chapter3_enemy_6/chapter3_enemy_6_walk4.webp"
+    }
+  ],
+  "chapter3_enemy_7": [
+    {
+      "pose": "attack",
+      "src": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter3/enemies/chapter3_enemy_7/chapter3_enemy_6_walk4.webp"
+    }
+  ],
+  "chapter3_enemy_8": [
+    {
+      "pose": "attack",
+      "src": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_idle.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_normal.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter3/enemies/chapter3_enemy_8/chapter3_enemy_6_walk4.webp"
+    }
+  ],
+  "chapter3_boss_1": [
+    {
+      "pose": "attack",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_attack.webp"
+    },
+    {
+      "pose": "hit",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_hit.webp"
+    },
+    {
+      "pose": "idle",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_idle.webp"
+    },
+    {
+      "pose": "jump1",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_jump1.webp"
+    },
+    {
+      "pose": "jump2",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_jump2.webp"
+    },
+    {
+      "pose": "jump3",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_jump3.webp"
+    },
+    {
+      "pose": "normal",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_normal.webp"
+    },
+    {
+      "pose": "skill1",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skill1.webp"
+    },
+    {
+      "pose": "skill2",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skill2.webp"
+    },
+    {
+      "pose": "skill3",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skill3.webp"
+    },
+    {
+      "pose": "skill4",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_skill4.webp"
+    },
+    {
+      "pose": "walk1",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk1.webp"
+    },
+    {
+      "pose": "walk2",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk2.webp"
+    },
+    {
+      "pose": "walk3",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk3.webp"
+    },
+    {
+      "pose": "walk4",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk4.webp"
+    },
+    {
+      "pose": "walk5",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk5.webp"
+    },
+    {
+      "pose": "walk6",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk6.webp"
+    },
+    {
+      "pose": "walk7",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk7.webp"
+    },
+    {
+      "pose": "walk8",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_walk8.webp"
+    }
+  ],
+  "chapter3_boss_1_tentacle": [
+    {
+      "pose": "other_1png",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_other_1png.webp"
+    },
+    {
+      "pose": "other_2",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_other_2.webp"
+    },
+    {
+      "pose": "other_3",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_other_3.webp"
+    },
+    {
+      "pose": "other_4",
+      "src": "images/chapter3/enemies/chapter3_boss/chapter3_boss_1_other_4.webp"
+    }
+  ]
+}

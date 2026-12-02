@@ -14,6 +14,10 @@ const sprites = {
   thrust: asset('hero/hero_thrust.webp'), bash: asset('hero/hero_bash.webp'),
   enemy: asset('chapter1/enemies/1/chapter1_enemy_1_normal.webp')
 };
+const specialStandFrames = [1, 2, 3, 4, 5, 6, 7].map(n => asset(`hero/hero_big_skill/skin/${n}.webp`));
+const SPECIAL_STAND_DURATION_MS = 1180, SPECIAL_STAND_IMPACT_MS = 625;
+const SPECIAL_STAND_FRAME_STARTS = [0, 150, 305, 460, 620, 790, 965];
+const SPECIAL_STAND_FRAME_SCALES = [1.70, 1.82, 1.96, 2.10, 2.24, 2.38, 2.52];
 
 // 每塊平台的碰撞資料獨立於背景圖；青藍色細線會一直顯示，方便核對實際碰撞位置。
 const platforms = [
@@ -38,6 +42,7 @@ const hero = {
   ground: true, platform: 'P1', face: 1,
   dash: 0, dashCooldown: 0, airDashUsed: false, airDashActive: false, airDashHitDone: false,
   attack: 0, bashAnim: 0, specialAnim: 0, specialEffect: 0, walkT: 0,
+  specialHitDone: true, specialFacing: 1,
   hp: 100, mp: 65, gems: 3
 };
 
@@ -107,6 +112,67 @@ function drawImageFit(image, x, y, w, h, flip = false, alpha = 1) {
   }
   ctx.restore();
 }
+function drawSpecialStandEffect() {
+  if (hero.specialAnim <= 0) return;
+  const elapsed = SPECIAL_STAND_DURATION_MS - hero.specialAnim;
+  if (elapsed < 0 || elapsed >= SPECIAL_STAND_DURATION_MS) return;
+  let frameIndex = 0;
+  for (let i = 1; i < SPECIAL_STAND_FRAME_STARTS.length; i++) {
+    if (elapsed >= SPECIAL_STAND_FRAME_STARTS[i]) frameIndex = i;
+    else break;
+  }
+  const start = SPECIAL_STAND_FRAME_STARTS[frameIndex];
+  const end = frameIndex === 6 ? SPECIAL_STAND_DURATION_MS : SPECIAL_STAND_FRAME_STARTS[frameIndex + 1];
+  const t = clamp((elapsed - start) / Math.max(1, end - start), 0, 1);
+  const blend = clamp(t * 1.75, 0, 1), ease = blend * blend * (3 - 2 * blend);
+  const scaleA = SPECIAL_STAND_FRAME_SCALES[Math.max(0, frameIndex - 1)];
+  const scaleB = SPECIAL_STAND_FRAME_SCALES[frameIndex];
+  const scale = frameIndex === 0 ? scaleB : scaleA + (scaleB - scaleA) * ease;
+  const face = hero.specialFacing < 0 ? -1 : 1;
+  const progress = clamp((elapsed - 230) / 690, 0, 1);
+  const h = hero.h * scale, w = h * 512 / 460;
+  const lunge = hero.w * (.10 + progress * 1.45);
+  const cx = hero.x + hero.w / 2 + face * (-hero.w * .62 + lunge);
+  const y = hero.y + hero.h - h - hero.h * (.08 + .10 * clamp(elapsed / 460, 0, 1));
+  const frame = specialStandFrames[frameIndex];
+  const previous = specialStandFrames[Math.max(0, frameIndex - 1)];
+  const alpha = clamp(elapsed / 105, 0, 1);
+  for (let trail = 2; trail >= 1; trail--) {
+    ctx.save();
+    ctx.filter = trail === 2 ? 'hue-rotate(238deg) saturate(1.45) brightness(.78)' : 'hue-rotate(18deg) saturate(1.25) brightness(1.08)';
+    ctx.shadowColor = trail === 2 ? '#b88cff' : '#ffd56a'; ctx.shadowBlur = 24 + trail * 7;
+    const tw = w * (1 - trail * .055), th = h * (1 - trail * .055);
+    drawImageFit(frame, cx - tw / 2 - face * w * .105 * trail, y + trail * 7, tw, th, face < 0, alpha * (trail === 1 ? .21 : .12));
+    ctx.restore();
+  }
+  if (frameIndex > 0 && blend < 1) {
+    const oldH = hero.h * scaleA, oldW = oldH * 512 / 460;
+    const oldX = hero.x + hero.w / 2 + face * (-hero.w * .62 + Math.max(0, lunge - hero.w * .075)) - oldW / 2;
+    ctx.save(); ctx.shadowColor = '#c79aff'; ctx.shadowBlur = 20;
+    drawImageFit(previous, oldX, hero.y + hero.h - oldH - hero.h * .16, oldW, oldH, face < 0, alpha * (1 - blend) * .48);
+    ctx.restore();
+  }
+  ctx.save(); ctx.shadowColor = '#ffd95e'; ctx.shadowBlur = 30; ctx.filter = 'brightness(1.12) saturate(1.22)';
+  drawImageFit(frame, cx - w / 2, y, w, h, face < 0, alpha * (frameIndex === 0 ? 1 : .58 + blend * .42));
+  ctx.restore();
+  if (elapsed > 250 && elapsed < 980) {
+    ctx.save(); ctx.globalAlpha = .48; ctx.strokeStyle = '#fff0a0'; ctx.lineWidth = 2.2; ctx.shadowColor = '#f2bfff'; ctx.shadowBlur = 12;
+    const lx = hero.x + hero.w / 2 + face * hero.w * (1.1 + progress * 1.2), ly = hero.y + hero.h * .48;
+    for (let i = 0; i < 12; i++) {
+      const angle = i / 12 * Math.PI * 2 + elapsed * .0045;
+      const r1 = hero.w * (.48 + (i % 3) * .08), r2 = r1 + hero.w * (.38 + (i % 4) * .11);
+      ctx.beginPath(); ctx.moveTo(lx + Math.cos(angle) * r1, ly + Math.sin(angle) * r1); ctx.lineTo(lx + Math.cos(angle) * r2, ly + Math.sin(angle) * r2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  if (elapsed >= SPECIAL_STAND_IMPACT_MS) {
+    const p = clamp((elapsed - SPECIAL_STAND_IMPACT_MS) / (SPECIAL_STAND_DURATION_MS - SPECIAL_STAND_IMPACT_MS), 0, 1);
+    ctx.save(); ctx.globalAlpha = (1 - p) * .82; ctx.strokeStyle = '#fff3b2'; ctx.lineWidth = 8 - p * 5; ctx.shadowColor = '#f5b9ff'; ctx.shadowBlur = 24;
+    ctx.beginPath(); ctx.arc(hero.x + hero.w / 2 + face * hero.w * 1.45, hero.y + hero.h * .70, hero.w * (.28 + p * 1.55), 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+}
+
 function enemyOnSamePlatform() {
   return dummy.hp > 0 && hero.ground && hero.platform === dummy.platformId;
 }
@@ -155,14 +221,14 @@ function startAirShieldDash() {
   setStatus('空中盾擊 Dash');
 }
 function specialAttack() {
-  if (paused || specialCooldown > 0 || hero.dash > 0) return;
+  if (paused || specialCooldown > 0 || hero.dash > 0 || hero.specialAnim > 0) return;
   unlockAudio();
   if (hero.mp < 30) { setStatus('能量不足'); return; }
-  hero.mp -= 30; specialCooldown = 1200; hero.specialAnim = 540; hero.specialEffect = 360;
-  // 沿用舊遊戲特殊技的 30 MP 消耗；只攻擊角色面向方向，不畫出長條攻擊 Bar。
-  const hit = damageEnemy(sideHitbox(190, 138), '聖光技能', 3);
-  setStatus(hit ? '聖光命中！' : '聖光爆發');
-  updateHud();
+  const now = performance.now();
+  hero.mp -= 30; specialCooldown = 1200; hero.specialAnim = SPECIAL_STAND_DURATION_MS; hero.specialEffect = 0;
+  hero.specialHitDone = false;
+  hero.specialFacing = hero.face < 0 ? -1 : 1; hero.vx = 0; keys.clear();
+  setStatus('替身・女神顯現'); updateHud();
 }
 function updateEnemy(dt, scale) {
   if (dummy.hp <= 0) return;
@@ -183,6 +249,14 @@ function update(dt) {
   attackCooldown = Math.max(0, attackCooldown - dt);
   bashCooldown = Math.max(0, bashCooldown - dt);
   specialCooldown = Math.max(0, specialCooldown - dt);
+  const specialElapsed = SPECIAL_STAND_DURATION_MS - hero.specialAnim;
+  if (hero.specialAnim > 0 && !hero.specialHitDone && specialElapsed >= SPECIAL_STAND_IMPACT_MS) {
+    hero.specialHitDone = true;
+    const reach = 190, height = 138, face = hero.specialFacing < 0 ? -1 : 1;
+    const box = { x: face > 0 ? hero.x + hero.w - 8 : hero.x - reach + 8, y: hero.y + (hero.h - height) * .5, w: reach, h: height };
+    const hit = damageEnemy(box, '替身連擊', 3);
+    if (!hit) setStatus('替身・女神顯現');
+  }
   hero.attack = Math.max(0, hero.attack - dt);
   hero.bashAnim = Math.max(0, hero.bashAnim - dt);
   hero.specialAnim = Math.max(0, hero.specialAnim - dt);
@@ -282,9 +356,9 @@ function render() {
     ctx.fillStyle = '#e75e68'; ctx.fillRect(dummy.x, dummy.y - 13, dummy.w * (dummy.hp / dummy.maxHp), 5);
   }
 
+  if (hero.specialAnim > 0) drawSpecialStandEffect();
   let sprite = sprites.stand;
-  if (hero.specialAnim > 0) sprite = sprites.bash;
-  else if (hero.bashAnim > 0) sprite = sprites.bash;
+  if (hero.bashAnim > 0) sprite = sprites.bash;
   else if (hero.attack > 0) sprite = sprites.thrust;
   else if (!hero.ground) sprite = sprites.jump;
   else if (Math.abs(hero.vx) > 0.5) sprite = (Math.floor(hero.walkT / 100) % 2) ? sprites.walk1 : sprites.walk2;

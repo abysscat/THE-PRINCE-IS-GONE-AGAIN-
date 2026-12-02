@@ -4,8 +4,9 @@
   z-index: 39;
   left: 50%;
   /* 放到使用者標示的下方中央地面區，不再遮住 Boss、角色及可攻擊範圍。 */
-  bottom: clamp(7px, 1.2%, 12px);
-  width: min(52%, 660px);
+  top: auto;
+  bottom: clamp(78px, 10vh, 94px);
+  width: min(56%, 700px);
   box-sizing: border-box;
   transform: translateX(-50%);
   padding: 6px 9px 7px;
@@ -30,6 +31,21 @@
 }
 .boss-health-heading strong {
   color: #ffe3b1;
+}
+.boss-health-heading span {
+  flex: 0 0 auto;
+  min-width: 54px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 227, 177, .78);
+  border-radius: 7px;
+  background: rgba(8, 17, 31, .92);
+  color: #fff;
+  font-size: clamp(12px, 1.25vw, 16px);
+  font-weight: 1000;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 3px #000;
 }
 .boss-health-track {
   height: clamp(9px, 1.1vw, 14px);
@@ -60,24 +76,25 @@
   animation: none !important;
 }
 .stage.boss-camera-shake #world {
-  animation: bossCameraShake 280ms linear;
+  animation: bossCameraShake var(--boss-shake-duration, 280ms) linear;
 }
 @keyframes bossCameraShake {
   0%, 100% { translate: 0 0; }
-  12% { translate: -8px 1px; }
-  24% { translate: 7px -2px; }
-  36% { translate: -6px 2px; }
-  48% { translate: 6px 0; }
-  60% { translate: -4px -1px; }
-  72% { translate: 3px 1px; }
-  84% { translate: -2px 0; }
+  12% { translate: var(--boss-shake-negative, -8px) 1px; }
+  24% { translate: var(--boss-shake-intensity, 8px) -2px; }
+  36% { translate: var(--boss-shake-negative-75, -6px) 2px; }
+  48% { translate: var(--boss-shake-75, 6px) 0; }
+  60% { translate: var(--boss-shake-negative-50, -4px) -1px; }
+  72% { translate: var(--boss-shake-375, 3px) 1px; }
+  84% { translate: var(--boss-shake-negative-25, -2px) 0; }
 }
 @media (max-width: 620px) {
   .boss-health-panel {
-    width: min(78%, 440px);
+    width: min(78%, 480px);
     padding: 5px 7px 6px;
     border-radius: 8px;
-    bottom: max(7px, env(safe-area-inset-bottom));
+    top: auto;
+    bottom: clamp(72px, 12vh, 88px);
   }
   .boss-health-heading { margin-bottom: 3px; font-size: clamp(10px, 2.5vw, 12px); }
   .boss-health-track { height: clamp(8px, 2.2vw, 11px); }
@@ -149,5 +166,13 @@
   0%, 100% { translate: 0 0; }
   20% { translate: -3px 1px; }
   45% { translate: 3px -1px; }
-  70% { translate: -2px 0; }
+  70% { translate: var(--boss-shake-negative-25, -2px) 0; }
 }
+
+/* Unified boss HP placement: all campaign bosses stay at the lower center. */
+.stage .boss-health-panel{top:auto!important;bottom:clamp(78px,10vh,94px)!important}
+@media(max-width:620px){.stage .boss-health-panel{bottom:clamp(72px,12vh,88px)!important}}
+
+/* Unified Boss HP position: match Chapter 4 platform test reference (bottom edge). */
+.stage .boss-health-panel{top:auto!important;bottom:clamp(7px,1.2%,12px)!important}
+@media(max-width:620px){.stage .boss-health-panel{bottom:clamp(7px,1.2%,12px)!important}}

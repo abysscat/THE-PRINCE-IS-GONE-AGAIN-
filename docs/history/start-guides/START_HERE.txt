@@ -1,0 +1,22 @@
+﻿PRINCE GAME - BOSS SKILL EDITOR INTEGRATED BUILD
+
+HOW TO OPEN
+1. Extract this entire ZIP to a new folder. Do not run files from inside the ZIP preview.
+2. Open the extracted folder, then open new_game.
+3. Double-click OPEN_BOSS_SKILL_EDITOR.bat to open the skill editor.
+4. Double-click OPEN_ALL_SKILLS_TEST.bat to open the all-skills game test.
+
+The launchers use a small local web server built into Windows PowerShell. It listens only on 127.0.0.1 and does not require Python or administrator privileges. If the default port is busy, it automatically tries the next port. Keep the server console window open while using the page. Close that console window when finished.
+
+FILES
+- boss_skill_editor.html: Boss skill editor
+- js/boss-skill-config.json: game skill configuration
+- index_skill_test.html: test game with all five skills unlocked
+- index.html: normal game entry
+
+The editor loads the game JSON automatically when started with the launcher. You can edit frames, then export/save boss-skill-config.json and replace the file in new_game/js.
+
+If the editor is opened by double-clicking the HTML directly, the browser may block automatic JSON fetch. In that case use the Import JSON button and select new_game/js/boss-skill-config.json.
+
+IMPORTANT
+The skill editor parameters are separate, but hero_big_skill3, hero_big_skill4 and hero_big_skill5 currently contain identical placeholder frame images. The editor can tune their parameters independently; it cannot make identical source images into different animations.

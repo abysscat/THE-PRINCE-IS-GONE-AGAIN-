@@ -1,0 +1,14 @@
+PNG → WebP 無損轉換版本
+
+基礎版本：The_Prince_Is_Gone_Again_20261101_Ultimate_Restored_60Percent_Fix.zip
+轉換數量：350 張遊戲圖片
+轉換格式：WebP lossless（無損，保留透明像素）
+驗證：逐張比較解碼後 RGBA 原始像素資料及尺寸，350 張全部完全一致。
+原圖備份：所有 PNG 均保留，沒有刪除。
+程式引用：主要遊戲 HTML、JS、CSS 已改為讀取 WebP；archive/legacy 保留原狀。
+音效：OGG、MP3 及 Base64 音效資料未修改。
+PNG 圖片原始總大小：77.63 MiB
+WebP 無損總大小：67.25 MiB
+圖片檔案節省：13.4%
+
+注意：PNG 原圖仍在 images 目錄作備份；遊戲執行時會讀取同路徑的 .webp 檔案。

@@ -2,8 +2,8 @@
 
 ## 本次修改
 
-- `chapter3_stage_1_BG_layer1.png` 依照一般關卡背景（例如 `chapter1_BG1.png`）的方式縮放：以舞台高度計算顯示尺寸、保留原圖比例，並放在可水平捲動的 `#world` 內。
-- `chapter3_stage_1_BG_layer2_loop.png` 作為獨立後景，與 Layer 1 使用相同的縮放比例，透過兩張垂直接續圖像循環向下捲動。
+- `chapter3_stage_1_BG_layer1.webp` 依照一般關卡背景（例如 `chapter1_BG1.webp`）的方式縮放：以舞台高度計算顯示尺寸、保留原圖比例，並放在可水平捲動的 `#world` 內。
+- `chapter3_stage_1_BG_layer2_loop.webp` 作為獨立後景，與 Layer 1 使用相同的縮放比例，透過兩張垂直接續圖像循環向下捲動。
 - Layer 2 捲動速度在 v2 現有速度上再提高 5 倍。怪物出現及波次中間等待時仍持續捲動；第 5 波清除後進入 `stopped` 階段才停止。
 - 鏡頭水平跟隨主角，並將短促鏡頭震動偏移疊加在相機位置上，避免 CSS animation 覆蓋水平鏡頭 transform。
 - Layer 1 的平台面大約位於素材高度 72.5% 處，玩家與敵人站立基準調整為距舞台底部 27.5%，角色原有顯示尺寸不變。

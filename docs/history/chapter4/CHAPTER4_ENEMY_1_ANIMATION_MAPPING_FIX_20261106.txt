@@ -1,0 +1,15 @@
+Chapter 4 Enemy 1 動作對應修正（2026-11-06）
+
+圖片名稱：
+- chapter4_enemy_1_normal.webp：待機
+- chapter4_enemy_1_idle.webp：死亡
+- chapter4_enemy_1_hit.webp：被擊中
+- chapter4_enemy_1_attack.webp：攻擊
+- chapter4_enemy_1_walk1.webp 至 walk4.webp：行走
+
+修正內容：
+1. Runtime 角色建立時，預設動作改為 normal（待機）。
+2. 沒有移動、受擊或攻擊時，使用 normal（待機）。
+3. HP 歸零後仍繪製敵人，並改用 idle（死亡）圖。
+4. hit、attack、walk1–4 路徑維持原樣。
+5. Stage Editor 的敵人圖示預覽原本已使用 normal，無需更改。

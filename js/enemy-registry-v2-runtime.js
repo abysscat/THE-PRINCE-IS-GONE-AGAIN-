@@ -8,6 +8,24 @@
   const DB_STORE = 'assets';
   let dbPromise;
   const objectUrls = new Map();
+  function mergeMissing(base, fallback) {
+    if (base == null) return fallback == null ? base : JSON.parse(JSON.stringify(fallback));
+    if (fallback == null) return base;
+    if (Array.isArray(base)) return base.length ? base : JSON.parse(JSON.stringify(fallback));
+    if (typeof base !== 'object' || typeof fallback !== 'object' || Array.isArray(fallback)) return base;
+    Object.entries(fallback).forEach(([key,value]) => {
+      if (base[key] == null) base[key] = JSON.parse(JSON.stringify(value));
+      else if (key === 'animations' && value && typeof value === 'object') {
+        base.animations = base.animations || {};
+        Object.entries(value).forEach(([action, fallbackAction]) => {
+          const current = base.animations[action];
+          if (!current || !Array.isArray(current.frames) || !current.frames.length || current.frames.some(frame => String(frame.path||frame.src||'').startsWith('asset://'))) base.animations[action] = JSON.parse(JSON.stringify(fallbackAction));
+          else base.animations[action] = mergeMissing(current, fallbackAction);
+        });
+      } else if (base[key] && value && typeof base[key] === 'object' && typeof value === 'object' && !Array.isArray(base[key]) && !Array.isArray(value)) base[key] = mergeMissing(base[key], value);
+    });
+    return base;
+  }
   function list() {
     const candidates=[];
     try {
@@ -16,7 +34,12 @@
     } catch (error) { console.warn('Enemy Registry V2 could not be read:', error); }
     candidates.push(window.PRINCE_ENEMY_REGISTRY_V2?.enemies,window.PRINCE_ENEMY_REGISTRY?.enemies,window.PRINCE_ENEMY_REGISTRY_SEED,window.PRINCE_BOSS_CONFIG?.bosses);
     const merged=new Map();
-    candidates.filter(Array.isArray).forEach(rows=>rows.forEach(record=>{if(record?.id&&!merged.has(record.id))merged.set(record.id,record);}));
+    candidates.filter(Array.isArray).forEach(rows=>rows.forEach(record=>{
+      if(!record?.id)return;
+      const existing=merged.get(record.id);
+      if(!existing)merged.set(record.id,JSON.parse(JSON.stringify(record)));
+      else merged.set(record.id,mergeMissing(existing,record));
+    }));
     return [...merged.values()];
   }
   function get(id) { return list().find(record => record.id === id) || null; }

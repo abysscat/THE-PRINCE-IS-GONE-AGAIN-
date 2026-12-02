@@ -5,7 +5,7 @@
 
 本次變更：
 1. 整合 normalized.zip 內第一章 enemy 1–5 與 Boss 的 normal / idle / attack / hit / walk1–walk4 圖片。
-2. 修正 Boss 行走影格檔名，統一為 chapter1_boss_1_walk1.png 至 walk4.png。
+2. 修正 Boss 行走影格檔名，統一為 chapter1_boss_1_walk1.webp 至 walk4.webp。
 3. 第一章敵人接近玩家時均循環播放四格行走動畫；受擊、攻擊時暫停切換行走影格。
 4. 調整一般敵人、重裝騎士及 Boss 的顯示容器比例；血條與名稱仍錨定在敵人容器上方，未更改戰鬥判定及敵人座標更新邏輯。
 5. 第二章檔案與第二章關卡設定沒有修改。

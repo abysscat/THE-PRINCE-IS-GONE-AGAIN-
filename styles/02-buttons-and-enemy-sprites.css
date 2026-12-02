@@ -114,3 +114,8 @@
 .secondary:hover {
   filter: brightness(1.12);
 }
+
+/* Unified Z/X/C action labels. */
+.gamebtn[data-act="thrust"],.gamebtn[data-act="bash"]{position:relative}
+.gamebtn[data-act="thrust"]::after,.gamebtn[data-act="bash"]::after{position:absolute;right:0;bottom:0;min-width:15px;height:15px;padding:0 2px;border-radius:5px;background:#17243b;color:#fff;font-size:10px;font-weight:900;line-height:15px;text-align:center;box-shadow:0 1px 3px #0008}
+.gamebtn[data-act="thrust"]::after{content:"Z"}.gamebtn[data-act="bash"]::after{content:"X"}

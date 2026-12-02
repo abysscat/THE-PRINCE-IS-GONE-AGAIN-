@@ -1,0 +1,1 @@
+Chapter 4 Stage 4 path audit: PASS\n21/21 platform image paths resolve. Boss normal/walk frames and all assigned skill assets resolve.\nBoss sprite resolver explicitly maps chapter4_boss_1 to the dedicated chapter4_boss_1_ asset set.\n

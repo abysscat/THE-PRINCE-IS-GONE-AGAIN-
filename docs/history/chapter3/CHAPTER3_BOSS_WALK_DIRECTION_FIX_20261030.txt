@@ -1,0 +1,6 @@
+Chapter 3 Boss Walk direction correction — 2026-10-30
+
+Based on Chapter3_Boss_33Percent_Walk_Lowered_8_Additional.zip.
+- Kept the initial intro/jump direction rule unchanged (scaleX(-1)).
+- Reversed only the 33% tentacle-clear return Walk1–Walk8 rule from scaleX(-1) to scaleX(1), removing the unintended horizontal mirror.
+- Kept the cumulative 13% lower positioning and all gameplay logic/assets unchanged.

@@ -1,0 +1,21 @@
+王子又不見了！｜V1.5 開啟方式
+
+本版本提供兩個入口，請按用途選擇：
+
+1. index.html
+   正式遊戲版。沒有 Enemy Editor 按鈕、面板及快捷鍵監聽。
+
+2. index_Enemy Editor.html
+   開發／調整版。按鍵盤上方數字列 2 或右側數字鍵盤 2，可開啟／關閉 ENEMY VISUAL EDITOR。
+
+兩個入口共用同一份 js/enemy-visual-config.js、同一套圖片、音效、關卡及戰鬥邏輯。兩個入口都載入共用 Enemy Visual Controller；只有 Editor 入口會載入編輯面板。請保持 images、audio、js、styles、docs 資料夾與兩個 HTML 檔案在同一層。
+
+Chapter 2 Enemy 6 行走影格修正
+- walk1–walk4 已各自補償圖片可見尺寸及底部透明留白。
+- 僅影響 chapter2_enemy_6 的四張 walk 圖；normal、idle、attack、hit 不變。
+- 不改敵人外框、碰撞、HP、AI、移動速度及攻擊判定。
+
+Enemy Editor 設定（V1.5）
+- 兩個入口都使用同一份 js/enemy-visual-config.js，因此正式設定會一致。
+- 「儲存本機草稿」只保存到目前瀏覽器；重新開啟編輯器後需按「載入本機草稿」，而且只影響 Editor 預覽。
+- 要正式同步兩個入口及其他電腦，請按「匯出設定 JS」，用匯出的檔案覆蓋 js/enemy-visual-config.js。之後兩個入口就會讀取同一份設定。

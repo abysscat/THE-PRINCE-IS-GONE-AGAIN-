@@ -95,6 +95,29 @@
     });
     return r;
   }
+  function mergeMissing(base, fallback) {
+    if (base == null) return clone(fallback);
+    if (fallback == null) return base;
+    if (Array.isArray(base)) return base.length ? base : clone(fallback);
+    if (typeof base !== 'object' || typeof fallback !== 'object' || Array.isArray(fallback)) return base;
+    Object.entries(fallback).forEach(([key,value]) => {
+      if (base[key] == null) base[key] = clone(value);
+      else if (key === 'animations' && value && typeof value === 'object') {
+        base.animations = base.animations || {};
+        Object.entries(value).forEach(([action, fallbackAction]) => {
+          const current = base.animations[action];
+          if (!current || !Array.isArray(current.frames) || !current.frames.length || current.frames.some(frame => String(frame.path||frame.src||'').startsWith('asset://'))) {
+            base.animations[action] = clone(fallbackAction);
+          } else {
+            base.animations[action] = mergeMissing(current, fallbackAction);
+          }
+        });
+      } else if (base[key] && value && typeof base[key] === 'object' && typeof value === 'object' && !Array.isArray(base[key]) && !Array.isArray(value)) {
+        base[key] = mergeMissing(base[key], value);
+      }
+    });
+    return base;
+  }
   function readRegistry() {
     const candidates=[];
     try {
@@ -103,7 +126,12 @@
     } catch (err) { console.warn('Enemy Registry local data could not be read:', err); }
     candidates.push(window.PRINCE_ENEMY_REGISTRY_V2?.enemies,window.PRINCE_ENEMY_REGISTRY?.enemies,window.PRINCE_ENEMY_REGISTRY_SEED,window.PRINCE_BOSS_CONFIG?.bosses);
     const merged=new Map();
-    candidates.filter(Array.isArray).forEach(rows=>rows.forEach(record=>{if(record?.id&&!merged.has(record.id))merged.set(record.id,normalizeRecord(record));}));
+    candidates.filter(Array.isArray).forEach(rows=>rows.forEach(record=>{
+      if(!record?.id)return;
+      const existing=merged.get(record.id);
+      if(!existing)merged.set(record.id,normalizeRecord(record));
+      else merged.set(record.id,normalizeRecord(mergeMissing(existing,record)));
+    }));
     return [...merged.values()];
   }
   function writeRegistry() {

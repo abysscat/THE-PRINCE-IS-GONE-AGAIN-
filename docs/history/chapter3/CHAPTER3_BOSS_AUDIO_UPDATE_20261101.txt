@@ -1,0 +1,26 @@
+第三章雷暴 Boss 音效整合更新（2026-11-01）
+
+修改檔案：
+- js/game.js
+
+使用既有音效（本次沒有重新編碼或替換素材）：
+- audio/chapter3_boss/lightning_04.ogg
+- audio/chapter3_boss/tentacle_attack_1.ogg
+- audio/chapter3_boss/tentacle_attack_2.ogg
+- audio/chapter3_boss/tentacle_charge_1.ogg
+- audio/chapter3_boss/tentacle_charge_2.ogg
+
+實作內容：
+- 第三章 Boss 場景背景隨機閃電出現時播放 lightning_04.ogg。
+- Boss 指定落雷及 Boss 階段隨機落雷播放 lightning_04.ogg。
+- 每條觸手生成時隨機排入一款 tentacle_attack 音效。
+- 觸手集氣及正式攻擊音效經由同一個 Audio 元素及序列佇列播放。
+- 觸手以唯一 ID 管理；死亡、強制清除、Boss 終結技及一般受擊死亡時清除該觸手的待播音效，並停止其正在播放的音效。
+- 佇列有 48 項上限，會優先清除已死亡觸手的待播項，避免無限累積。
+- 暫停時暫停觸手通道，繼續遊戲時恢復；重開關卡或離開 Boss 流程時清空狀態。
+- 閃電仍使用獨立音效通道，不改動其他 Boss 音效素材及路徑。
+
+檢查：
+- JavaScript 語法已通過 Node.js --check。
+- 五款 OGG 已確認為有效 Ogg Vorbis 音訊檔案。
+- 尚未在實際瀏覽器中完成遊戲操作及聽覺測試；需於瀏覽器確認音量、播放策略及遊戲實際事件節奏。
