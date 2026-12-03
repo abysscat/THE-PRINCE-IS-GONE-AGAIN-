@@ -23,4 +23,30 @@
       preventGesture(event);
     }
   }, { passive: false });
+
+
+  // Enter edge-to-edge gameplay after a real user tap. Fullscreen is requested
+  // synchronously from that gesture; unsupported browsers still use the CSS layout.
+  const stage = document.getElementById('stage');
+  const activateMobileGame = () => {
+    if (!stage || !window.matchMedia('(max-width: 900px)').matches) return;
+    document.body.classList.add('mobile-game-active');
+    const request = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    if (request && !document.fullscreenElement && !document.webkitFullscreenElement) {
+      try {
+        const result = request.call(stage);
+        if (result && typeof result.catch === 'function') result.catch(() => {});
+      } catch (_) { /* iOS Safari may not expose the Fullscreen API. */ }
+    }
+    if (screen.orientation && typeof screen.orientation.lock === 'function') {
+      try {
+        const result = screen.orientation.lock('landscape');
+        if (result && typeof result.catch === 'function') result.catch(() => {});
+      } catch (_) {}
+    }
+  };
+  ['start', 'titleStart'].forEach((id) => {
+    const button = document.getElementById(id);
+    if (button) button.addEventListener('click', activateMobileGame, { capture:true });
+  });
 })();
