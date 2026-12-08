@@ -667,3 +667,66 @@ body.index-page {
   }
   #stage:not(.title-mode) .hud .clue-book { padding: 3px 6px !important; font-size: 9px !important; }
 }
+
+
+/* 2026-12-08 FINAL mobile Z/X/C radial cluster alignment.
+   Layout: Z = large primary button at bottom-right; X = medium upper-left;
+   C = compact button above and slightly inward. Touch hit areas remain separate. */
+@media (max-width: 900px) and (orientation: landscape) {
+  #stage:not(.title-mode) .actions.mobile-skill-cluster {
+    right: 2px !important;
+    bottom: 1px !important;
+    width: clamp(220px, 32vw, 280px) !important;
+    height: clamp(190px, 48vh, 260px) !important;
+    overflow: visible !important;
+  }
+
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-z {
+    right: 0 !important;
+    bottom: 0 !important;
+    width: clamp(96px, 28vh, 122px) !important;
+    height: clamp(96px, 28vh, 122px) !important;
+  }
+
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-x {
+    right: 39% !important;
+    bottom: 38% !important;
+    width: clamp(58px, 15vh, 70px) !important;
+    height: clamp(58px, 15vh, 70px) !important;
+  }
+
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-c {
+    right: 18% !important;
+    top: 0 !important;
+    width: clamp(50px, 13vh, 60px) !important;
+    height: clamp(50px, 13vh, 60px) !important;
+  }
+}
+
+/* Portrait fallback: keep the same triangular order while reducing footprint. */
+@media (max-width: 900px) and (orientation: portrait) {
+  #stage:not(.title-mode) .actions.mobile-skill-cluster {
+    width: clamp(170px, 43vw, 220px) !important;
+    height: clamp(158px, 42vw, 210px) !important;
+    right: 2px !important;
+    bottom: 1px !important;
+  }
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-z {
+    right: 0 !important;
+    bottom: 0 !important;
+    width: clamp(72px, 18vw, 92px) !important;
+    height: clamp(72px, 18vw, 92px) !important;
+  }
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-x {
+    right: 39% !important;
+    bottom: 38% !important;
+    width: clamp(48px, 13vw, 62px) !important;
+    height: clamp(48px, 13vw, 62px) !important;
+  }
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-c {
+    right: 18% !important;
+    top: 0 !important;
+    width: clamp(42px, 11vw, 54px) !important;
+    height: clamp(42px, 11vw, 54px) !important;
+  }
+}
