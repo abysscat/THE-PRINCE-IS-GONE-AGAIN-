@@ -329,9 +329,18 @@ body.index-page {
     display:flex !important;align-items:center !important;justify-content:flex-end !important;
     gap:clamp(8px,2vw,16px) !important;flex:0 0 auto !important;
   }
-  #stage:not(.title-mode) .actions .gamebtn {
-    width:clamp(50px,13vh,64px) !important;height:clamp(50px,13vh,64px) !important;
-    flex:0 0 clamp(50px,13vh,64px) !important;margin:0 !important;
+  /* Make the primary Z thrust button larger than X bash and C skill. */
+  #stage:not(.title-mode) .actions > .gamebtn.gold {
+    width:clamp(62px,14vh,72px) !important;
+    height:clamp(62px,14vh,72px) !important;
+    flex:0 0 clamp(62px,14vh,72px) !important;
+    margin:0 !important;
+  }
+  #stage:not(.title-mode) .actions > .gamebtn:not(.gold) {
+    width:clamp(48px,10.5vh,56px) !important;
+    height:clamp(48px,10.5vh,56px) !important;
+    flex:0 0 clamp(48px,10.5vh,56px) !important;
+    margin:0 !important;
   }
 }
 @media (max-width: 900px) and (orientation: portrait) {
@@ -344,5 +353,150 @@ body.index-page {
   #stage:not(.title-mode) .pad.mobile-dpad .gamebtn {
     position:static !important;transform:none !important;width:42px !important;height:42px !important;
   }
-  #stage:not(.title-mode) .actions .gamebtn { width:46px !important;height:46px !important; }
+  #stage:not(.title-mode) .actions > .gamebtn.gold {
+    width:56px !important;height:56px !important;flex:0 0 56px !important;
+  }
+  #stage:not(.title-mode) .actions > .gamebtn:not(.gold) {
+    width:44px !important;height:44px !important;flex:0 0 44px !important;
+  }
+}
+
+
+/* 2026-12-08 Mobile layout: draggable virtual joystick on the left,
+   staggered Z/X/C action cluster on the right, matching the supplied reference. */
+@media (max-width: 900px) {
+  #stage:not(.title-mode) .controls {
+    left: max(10px, env(safe-area-inset-left)) !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    align-items: flex-end !important;
+    pointer-events: none !important;
+  }
+
+  #stage:not(.title-mode) .mobile-joystick {
+    position: absolute !important;
+    left: 8px !important;
+    bottom: 4px !important;
+    width: clamp(132px, 30vh, 218px) !important;
+    height: clamp(132px, 30vh, 218px) !important;
+    display: block !important;
+    pointer-events: auto !important;
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    z-index: 52 !important;
+  }
+  #stage:not(.title-mode) .joystick-base {
+    position: absolute !important;
+    inset: 0 !important;
+    overflow: hidden !important;
+    border-radius: 50% !important;
+    border: 3px solid rgba(232, 241, 220, .78) !important;
+    background:
+      radial-gradient(circle at 34% 28%, rgba(255,255,255,.32), transparent 34%),
+      radial-gradient(circle at 50% 56%, rgba(69,105,66,.72), rgba(29,66,45,.84) 62%, rgba(11,28,30,.82) 100%) !important;
+    box-shadow: inset 0 5px 16px rgba(255,255,255,.18), inset 0 -12px 20px rgba(0,0,0,.36), 0 5px 14px rgba(0,0,0,.45) !important;
+  }
+  #stage:not(.title-mode) .joystick-ring {
+    position: absolute !important;
+    inset: 12% !important;
+    border-radius: 50% !important;
+    border: 2px solid rgba(218,245,190,.34) !important;
+    box-shadow: 0 0 12px rgba(135,255,116,.22), inset 0 0 13px rgba(0,0,0,.22) !important;
+    pointer-events: none !important;
+  }
+  #stage:not(.title-mode) .joystick-knob {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 43% !important;
+    height: 43% !important;
+    border-radius: 50% !important;
+    border: 3px solid rgba(174,255,120,.95) !important;
+    background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.32), rgba(38,80,54,.96) 58%, rgba(12,39,30,.98)) !important;
+    box-shadow: 0 0 15px rgba(96,255,72,.5), inset 0 3px 8px rgba(255,255,255,.2), 0 4px 10px rgba(0,0,0,.44) !important;
+    transform: translate(-50%, -50%) translate(var(--stick-x, 0px), var(--stick-y, 0px)) !important;
+    will-change: transform !important;
+    pointer-events: none !important;
+  }
+
+  #stage:not(.title-mode) .actions.mobile-skill-cluster {
+    position: absolute !important;
+    right: 4px !important;
+    bottom: 2px !important;
+    width: clamp(188px, 34vw, 286px) !important;
+    height: clamp(168px, 43vh, 270px) !important;
+    display: block !important;
+    flex: none !important;
+    gap: 0 !important;
+    pointer-events: none !important;
+    z-index: 53 !important;
+  }
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .gamebtn {
+    position: absolute !important;
+    display: block !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    flex: none !important;
+    pointer-events: auto !important;
+    touch-action: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  /* Z is the prominent primary attack at the lower-right corner. */
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-z {
+    right: 0 !important;
+    bottom: 0 !important;
+    width: clamp(88px, 27vh, 124px) !important;
+    height: clamp(88px, 27vh, 124px) !important;
+  }
+  /* X sits diagonally above-left of Z. */
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-x {
+    right: 43% !important;
+    bottom: 42% !important;
+    width: clamp(48px, 10.5vh, 64px) !important;
+    height: clamp(48px, 10.5vh, 64px) !important;
+  }
+  /* C sits above the other two, smaller and slightly inward from the edge. */
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-c {
+    right: 6% !important;
+    top: 0 !important;
+    width: clamp(44px, 9.5vh, 60px) !important;
+    height: clamp(44px, 9.5vh, 60px) !important;
+  }
+}
+
+/* Portrait mode keeps the same control concept while reducing the footprint. */
+@media (max-width: 900px) and (orientation: portrait) {
+  #stage:not(.title-mode) .mobile-joystick {
+    width: clamp(116px, 27vw, 158px) !important;
+    height: clamp(116px, 27vw, 158px) !important;
+  }
+  #stage:not(.title-mode) .actions.mobile-skill-cluster {
+    width: clamp(154px, 43vw, 210px) !important;
+    height: clamp(148px, 40vw, 196px) !important;
+  }
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-z {
+    width: clamp(66px, 18vw, 88px) !important;
+    height: clamp(66px, 18vw, 88px) !important;
+  }
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-x {
+    width: clamp(48px, 13vw, 64px) !important;
+    height: clamp(48px, 13vw, 64px) !important;
+  }
+  #stage:not(.title-mode) .actions.mobile-skill-cluster > .action-c {
+    width: clamp(42px, 11vw, 54px) !important;
+    height: clamp(42px, 11vw, 54px) !important;
+  }
+}
+
+/* Keep the original three touch buttons for desktop; virtual stick is mobile-only. */
+@media (min-width: 901px) {
+  #stage:not(.title-mode) .mobile-joystick { display: none !important; }
+}
+@media (max-width: 900px) {
+  #stage:not(.title-mode) .desktop-pad { display: none !important; }
 }
