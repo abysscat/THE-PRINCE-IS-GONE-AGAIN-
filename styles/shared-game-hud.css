@@ -391,18 +391,22 @@ body.index-page {
     inset: 0 !important;
     overflow: hidden !important;
     border-radius: 50% !important;
-    border: 3px solid rgba(232, 241, 220, .78) !important;
+    /* Neutral translucent glass: the game background remains visible through the pad. */
+    border: 2px solid rgba(245, 248, 255, .42) !important;
     background:
-      radial-gradient(circle at 34% 28%, rgba(255,255,255,.32), transparent 34%),
-      radial-gradient(circle at 50% 56%, rgba(69,105,66,.72), rgba(29,66,45,.84) 62%, rgba(11,28,30,.82) 100%) !important;
-    box-shadow: inset 0 5px 16px rgba(255,255,255,.18), inset 0 -12px 20px rgba(0,0,0,.36), 0 5px 14px rgba(0,0,0,.45) !important;
+      radial-gradient(circle at 34% 28%, rgba(255,255,255,.17), transparent 36%),
+      radial-gradient(circle at 50% 56%, rgba(177,190,207,.12), rgba(70,84,104,.14) 62%, rgba(18,28,43,.18) 100%) !important;
+    -webkit-backdrop-filter: blur(1.5px) saturate(.72) !important;
+    backdrop-filter: blur(1.5px) saturate(.72) !important;
+    box-shadow: inset 0 4px 14px rgba(255,255,255,.12), inset 0 -9px 16px rgba(0,0,0,.14), 0 4px 12px rgba(0,0,0,.20) !important;
   }
   #stage:not(.title-mode) .joystick-ring {
     position: absolute !important;
     inset: 12% !important;
     border-radius: 50% !important;
-    border: 2px solid rgba(218,245,190,.34) !important;
-    box-shadow: 0 0 12px rgba(135,255,116,.22), inset 0 0 13px rgba(0,0,0,.22) !important;
+    border: 1.5px solid rgba(245,248,255,.34) !important;
+    background: rgba(215,224,237,.035) !important;
+    box-shadow: 0 0 9px rgba(224,234,248,.09), inset 0 0 12px rgba(15,23,42,.10) !important;
     pointer-events: none !important;
   }
   #stage:not(.title-mode) .joystick-knob {
@@ -412,9 +416,11 @@ body.index-page {
     width: 43% !important;
     height: 43% !important;
     border-radius: 50% !important;
-    border: 3px solid rgba(174,255,120,.95) !important;
-    background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.32), rgba(38,80,54,.96) 58%, rgba(12,39,30,.98)) !important;
-    box-shadow: 0 0 15px rgba(96,255,72,.5), inset 0 3px 8px rgba(255,255,255,.2), 0 4px 10px rgba(0,0,0,.44) !important;
+    border: 2px solid rgba(250,252,255,.58) !important;
+    background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.30), rgba(198,210,226,.20) 58%, rgba(65,78,98,.24)) !important;
+    -webkit-backdrop-filter: blur(2px) saturate(.78) !important;
+    backdrop-filter: blur(2px) saturate(.78) !important;
+    box-shadow: 0 0 12px rgba(232,240,252,.14), inset 0 3px 8px rgba(255,255,255,.18), 0 4px 10px rgba(0,0,0,.22) !important;
     transform: translate(-50%, -50%) translate(var(--stick-x, 0px), var(--stick-y, 0px)) !important;
     will-change: transform !important;
     pointer-events: none !important;
